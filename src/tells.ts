@@ -1,3 +1,4 @@
+import stagingTells, { type StagingKind } from "./staging-tells.js";
 import parseToSubtree from "./parse-to-subtree.js";
 import type { ParsedToken } from "./types/index.js";
 
@@ -18,7 +19,8 @@ export type TellKind =
   | "parallel-pair"
   | "verdict-closer"
   | "hindsight-closer"
-  | "past-cleft";
+  | "past-cleft"
+  | StagingKind;
 
 export type Tell = { kind: TellKind; start: number; end: number };
 
@@ -1249,4 +1251,5 @@ export default (sentences: ParsedToken[][]): Tell[] => [
   ),
   ...staccatoRuns(sentences),
   ...verdictClosers(sentences),
+  ...stagingTells(sentences),
 ];

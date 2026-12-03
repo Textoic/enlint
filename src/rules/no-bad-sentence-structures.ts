@@ -20,6 +20,12 @@ export const tellMessages: Record<TellKind, string> = {
   "hindsight-closer": `The sentence ends on "to begin with" or "in the first place": "There was no rule she could have broken, because she never had one to begin with." The tag turns the point into a sting that cancels the premise. Drop the tag and state the point plainly: "She had no rules to break."`,
   "past-cleft": `This puts the point in "X is the one that..." or "X was what...": "The boring word is the one most people used." The frame withholds the point to deliver it as a reveal. Give the sentence its own verb: "Most people used the boring word."`,
   "can-cannot": `This sets a "can" against a "can't" for effect: "The amount can be fixed later. The start date can't." Say the point once: "Only the amount can be fixed later."`,
+  "vague-actor": `"Somebody" and "someone" stand in for a person the writer did not name: "Somebody decided the old rules were fine." Name who did it, or say what is known about them: "The board decided the old rules were fine."`,
+  "named-feeling": `This names a feeling instead of showing it: "A wave of relief washed over her." Show what the person does or notices, or cut the line if the scene already shows it.`,
+  "answered-question": `This asks a question only to answer it at once: "The result? Chaos." Say what happened: "Nobody planned for the outage, so the launch failed."`,
+  "staged-example": `This stages an example with an order to the reader: "Consider the humble spreadsheet." Give the example as a plain statement: "Spreadsheets show the problem well."`,
+  "repeated-opener": `Three or more sentences in a row open with the same words: "Ask it for a plan. Ask it for a list. Ask it for a joke." The repeated frame reads as a drumbeat. Merge them, or start each one differently.`,
+  triad: `Three describing words in a row, as in "clear, concise, and compelling", is the rule of three on autopilot. Keep the one that says the most.`,
 };
 
 const tellErrors = (sentences: ParsedToken[][]): LintError[] =>

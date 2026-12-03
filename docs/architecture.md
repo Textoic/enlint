@@ -15,6 +15,21 @@ the log. Date each one. Keep each entry to a single finding.
 Nor does routine history: git already records what changed and when.
 
 ## Log
+
+### 2026-12-03, six staging tells from the humanizer-lab judge reasons
+
+`src/staging-tells.ts` adds six kinds to `no-bad-sentence-structures`, taken from what LLM judges and the owner named in humanizer-lab (s14 reasons, the 2026-11-14 owner review, s34 reasons): `vague-actor` (somebody, someone as a subject), `named-feeling` (a wave of relief, relief washed over, felt guilt), `answered-question` (The result? Chaos.), `staged-example` (Consider the..., Imagine..., Take X, for example), `repeated-opener` (three sentences in a row with the same first two words, or the same "No", "Not", "Never", "Every", "Each") and `triad` (three describing words in a list).
+
+Per 1,000 words, measured with the development loader over paragraphs: owner essays (6,703 words) 0 for every kind except one triad (0.15); owner novels 0.18 vague-actor, 0.10 answered-question, 0.07 repeated-opener, 0.05 triad, the rest near 0; hape2 human 0.00 to 0.04; Opus 5/Sonnet 5 corpus 0.00 to 0.04; GPT-5 mini 0.12 triad, else 0.01 or less; Haiku 4.5 0.00 to 0.03. The general AI corpora do not show these shapes often; the lab saw them in essays written to the owner's briefs (somebody/someone 3.6 per 1,000 words in Opus drafts against 0.3 in owner essays). In the owner's novels most hits sit in dialogue that has no quotation marks, which no rule can tell from narration.
+
+What was tried and dropped: "nobody" as a vague actor (it broke four existing tests whose sentences are plainly human, such as "nobody complains"); any short reply as an answer (it flagged "Was it blue? I walked away."; an answer must now be verbless or open with "Because"); "Picture" as a staging verb (artisan tags "Picture quality matters" as a verb; fix that in artisan before adding it back).
+
+Shapes the judges named that this parse cannot find: punchlines, callbacks to an earlier example, neatly escalating or evenly spaced examples, a feeling explained twice, plot summary in place of scenes, idle dialogue, unfinished versus finished jokes, safe insults, archetypal casts, and paraprosdokians ("Four steps, and only one of them is yours."). Each needs meaning or the whole text, not one sentence's tags.
+
+An independent review then found ordinary text that matched: yes/no replies and Q:/A: layouts (now skipped as answers), and advice such as "Consider the alternatives before you buy." (a staging verb must now head a short sentence of three to ten words with no clause opener such as "before", "if" or "that"). "Someone broke in last night" is still flagged; the message now also allows saying what is known about the person.
+
+`src/sentence-patterns.ts` names every tell for the docs, with a flagged example and a plainer version; `catalog.patternsOf` serves them and `test/rules/sentence-patterns.test.ts` checks that each example is flagged as its own kind. `beat-comparison` and `matters-claim` are left out: they are fallbacks for the `no-bad-words` entries "beat (comparison)" and "matter (verb)", which document them.
+
 ### 2026-11-14, four bad replacements a novelist hit in textoic-desktop
 
 The user edited a novel in textoic-desktop and reported these.
@@ -191,8 +206,7 @@ that subject opening. This does not change parser tags or clause completeness.
 Six new cases run in both modes. Controls retain genuine relatives followed by
 an adjunct, a particle verb, stranded "without", or a ditransitive object gap.
 All 98 relative/nested tests pass. The paired audit of 90 texts removes only
-the full retained synthetic case and its minimal form: findings drop from 77 to
-75. Eight originals and retained model drafts are unchanged. The lint reports
+the full retained synthetic case and its minimal form: findings drop from 77 to 75. Eight originals and retained model drafts are unchanged. The lint reports
 zero findings under all rules for the two corrected cases. Lint and typecheck
 pass; the full suite passes 1,478/1,494 with the same sixteen vocabulary
 failures. Independent review finds no actionable issue. It also finds no

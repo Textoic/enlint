@@ -49,7 +49,7 @@ wrong supersedes only shorter problems from its own rule, so the sentence-wide
 | ---------------------------------------------------------------- | ------- | --------------------------------------------------------------- |
 | [`no-bad-words`](docs/no-bad-words.md)                           | on      | Every flagged word and expression, all 451 of them              |
 | `no-absolute-phrases`                                            | on      | "We scrambled along the shore, the waves splashing at our feet" |
-| `no-bad-sentence-structures`                                     | on      | "not just X but Y", over a shorter span than the rule below     |
+| `no-bad-sentence-structures`                                     | on      | 22 stock sentence shapes: "not just X but Y", staged examples, self-answered questions, triads and more |
 | [`no-convoluted-sentences`](docs/no-convoluted-sentences.md)     | on      | More than three clauses joined by "and", "so", "because", "who" |
 | [`no-explained-antonyms`](docs/no-explained-antonyms.md)         | on      | "not harmful" for "harmless"                                    |
 | [`no-explained-intensifiers`](docs/no-explained-intensifiers.md) | on      | "very bad" for "awful"                                          |
@@ -101,11 +101,13 @@ no `case`, so the only way to silence them is to switch the rule off.
 
 `@textoic/enlint/catalog` describes the rules for a settings screen:
 `ruleCatalog` gives each rule's name, summary, description, default and
-examples, and `casesOf(id)` lists the cases of a case-based rule with a label
-and the replacements it offers.
+examples, `casesOf(id)` lists the cases of a case-based rule with a label
+and the replacements it offers, and `patternsOf(id)` lists the sentence shapes
+`no-bad-sentence-structures` looks for, each with a flagged example. The pages
+at [textoic.com/rules](https://textoic.com/rules) are built from it.
 
 ```js
-import { casesOf, ruleCatalog } from "@textoic/enlint/catalog";
+import { casesOf, patternsOf, ruleCatalog } from "@textoic/enlint/catalog";
 ```
 
 `no-negated-contrasts` reports the same "not just X but Y" shape as

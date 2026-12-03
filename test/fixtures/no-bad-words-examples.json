@@ -59,16 +59,6 @@
       "fixed": "Her early years in the industry were a gauntlet of creative pressure."
     }
   ],
-  "a delicate balance": [
-    {
-      "text": "Maintaining a delicate balance between privacy and security is hard.",
-      "fixed": "Maintaining a tricky balance between privacy and security is hard."
-    },
-    {
-      "text": "The team struggled to keep a delicate balance in their workflow.",
-      "fixed": "The team struggled to keep a tricky balance in their workflow."
-    }
-  ],
   "a diverse perspective": [
     {
       "text": "We need a diverse perspective on this policy.",
@@ -87,16 +77,6 @@
     {
       "text": "Her early poetry left a lasting mark on contemporary verse.",
       "fixed": "Her early poetry popularized free-verse structures in modern journals."
-    }
-  ],
-  "a multifaceted nature": [
-    {
-      "text": "The multifaceted nature of climate change defies simple solutions.",
-      "fixed": "The complex quality of climate change defies simple solutions."
-    },
-    {
-      "text": "We must acknowledge the multifaceted nature of urban poverty.",
-      "fixed": "We must acknowledge the complex quality of urban poverty."
     }
   ],
   "a myriad/plethora of": [
@@ -177,16 +157,6 @@
     {
       "text": "Early internet culture had a role in shaping modern slang.",
       "fixed": "Early internet culture shaped modern slang."
-    }
-  ],
-  "a sense of": [
-    {
-      "text": "She felt a sense of pride watching her team win.",
-      "fixed": "She felt proud watching her team win."
-    },
-    {
-      "text": "The crowd moved with a sense of anticipation for the finale.",
-      "fixed": "The crowd moved with anticipation for the finale."
     }
   ],
   "a sense of (noun)": [
@@ -1127,16 +1097,6 @@
       "fixed": "Her interests have broadened over the years."
     }
   ],
-  "become/make even": [
-    {
-      "text": "The new policy will make even the smallest errors visible.",
-      "fixed": "The new policy will even the smallest errors visible."
-    },
-    {
-      "text": "Her calm demeanor became even more apparent during the crisis.",
-      "fixed": "Her calm demeanor evened more apparent during the crisis."
-    }
-  ],
   "become/make stiff": [
     {
       "text": "The clay becomes stiff as it dries.",
@@ -1215,16 +1175,6 @@
     {
       "text": "We need to blend the ingredients together for the batter.",
       "fixed": "We need to blend for the batter."
-    }
-  ],
-  "boast a": [
-    {
-      "text": "The hotel boasts a rooftop pool.",
-      "fixed": "The hotel has a rooftop pool."
-    },
-    {
-      "text": "The town boasts a market that has run since 1340.",
-      "fixed": "The town has a market that has run since 1340."
     }
   ],
   "boil the ocean": [
@@ -1697,16 +1647,6 @@
       "fixed": "Their distrust of the council dates from the flood of 1978."
     }
   ],
-  "deliberately": [
-    {
-      "text": "She deliberately left the door open.",
-      "fixed": "She left the door open on purpose."
-    },
-    {
-      "text": "The clause was deliberately vague.",
-      "fixed": "The drafters made the clause vague on purpose."
-    }
-  ],
   "delve": [
     {
       "text": "The report delves into the causes of the outage.",
@@ -1785,16 +1725,6 @@
     {
       "text": "We sat in the dimly lit cafe.",
       "fixed": "We sat in the dark cafe."
-    }
-  ],
-  "diverse array": [
-    {
-      "text": "The museum holds a diverse array of paintings.",
-      "fixed": "The museum holds four hundred paintings, most of them Dutch."
-    },
-    {
-      "text": "Shoppers face a diverse array of tariffs.",
-      "fixed": "Shoppers face nine different tariffs."
     }
   ],
   "do not remember": [
@@ -2403,16 +2333,6 @@
     {
       "text": "Regular practice is essential for honing one's skills.",
       "fixed": "Regular practice is essential for improving one's skills."
-    }
-  ],
-  "honest": [
-    {
-      "text": "The report gives an honest account of the failure.",
-      "fixed": "The report lists every step that went wrong."
-    },
-    {
-      "text": "I want to be honest about the delay.",
-      "fixed": "I will say what caused the delay."
     }
   ],
   "I believe that": [
@@ -3051,16 +2971,6 @@
       "fixed": "Moving the launch to Friday was logical to the team."
     }
   ],
-  "make accessible": [
-    {
-      "text": "The new API gateway makes the internal data accessible to all clients.",
-      "fixed": "The new API gateway opens the internal data to all clients."
-    },
-    {
-      "text": "This plugin makes the legacy codebase accessible to junior developers.",
-      "fixed": "This plugin lets junior developers use the legacy codebase."
-    }
-  ],
   "make an attempt": [
     {
       "text": "The team will make an attempt to fix the bug.",
@@ -3079,16 +2989,6 @@
     {
       "text": "Her resignation marked a turning point in the company's culture.",
       "fixed": "After her resignation, the company's culture shifted entirely."
-    }
-  ],
-  "marking/shaping the": [
-    {
-      "text": "The law passed in May, marking the end of a long fight.",
-      "fixed": "The law passed in May, and the ten-year fight ended."
-    },
-    {
-      "text": "Two decisions in 1994 kept shaping the market for a decade.",
-      "fixed": "Two decisions in 1994 set prices for the next decade."
     }
   ],
   "matter (verb)": [
@@ -3249,16 +3149,6 @@
     {
       "text": "Users often fail to navigate the complex interface.",
       "fixed": "Users often fail to find their way through the interface."
-    }
-  ],
-  "need a robust": [
-    {
-      "text": "We need a robust solution before the deadline.",
-      "fixed": "We need a solution that survives a bad week before the deadline."
-    },
-    {
-      "text": "The team needs a robust process for handovers.",
-      "fixed": "The team needs a handover process that works when someone is away."
     }
   ],
   "nestled": [
@@ -3451,26 +3341,6 @@
       "fixed": "Two competing models split the field."
     }
   ],
-  "particularly a concern": [
-    {
-      "text": "Rising energy costs are particularly a concern for small manufacturers.",
-      "fixed": "Rising energy costs worry small manufacturers most."
-    },
-    {
-      "text": "Cost is particularly a concern for freelancers.",
-      "fixed": "Cost worries freelancers most."
-    }
-  ],
-  "particularly noteworthy/concerning": [
-    {
-      "text": "This is a particularly noteworthy shift in consumer behavior.",
-      "fixed": "This is a shift in consumer behavior that defies previous market trends."
-    },
-    {
-      "text": "The report is particularly concerning.",
-      "fixed": "The report is alarming."
-    }
-  ],
   "pave the way": [
     {
       "text": "The new regulations will pave the way for faster approvals.",
@@ -3631,16 +3501,6 @@
       "fixed": "She reacted quick to the alarm."
     }
   ],
-  "quietly": [
-    {
-      "text": "The rule quietly changed last year.",
-      "fixed": "The rule changed last year and nobody announced it."
-    },
-    {
-      "text": "She quietly paid the fine and went home.",
-      "fixed": "She paid the fine without telling anyone and went home."
-    }
-  ],
   "raise an important question": [
     {
       "text": "This data gap raises an important question about our methodology.",
@@ -3667,16 +3527,6 @@
       "fixed": "He worked the constant out again from the raw data."
     }
   ],
-  "ready to embrace": [
-    {
-      "text": "The team is ready to embrace the new workflow.",
-      "fixed": "The team is ready to accept the new workflow."
-    },
-    {
-      "text": "She was ready to embrace the challenge.",
-      "fixed": "She was ready to accept the challenge."
-    }
-  ],
   "realm": [
     {
       "text": "This falls in the realm of guesswork.",
@@ -3695,26 +3545,6 @@
     {
       "text": "These delays reflect broader problems in the supply chain.",
       "fixed": "These delays follow from a shortage of two parts."
-    }
-  ],
-  "refusal": [
-    {
-      "text": "His refusal to answer ended the meeting.",
-      "fixed": "He would not answer, and the meeting ended."
-    },
-    {
-      "text": "The board cited her refusal to resign.",
-      "fixed": "The board said she would not resign."
-    }
-  ],
-  "refuse": [
-    {
-      "text": "The parser refuses to accept the file.",
-      "fixed": "The parser rejects the file."
-    },
-    {
-      "text": "She refused the offer twice.",
-      "fixed": "She turned the offer down twice."
     }
   ],
   "regard as being": [
@@ -3797,16 +3627,6 @@
       "fixed": "This software aims to transform the industry."
     }
   ],
-  "scalable": [
-    {
-      "text": "The design is scalable.",
-      "fixed": "The design handles ten thousand users on one machine."
-    },
-    {
-      "text": "They promised a scalable system.",
-      "fixed": "They promised a system that grows with the customer count."
-    }
-  ],
   "seamless": [
     {
       "text": "The transition between scenes felt seamless.",
@@ -3867,16 +3687,6 @@
       "fixed": "A dry summer leaves the hills ready to burn."
     }
   ],
-  "shape the public": [
-    {
-      "text": "They tried to shape the public opinion with new data.",
-      "fixed": "They tried to change what people believed with new data."
-    },
-    {
-      "text": "The report failed to shape the public debate.",
-      "fixed": "The report failed to change how people discussed the issue."
-    }
-  ],
   "she is the woman who is": [
     {
       "text": "She is the woman who is responsible for the audit.",
@@ -3907,16 +3717,6 @@
     {
       "text": "Her eyes glistened with unshed tears.",
       "fixed": "Her eyes shone with unshed tears."
-    }
-  ],
-  "short-circuit": [
-    {
-      "text": "A cache can short-circuit the lookup.",
-      "fixed": "A cache can answer before the lookup runs."
-    },
-    {
-      "text": "They short-circuit the review whenever a deadline slips.",
-      "fixed": "They skip the review whenever a deadline slips."
     }
   ],
   "showcase": [
@@ -4149,16 +3949,6 @@
       "fixed": "For many students, the semester begins on campus."
     }
   ],
-  "the path ahead": [
-    {
-      "text": "The report outlines the path ahead for the company.",
-      "fixed": "The report outlines the future for the company."
-    },
-    {
-      "text": "The path ahead looks difficult.",
-      "fixed": "The future looks difficult."
-    }
-  ],
   "the question hanging between them": [
     {
       "text": "The question hanging between them made the silence feel heavy.",
@@ -4363,16 +4153,6 @@
     {
       "text": "Two failures underscored the need for tests.",
       "fixed": "Two failures highlighted the need for tests."
-    }
-  ],
-  "understand the behavior": [
-    {
-      "text": "The team spent weeks trying to understand the behavior of the legacy database.",
-      "fixed": "The team spent weeks mapping how the legacy database handles concurrent writes."
-    },
-    {
-      "text": "We need to understand the behavior before deploying the new patch.",
-      "fixed": "We need to verify how the system reacts to null inputs before deploying the new patch."
     }
   ],
   "understanding": [

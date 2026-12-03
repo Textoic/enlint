@@ -6,7 +6,10 @@ import {
   type BadWordCategory,
 } from "./rules/no-bad-words.js";
 import { intensifierDictionary } from "./rules/no-explained-intensifiers.js";
+import { sentencePatterns, type RulePattern } from "./sentence-patterns.js";
 import { CaseRuleId, ErrorId } from "./types/index.js";
+
+export type { RulePattern };
 
 export type RuleExample = { text: string; suggestion?: string };
 
@@ -52,9 +55,10 @@ const ruleTexts: Record<ErrorId, RuleText> = {
   },
   [ErrorId.NO_BAD_SENTENCE_STRUCTURES]: {
     name: "Bad sentence structures",
-    summary: "Stock shapes such as “not just X but Y”.",
+    summary:
+      "Stock sentence shapes that mark text as written on autopilot, most of them common in AI writing.",
     description:
-      "Some sentence shapes are fillers: they announce a contrast or a build-up that the content does not need. State both halves plainly.",
+      "Some sentence shapes do the work of a writer's habit rather than the content: a contrast set up only to be knocked down, a question asked only to be answered, a verdict that sums up the paragraph, three adjectives where one says it. Each pattern below names the shape, shows a flagged sentence and, where one exists, a plainer version.",
     examples: [
       {
         text: "Will you be my partner, not just in life, but in every sense of the word?",
@@ -313,3 +317,6 @@ const casesByRule: Record<CaseRuleId, () => RuleCase[]> = {
 
 export const casesOf = (id: string): RuleCase[] =>
   hasCases(id) ? casesByRule[id]() : [];
+
+export const patternsOf = (id: string): RulePattern[] =>
+  id === ErrorId.NO_BAD_SENTENCE_STRUCTURES ? sentencePatterns : [];
