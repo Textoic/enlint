@@ -20,6 +20,7 @@
   "license": "MIT",
   "files": [
     "dist",
+    "examples",
     "!dist/.tsbuildinfo"
   ],
   "scripts": {
@@ -71,6 +72,7 @@
       "types": "./dist/tells.d.ts",
       "default": "./dist/tells.js"
     },
+    "./examples.json": "./examples/word-examples.json",
     "./testing": {
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"

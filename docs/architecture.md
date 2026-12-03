@@ -28,6 +28,8 @@ Shapes the judges named that this parse cannot find: punchlines, callbacks to an
 
 An independent review then found ordinary text that matched: yes/no replies and Q:/A: layouts (now skipped as answers), and advice such as "Consider the alternatives before you buy." (a staging verb must now head a short sentence of three to ten words with no clause opener such as "before", "if" or "that"). "Someone broke in last night" is still flagged; the message now also allows saying what is known about the person.
 
+The word-list examples moved from `test/fixtures/no-bad-words-examples.json` to `examples/word-examples.json` and ship as `@textoic/enlint/examples.json`, so the rules pages can show them; older entries below name the old path.
+
 `src/sentence-patterns.ts` names every tell for the docs, with a flagged example and a plainer version; `catalog.patternsOf` serves them and `test/rules/sentence-patterns.test.ts` checks that each example is flagged as its own kind. `beat-comparison` and `matters-claim` are left out: they are fallbacks for the `no-bad-words` entries "beat (comparison)" and "matter (verb)", which document them.
 
 ### 2026-11-14, four bad replacements a novelist hit in textoic-desktop

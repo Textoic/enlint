@@ -8,7 +8,7 @@ import { entries } from "../../src/rules/no-bad-words.js";
 const fixture = JSON.parse(
   await readFile(
     fileURLToPath(
-      new URL("../fixtures/no-bad-words-examples.json", import.meta.url),
+      new URL("../../examples/word-examples.json", import.meta.url),
     ),
     "utf8",
   ),

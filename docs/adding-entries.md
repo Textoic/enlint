@@ -192,7 +192,7 @@ against the real tree, and it rejects a draft unless, for every example:
 4. the fixed sentence no longer trips the rule.
 
 Check 4 is what catches a replacement that swaps one flagged phrase for another.
-Verified examples are stored in `test/fixtures/no-bad-words-examples.json` and
+Verified examples are stored in `examples/word-examples.json` and
 replayed by `test/rules/no-bad-words-examples.test.ts`, so an entry that quietly
 stops matching after an artisan upgrade fails the suite instead of going unnoticed.
 

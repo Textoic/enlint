@@ -149,7 +149,7 @@ claims to. A failure goes back to the model to repair. Nothing is written
 without `--apply`.
 
 `examples` does the same for entries that are already on the list, and writes
-them to `test/fixtures/no-bad-words-examples.json`, which the suite replays. It
+them to `examples/word-examples.json`, which the suite replays. It
 is both a regression test and the only practical way to review a list this long:
 a selector is hard to judge, and "here is a sentence, here is what the linter
 does to it" is easy. For an entry with `suggestions` the fixed text is computed

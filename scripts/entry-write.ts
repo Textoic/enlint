@@ -8,7 +8,7 @@ const source = fileURLToPath(
   new URL("../src/rules/no-bad-words.ts", import.meta.url),
 );
 const fixture = fileURLToPath(
-  new URL("../test/fixtures/no-bad-words-examples.json", import.meta.url),
+  new URL("../examples/word-examples.json", import.meta.url),
 );
 
 const ARRAY_OPENS = "export const entries: BadWordEntry[] = [";
