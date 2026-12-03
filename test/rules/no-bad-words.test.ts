@@ -8,6 +8,7 @@ import { containments } from "../../scripts/entry-index.js";
 import { attributes, eachAttribute } from "../../scripts/entry-verify.js";
 import { entries, lookupKey } from "../../src/rules/no-bad-words.js";
 import type { LintError } from "../../src/types/index.js";
+import { assertSameItems } from "../report.js";
 
 const tests = [
   ["", [], "an empty string"],
@@ -167,12 +168,18 @@ describe("no-bad-words entries", () => {
   ];
 
   it("has no unreviewed rule sitting under a broader one", () => {
-    const found = containments()
-      .map(({ broad, narrow }) => `${broad.phrase} < ${narrow.phrase}`)
-      .sort();
-    assert.deepEqual(
+    const found = containments().map(
+      ({ broad, narrow }) => `"${broad.phrase}" inside "${narrow.phrase}"`,
+    );
+    assertSameItems(
       found,
-      reviewed.map(([broad, narrow]) => `${broad} < ${narrow}`).sort(),
+      reviewed.map(([broad, narrow]) => `"${broad}" inside "${narrow}"`),
+      {
+        missing:
+          "Listed in `reviewed` in this test, but no longer found (an entry was removed or changed; delete the pair from `reviewed`):",
+        unexpected:
+          "A shorter entry now matches inside a longer one, and nobody has reviewed the pair (check both entries, then add the pair to `reviewed`):",
+      },
     );
   });
 

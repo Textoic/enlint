@@ -1,9 +1,9 @@
-import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 import { verifyExamples, type Example } from "../../scripts/entry-verify.js";
 import { entries } from "../../src/rules/no-bad-words.js";
+import { assertNoProblems } from "../report.js";
 
 const fixture = JSON.parse(
   await readFile(
@@ -18,10 +18,9 @@ describe("no-bad-words examples", () => {
   const byPhrase = new Map(entries.map((entry) => [entry.phrase, entry]));
 
   it("has an entry for every phrase in the fixture", () => {
-    assert.deepEqual(
+    assertNoProblems(
+      "examples/word-examples.json names entries that are no longer on the list; remove them or restore the entry:",
       Object.keys(fixture).filter((phrase) => !byPhrase.has(phrase)),
-      [],
-      "the fixture names entries that are no longer on the list; remove them or restore the entry",
     );
   });
 
@@ -32,11 +31,12 @@ describe("no-bad-words examples", () => {
     }
 
     it(`${phrase} still matches its examples`, () => {
-      const problems = verifyExamples(entry, examples).flatMap(
-        ({ example, problems }) =>
-          problems.map((problem) => `- "${example.text}": ${problem}`),
+      assertNoProblems(
+        `The entry "${phrase}" no longer does what its examples in examples/word-examples.json say:`,
+        verifyExamples(entry, examples).flatMap(({ example, problems }) =>
+          problems.map((problem) => `"${example.text}": ${problem}`),
+        ),
       );
-      assert.deepEqual(problems, []);
     });
   });
 });
