@@ -7,7 +7,6 @@ import {
   type LintError,
   type NominalNumber,
   type ParsedToken,
-  type PosTag,
   type Tense,
   type VerbForm,
   type VerbPerson,
@@ -143,7 +142,7 @@ const getPersonAndNumber = (
   const { Mood } =
     beVerbHead === -1 ? { Mood: undefined } : entities[beVerbHead].feats;
   if (Mood) {
-    return { Person: 3, Number: "Plur" as NominalNumber };
+    return { Person: 3, Number: "Plur" };
   }
 
   const root = subjectSubtree.find(
@@ -154,7 +153,7 @@ const getPersonAndNumber = (
     feats: { Number },
   } = root ? entities[root] : { form: "", feats: { Number: undefined } };
   if (firstPersonWords.includes(form)) {
-    return { Person: 1, Number: "Sing" as NominalNumber };
+    return { Person: 1, Number: "Sing" };
   }
 
   if (secondPersonWords.includes(form)) {
@@ -166,7 +165,7 @@ const getPersonAndNumber = (
     return { Person, Number };
   }
 
-  return { Person, Number: "Sing" as NominalNumber };
+  return { Person, Number: "Sing" };
 };
 
 const buildComplementString = (
@@ -228,7 +227,7 @@ const getLeftPassiveRootString = (
     } = entities[passiveRoot];
     return `${inflect({
       lemma,
-      xpos: "VERB" as PosTag,
+      xpos: "VERB",
       feats: { VerbForm, Tense, Person, Number },
     })}${complementString} `;
   }
@@ -258,7 +257,7 @@ const toActiveVerb = (
   if (findLeftNegation(entities, argumentVerb) != null) {
     return `${stringBeforeVerb}${inflect({
       lemma,
-      xpos: "VERB" as PosTag,
+      xpos: "VERB",
       feats: {
         VerbForm: "Fin" as VerbForm,
         Tense: "Pres" as Tense,
@@ -271,7 +270,7 @@ const toActiveVerb = (
   if (beVerbHead !== -1 && entities[beVerbHead].xpos === "VERB") {
     return `${stringBeforeVerb}${inflect({
       lemma,
-      xpos: "VERB" as PosTag,
+      xpos: "VERB",
       feats: {
         VerbForm: beVerbForm,
         Tense: beVerbTense,
@@ -283,7 +282,7 @@ const toActiveVerb = (
 
   return `${stringBeforeVerb}${inflect({
     lemma,
-    xpos: "VERB" as PosTag,
+    xpos: "VERB",
     feats: { VerbForm: beVerbForm, Tense: beVerbTense, Person, Number },
   })}`;
 };
@@ -577,7 +576,7 @@ const getLeftVerbComplementString = (
       : ` ${subtreeToString(entities, otherComplements)}`;
   return `${inflect({
     lemma: "do",
-    xpos: "VERB" as PosTag,
+    xpos: "VERB",
     feats: {
       VerbForm: "Fin" as VerbForm,
       Tense,

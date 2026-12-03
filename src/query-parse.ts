@@ -118,7 +118,7 @@ export default function (
   const elements = [tokens.find(({ head }) => head === -1)] as ParsedToken[];
   const options: Options = {
     xmlMode: true,
-    adapter: cssSelectAdapter(tokens as Node[]),
+    adapter: cssSelectAdapter(tokens),
   };
   const matches: RuleMatch[] = [];
   queries.forEach((query, selectorIndex) => {

@@ -114,10 +114,7 @@ if (flag("refresh")) {
         return example;
       }
 
-      const fixed = applySuggestion(
-        example.text,
-        suggestion as { range: [number, number]; text: string },
-      )
+      const fixed = applySuggestion(example.text, suggestion)
         .replace(/\s+/gu, " ")
         .trim();
       if (fixed !== example.fixed) {

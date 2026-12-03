@@ -5,7 +5,6 @@ import {
   type LintError,
   type NominalNumber,
   type ParsedToken,
-  type PosTag,
 } from "../types/index.js";
 
 const isPredicate = (token: ParsedToken) => ["ADJ", "ADV"].includes(token.xpos);
@@ -168,7 +167,7 @@ const verbReplacement = (
 
   const text = inflect({
     lemma: antonym,
-    xpos: "VERB" as PosTag,
+    xpos: "VERB",
     feats: agreementOf(entities, auxiliary),
   }) as string;
   return { start: auxiliary.misc.at, text };

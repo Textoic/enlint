@@ -1181,8 +1181,7 @@ const staccatoRuns = (sentences: ParsedToken[][]): Tell[] => {
 const paragraphsOf = (sentences: ParsedToken[][]) =>
   sentences.reduce<ParsedToken[][][]>((paragraphs, tokens, at) => {
     const current = paragraphs[paragraphs.length - 1] as
-      | ParsedToken[][]
-      | undefined;
+      ParsedToken[][] | undefined;
     if (current != null && at > 0 && runsOn(sentences[at - 1], tokens)) {
       current.push(tokens);
       return paragraphs;

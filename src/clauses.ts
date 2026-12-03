@@ -472,8 +472,7 @@ const governsAClause = (sentence: Sentence, token: ParsedToken) => {
   const [next] = stretch;
   const stop = stretch.findIndex(isALinkWord);
   const last = stretch[(stop === -1 ? stretch.length : stop) - 1] as
-    | ParsedToken
-    | undefined;
+    ParsedToken | undefined;
   return (
     last != null &&
     opensASubject(next) &&

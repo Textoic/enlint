@@ -93,12 +93,7 @@ const resolveFix = (
   }
 
   const all = suggestions.map((suggestion) =>
-    collapse(
-      applySuggestion(
-        example.text,
-        suggestion as { range: [number, number]; text: string },
-      ),
-    ),
+    collapse(applySuggestion(example.text, suggestion)),
   );
   const [applied] = all;
 

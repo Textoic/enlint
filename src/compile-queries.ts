@@ -70,7 +70,7 @@ export const mentionedWords = (parsed: cssWhat.Selector[][]): Set<string> => {
           token.data.length > 0 &&
           typeof token.data[0] !== "string"
         ) {
-          walk(token.data as cssWhat.Selector[][]);
+          walk(token.data);
         }
       }),
     );

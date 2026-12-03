@@ -46,7 +46,7 @@ export const eachAttribute = (
         token.data.length > 0 &&
         typeof token.data[0] !== "string"
       ) {
-        eachAttribute(token.data as cssWhat.Selector[][], visit);
+        eachAttribute(token.data, visit);
       }
     }),
   );
@@ -235,10 +235,7 @@ const verifyExample = (
   const [error] = errors;
   const matched = example.text.slice(error.start, error.end);
   const produced = (error.suggestions ?? []).map((suggestion) =>
-    applySuggestion(
-      example.text,
-      suggestion as { range: [number, number]; text: string },
-    ),
+    applySuggestion(example.text, suggestion),
   );
 
   problems.push(
