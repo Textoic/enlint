@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import lint from "../../src/index.js";
-import nlp from "../trained-nlp.js";
-import fallback from "../nlp.js";
+import nlp from "../nlp.js";
+import fallback from "../rules-alone-nlp.js";
 import { cases } from "../false-positive-cases.js";
 
 const regressions = Object.entries(cases).flatMap(([rule, texts]) =>

@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import lint, { defaults } from "../../src/index.js";
 import tells from "../../src/tells.js";
 import nlp from "../nlp.js";
-import trainedNlp from "../trained-nlp.js";
+import rulesAlone from "../rules-alone-nlp.js";
 
 const kindsIn = (text: string) => tells(nlp(text)).map(({ kind }) => kind);
 
@@ -159,8 +159,8 @@ describe("no-bad-words: the new entries", () => {
 });
 
 const providers = [
-  ["the development parser", nlp],
-  ["the trained parser", trainedNlp],
+  ["the rules alone", rulesAlone],
+  ["the trained parser", nlp],
 ] as const;
 
 const BEAT = "beat (comparison)";

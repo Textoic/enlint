@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import lint, { defaults } from "../../src/index.js";
-import nlp from "../nlp.js";
-import trained from "../trained-nlp.js";
+import nlp from "../rules-alone-nlp.js";
+import trained from "../nlp.js";
 import density from "../../src/rules/no-high-lexical-density.js";
 import type { Config, LintError } from "../../src/types/index.js";
 

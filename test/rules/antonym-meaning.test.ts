@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import rule from "../../src/rules/no-explained-antonyms.js";
-import fallback from "../nlp.js";
-import trained from "../trained-nlp.js";
+import fallback from "../rules-alone-nlp.js";
+import trained from "../nlp.js";
 
 for (const [name, parse] of [
   ["fallback", fallback],

@@ -3,8 +3,8 @@ import { describe, it } from "node:test";
 import similes from "../../src/rules/no-similes.js";
 import nounClusters from "../../src/rules/no-noun-clusters.js";
 import absolutes from "../../src/rules/no-absolute-phrases.js";
-import fallback from "../nlp.js";
-import trained from "../trained-nlp.js";
+import fallback from "../rules-alone-nlp.js";
+import trained from "../nlp.js";
 
 const cases = [
   {

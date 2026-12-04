@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import lint from "../../src/index.js";
-import fallback from "../nlp.js";
-import trained from "../trained-nlp.js";
+import fallback from "../rules-alone-nlp.js";
+import trained from "../nlp.js";
 import type { Config } from "../../src/types/index.js";
 
 const config: Config = { "no-unmarked-relatives": true };

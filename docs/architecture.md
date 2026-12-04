@@ -16,6 +16,21 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-04, the tests parse like the products
+
+`test/nlp.ts` (from `scripts/nlp.ts`) passed the whole `weights.json` to
+artisan, which ignored it, so every test that was meant to use the trained
+model used the rules alone. artisan now reads the file as shipped, so
+`test/nlp.ts` is the trained parser the site and editors run. Tests that check
+both modes take the rules-alone parser from `test/rules-alone-nlp.ts`, which
+passes no weights. `test/trained-nlp.ts` is gone.
+
+Switching showed 15 failures that the products already had: the trained model
+tags "to push boundaries", "to thrum", "Questions of cost loom large" and "the
+metal become cold" with no verb, and misses a triad, a fragment and a few
+selector shapes. Yesterday's artisan gives the same parses. They are artisan
+work, not test changes.
+
 ### 2026-12-04, the word-list tests check behaviour instead of exact sentences and a hand-kept list
 
 Eighteen tests had failed since the first commit. Most failures were the tests,

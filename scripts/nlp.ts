@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import artisan, {
   type Dictionary,
-  type FeatureWeights,
+  type TrainedModel,
   type LexicalProps,
   type ParsedToken,
 } from "@textoic/artisan";
@@ -15,7 +15,7 @@ const load = async <T>(specifier: string): Promise<T> =>
 const dictionary: Dictionary = new Map(
   await load<[string, LexicalProps][]>("@textoic/artisan/dictionary.json"),
 );
-const weights = await load<FeatureWeights>("@textoic/artisan/weights.json");
+const weights = await load<TrainedModel>("@textoic/artisan/weights.json");
 
 export default (text: string): ParsedToken[][] =>
   artisan(text, { dictionary, weights });
