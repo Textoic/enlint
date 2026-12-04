@@ -138,7 +138,7 @@ describe("no-negated-contrasts: a bare tail", () => {
 describe("no-bad-words: the new entries", () => {
   it("flags a result that lands near a number", () => {
     assert.deepEqual(
-      flagged("Forty years lands near 14.97 in the end.", "no-bad-words"),
+      flagged("The total lands near 14.97 in the end.", "no-bad-words"),
       ["lands near"],
     );
   });

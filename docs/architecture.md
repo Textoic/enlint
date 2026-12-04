@@ -16,6 +16,19 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-04, three selectors follow the trained parse
+
+With the tests on the trained parser, three selectors assumed the shape the
+rules-alone parse gives. "more specifically" now reads `[lemma=specifically] >
+[form=more i]` (the adverb modifies the adverb). "easier said than done" finds
+"easier" as a sibling of "than" under "say", because the model hangs "easier"
+on "said". "navigate the complex" skips a "navigate" under "ability to", so the
+longer entry wins. A query's span only covers the words on its combinator
+path: a word named inside `:has()` is not replaced, and only the first
+alternative of a comma list builds the span, so neither works for a
+two-shape selector. The "lands near" test sentence was ungrammatical ("Forty
+years lands"); the parser rightly refused to make "lands" its verb.
+
 ### 2026-12-04, the tests parse like the products
 
 `test/nlp.ts` (from `scripts/nlp.ts`) passed the whole `weights.json` to

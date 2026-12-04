@@ -491,7 +491,7 @@ broader ones.
 
 **a** — is a reminder; a myriad/plethora of; represent/mark a shift  
 **aamof** — aamof  
-**ability** — ability to navigate  
+**ability** — ability to navigate; navigate the complex  
 **about** — the way I think/feel about it  
 **accordance** — in accordance with  
 **according** — according to me  
@@ -1174,7 +1174,7 @@ broader ones.
 **tightly** — hold tightly  
 **time** — at a point in time; at that point in time; at the present time; at this point in time; introduce for the first time; up to the time/moment/point when  
 **tirelessly** — work tirelessly  
-**to** — ability to navigate; according to me; add insult to injury; aim to explore; as to whether; be a testament to; commitment to; a commitment to excellence; connected with/to; continue to inspire; contribute to; cut to the chase; exhibit a tendency to; give rise to; in connection with/to; in order to; an initiative aims to; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it seems important to note; it seems to me; owing to; potentially lead to; prior to; stop to consider; swear to protect; a testament to; that is to say; to be honest; to summarize; try to shake; up to the time/moment/point when; utilize / utilise / put to use; when it comes to; with a view to; with or in regard/reference to  
+**to** — ability to navigate; according to me; add insult to injury; aim to explore; as to whether; be a testament to; commitment to; a commitment to excellence; connected with/to; continue to inspire; contribute to; cut to the chase; exhibit a tendency to; give rise to; in connection with/to; in order to; an initiative aims to; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it seems important to note; it seems to me; navigate the complex; owing to; potentially lead to; prior to; stop to consider; swear to protect; a testament to; that is to say; to be honest; to summarize; try to shake; up to the time/moment/point when; utilize / utilise / put to use; when it comes to; with a view to; with or in regard/reference to  
 **together** — blend together  
 **tone** — reply in a tone  
 **top** — built on top of; off the top of my head  

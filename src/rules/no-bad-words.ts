@@ -880,7 +880,7 @@ export const entries: BadWordEntry[] = [
     phrase: "easier said than done",
     category: "variation",
     selector:
-      ":matches([form=easier i], [form=sooner i], [form=better i]) ~ [lemma=say] > [form=than i] > [form=done i]",
+      ":matches([form=easier i], [form=sooner i], [form=better i]) ~ [form=than i]:not(:not([lemma=say]) > *) > [form=done i]",
     suggestions: ["hard"],
   },
   {
@@ -1798,7 +1798,7 @@ export const entries: BadWordEntry[] = [
   {
     phrase: "more specifically",
     category: "redundancy",
-    selector: "[form=more i] [lemma=specifically]",
+    selector: "[lemma=specifically] > [form=more i]",
     suggestions: ["specifically"],
   },
   {
@@ -1855,7 +1855,8 @@ export const entries: BadWordEntry[] = [
   {
     phrase: "navigate the complex",
     category: "ai",
-    selector: "[lemma=navigate] > [xpos=NOUN] > [form=complex i]",
+    selector:
+      "[lemma=navigate]:not([lemma=ability] > [form=to i] > *) > [xpos=NOUN] > [form=complex i]",
     message:
       "Rewrite with the equivalent of 'finding one's way through', and drop 'complex' if the difficulty is already clear",
   },
