@@ -664,7 +664,7 @@ export const entries: BadWordEntry[] = [
   {
     phrase: "a commitment to excellence",
     category: "ai",
-    selector: "[lemma=commitment] > [form=to i] [lemma=excellence]",
+    selector: "[lemma=commitment] > [form=to i] > [lemma=excellence]",
     message:
       "Rewrite this as a verb expressing someone is 'decided to do things right'",
   },
@@ -727,7 +727,7 @@ export const entries: BadWordEntry[] = [
     phrase: "a crucial/pivotal/vital/key role/moment",
     category: "ai",
     selector:
-      ":matches([lemma=role], [lemma=moment]) > :matches([form=crucial i], [form=pivotal i], [form=vital i], [form=key i])",
+      ":matches([lemma=role], [lemma=moment]:not(:has(> [form=pivotal i]))) > :matches([form=crucial i], [form=pivotal i], [form=vital i], [form=key i])",
     message: "Say what the person or thing actually did",
   },
   {
@@ -1143,8 +1143,14 @@ export const entries: BadWordEntry[] = [
   {
     phrase: "gain an insight",
     category: "ai",
-    selector: "[lemma=gain] > [lemma=insight]",
+    selector: "[lemma=gain] > [lemma=insight]:not(:has(> [form=into i]))",
     suggestions: [":inflect(learn)", ":inflect(understand)"],
+  },
+  {
+    phrase: "gain an insight into",
+    category: "ai",
+    selector: "[lemma=gain] > [lemma=insight] > [form=into i]",
+    suggestions: [":inflect(learn) about", ":inflect(understand)"],
   },
   {
     phrase: "galvanize",
@@ -1449,8 +1455,14 @@ export const entries: BadWordEntry[] = [
   {
     phrase: "indistinguishable",
     category: "variation",
-    selector: "[form=indistinguishable i]",
-    suggestions: ["identical", "same"],
+    selector: "[form=indistinguishable i]:not(:has(> [form=from i]))",
+    suggestions: ["identical", "the same"],
+  },
+  {
+    phrase: "indistinguishable from",
+    category: "variation",
+    selector: "[form=indistinguishable i] > [form=from i]",
+    suggestions: ["identical to", "the same as"],
   },
   {
     phrase: "industry reports",
@@ -1696,8 +1708,14 @@ export const entries: BadWordEntry[] = [
   {
     phrase: "loom large",
     category: "ai",
-    selector: "[lemma=loom] > [form=large i]",
-    suggestions: ["inflect(dominate)"],
+    selector: "[lemma=loom] > [form=large i]:not(:has(> [form=over i]))",
+    suggestions: [":inflect(dominate)"],
+  },
+  {
+    phrase: "loom large over",
+    category: "ai",
+    selector: "[lemma=loom] > [form=large i] > [form=over i]",
+    suggestions: [":inflect(dominate)"],
   },
   {
     phrase: "lucubrate",
@@ -2030,7 +2048,7 @@ export const entries: BadWordEntry[] = [
     phrase: "potentially lead to",
     category: "ai",
     selector: "[lemma=lead] > [form=potentially i] ~ [form=to i]",
-    suggestions: ["can :inflect(cause)"],
+    suggestions: [":inflect(cause)"],
   },
   {
     phrase: "pre-fix",
@@ -2240,13 +2258,6 @@ export const entries: BadWordEntry[] = [
       "Rewrite using a single noun instead of a phrase. E.g. 'his sense of isolation' => 'his isolation', 'a sense of self' => 'individuality'",
   },
   {
-    phrase: "a sense of anticipation",
-    category: "cliche",
-    selector: "[form=sense i] > [form=of i] > [form=anticipation i]",
-    message:
-      "Rewrite this whole sentence to describe the person as 'anxious' or 'nervous'",
-  },
-  {
     phrase: "serve the purpose of",
     category: "variation",
     selector: "[lemma=serve] > [lemma=purpose] > [form=of i]",
@@ -2256,8 +2267,8 @@ export const entries: BadWordEntry[] = [
     phrase: "serve/stand/function/operate as",
     category: "ai",
     selector:
-      ":matches([lemma=serve], [lemma=stand], [lemma=function], [lemma=operate]) > [form=as i] > [xpos=NOUN]",
-    suggestions: ["inflect(be)"],
+      ":matches([lemma=serve], [lemma=stand], [lemma=function], [lemma=operate]) > [form=as i]:has(> [xpos=NOUN])",
+    suggestions: [":inflect(be)"],
   },
   {
     phrase: "set the stage for",

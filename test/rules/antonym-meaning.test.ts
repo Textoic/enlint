@@ -25,7 +25,7 @@ for (const [name, parse] of [
     }
 
     it("still replaces a negated verb with do support", () => {
-      const text = "He does not like it.";
+      const text = "He does not agree with the plan.";
       const errors = rule(parse(text));
       assert.equal(
         errors.length,
@@ -34,8 +34,8 @@ for (const [name, parse] of [
       );
       assert.equal(
         errors[0].suggestions?.[0].text,
-        "dislikes",
-        `expected "${text}" to offer "dislikes"`,
+        "disagrees",
+        `expected "${text}" to offer "disagrees"`,
       );
     });
   });

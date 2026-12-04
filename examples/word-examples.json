@@ -21,11 +21,11 @@
   ],
   "a commitment to excellence": [
     {
-      "text": "The firm's a commitment to excellence drove every decision.",
+      "text": "The firm's commitment to excellence drove every decision.",
       "fixed": "The firm was determined to do things right in every decision."
     },
     {
-      "text": "Her a commitment to excellence impressed the board.",
+      "text": "Her commitment to excellence impressed the board.",
       "fixed": "Her determination to do things right impressed the board."
     }
   ],
@@ -167,16 +167,6 @@
     {
       "text": "Her sudden departure left a sense of confusion.",
       "fixed": "Her sudden departure left confusion."
-    }
-  ],
-  "a sense of anticipation": [
-    {
-      "text": "She felt a sense of anticipation before the interview.",
-      "fixed": "She felt anxious before the interview."
-    },
-    {
-      "text": "The crowd stood with a sense of anticipation for the announcement.",
-      "fixed": "The crowd stood nervously for the announcement."
     }
   ],
   "a stark contrast": [
@@ -2131,6 +2121,16 @@
   ],
   "gain an insight": [
     {
+      "text": "She gained an insight from the interviews.",
+      "fixed": "She learned from the interviews."
+    },
+    {
+      "text": "The students gained an insight during the visit.",
+      "fixed": "The students learned during the visit."
+    }
+  ],
+  "gain an insight into": [
+    {
       "text": "The workshop helped us gain an insight into local customs.",
       "fixed": "The workshop helped us learn about local customs."
     },
@@ -2597,12 +2597,22 @@
   ],
   "indistinguishable": [
     {
-      "text": "The copy is indistinguishable from the original.",
-      "fixed": "The copy and the original are the same."
+      "text": "The two samples were indistinguishable.",
+      "fixed": "The two samples were identical."
     },
     {
       "text": "To a reader, the two drafts are indistinguishable.",
       "fixed": "No reader can tell the two drafts apart."
+    }
+  ],
+  "indistinguishable from": [
+    {
+      "text": "The copy is indistinguishable from the original.",
+      "fixed": "The copy is identical to the original."
+    },
+    {
+      "text": "The fake is indistinguishable from the real painting.",
+      "fixed": "The fake is the same as the real painting."
     }
   ],
   "industry reports": [
@@ -2933,12 +2943,22 @@
   ],
   "loom large": [
     {
+      "text": "Her past failures still loom large in her daily thoughts.",
+      "fixed": "Her past failures are never far from her daily thoughts."
+    },
+    {
+      "text": "Questions of cost loom large.",
+      "fixed": "Questions of cost dominate."
+    }
+  ],
+  "loom large over": [
+    {
       "text": "The deadline looms large over the entire team.",
       "fixed": "The deadline dominates the entire team."
     },
     {
-      "text": "Her past failures still loom large in her daily thoughts.",
-      "fixed": "Her past failures are never far from her daily thoughts."
+      "text": "The war loomed large over the election.",
+      "fixed": "The war dominated the election."
     }
   ],
   "lucubrate": [

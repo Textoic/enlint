@@ -16,6 +16,51 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-04, the word-list tests check behaviour instead of exact sentences and a hand-kept list
+
+Eighteen tests had failed since the first commit. Most failures were the tests,
+not the rules.
+
+**Example replay.** `npm test` used to require that applying an entry's
+replacement produce the example's `fixed` sentence word for word. Most `fixed`
+sentences were written as what a good writer would do ("The battery holds a
+charge for three days"), not as the replacement's output, and an entry whose
+replacement word changed ("stroll" for "crawl") failed for no reason. The
+replay (`verifyExamples(..., "replay")`) now checks what can go wrong: the
+selector still matches, the match shares a word with the phrase, no
+replacement leaves a directive or a grammar artifact in the text, no
+replacement is flagged again by its own entry, and the `fixed` sentence escapes
+the entry. The `fixed` sentence is compared only by the text outside the match:
+if it keeps the words on one side, it must keep them on the other, which is how
+"learn into his true intentions" was caught. `npm run add` keeps the exact
+comparison, because there a model proposes the entry and its own example.
+
+**Containment.** The test listed by hand every pair where a shorter entry sits
+inside a longer one. It went stale whenever an entry changed. It now lints the
+longer entry's own examples and expects only the longer entry's issue on those
+words. It found two real clashes: "a pivotal moment" was hidden by "a
+crucial/pivotal/vital/key role/moment" (the general entry now skips "pivotal
+moment", as "at a point in time" skips "this" and "that"), and "a commitment to
+excellence" matched only "to excellence" because artisan hung the main verb
+under "to" (fixed in artisan the same day).
+
+**Entries.** "loom large" and "serve/stand/function/operate as" wrote
+`inflect(...)` without its colon, so the text was inserted literally; a test
+now rejects any directive other than `:inflect(word)`. "serve as" spanned the
+noun after "as" and replaced it; the noun is now a `:has()` condition. "potentially
+lead to" offered "can cause" after a modal ("could can cause"). "gain an
+insight", "indistinguishable" and "loom large" each gained a variant that
+swallows the preposition ("into", "from", "over"), so the replacement stays
+grammatical. Replacing a past-tense verb with `:inflect(be)` gave "were" for
+every subject, because a past verb carries no number; `queries-to-errors`
+now takes number and person from the verb's subject.
+
+**Still true.** The tests parse with artisan's rules alone: `scripts/nlp.ts`
+passes the whole `weights.json`, envelope included (2026-09-09). enlint-lsp and
+the site load the trained weights. textoic-skill's `src/nlp.ts` makes the same
+mistake as `scripts/nlp.ts`, so the skill lints with the rules alone in
+production.
+
 ### 2026-12-03, six staging tells from the humanizer-lab judge reasons
 
 `src/staging-tells.ts` adds six kinds to `no-bad-sentence-structures`, taken from what LLM judges and the owner named in humanizer-lab (s14 reasons, the 2026-11-14 owner review, s34 reasons): `vague-actor` (somebody, someone as a subject), `named-feeling` (a wave of relief, relief washed over, felt guilt), `answered-question` (The result? Chaos.), `staged-example` (Consider the..., Imagine..., Take X, for example), `repeated-opener` (three sentences in a row with the same first two words, or the same "No", "Not", "Never", "Every", "Each") and `triad` (three describing words in a list).
@@ -3187,8 +3232,10 @@ attribute that does not exist matches nothing at all, and never errors.
 _from test/rules/no-bad-words.test.ts:94_
 
 Pairs where one entry needs a strict subset of another's words, so the
-broader rule fires wherever the narrower one does. Every pair below was
-read and kept, for one of two reasons:
+broader rule fires wherever the narrower one does. Until 2026-12-04 every
+such pair was listed by hand; the test now lints the narrower entry's
+examples and expects only its issue on those words. A narrower entry
+earns its place for one of two reasons:
 
 span the narrower rule exists to swallow a preposition or a modifier
 so that its replacement is grammatical. "delve into" becomes
@@ -3198,10 +3245,10 @@ advice the narrower rule gives specific guidance the broad one cannot,
 and src/index.ts prefers the longer span, so it is the advice the
 writer actually sees.
 
-A new pair showing up here is not a failure so much as an unmade decision:
-either the narrower rule earns its place for one of those reasons and
-belongs in this list, or the broader rule already covers it and it should
-be dropped. Nothing else in the suite would notice a rule that can never
+Both reasons need the narrower entry to win, which is what the test
+checks. When it fails, either make the broader selector skip the narrower
+phrase, or drop the narrower entry because the broader one already covers
+it. Nothing else in the suite would notice a rule that can never
 say anything the rule above it does not already say.
 
 _from test/rules/no-bad-words.test.ts:160_

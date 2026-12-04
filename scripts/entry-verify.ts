@@ -115,6 +115,15 @@ const ARTIFACTS: [string, RegExp][] = [
   ["a stray or doubled comma", /\s,|,\s*,/u],
   ["a doubled space", /\s{2}/u],
   ["a stranded complementizer at the start", /^\s*(?:that|which|whether)\b/iu],
+  [
+    "two modal verbs in a row",
+    /\b(?:can|could|may|might|must|shall|should|will|would)\s+(?:can|could|may|might|must|shall|should|will|would)\b/iu,
+  ],
+  [
+    "'same' without 'the'",
+    /\b(?:am|is|are|was|were|be|been|being|seems?|seemed|looks?|looked)\s+same\b/iu,
+  ],
+  ["a suggestion directive left in the text", /\binflect\(|:[a-z-]+\(/iu],
 ];
 
 export const artifacts = (text: string) =>
@@ -124,6 +133,8 @@ export const introducedArtifacts = (before: string, after: string) => {
   const had = new Set(artifacts(before));
   return artifacts(after).filter((artifact) => !had.has(artifact));
 };
+
+export type FixCheck = "exact" | "replay";
 
 export type ExampleResult = {
   example: Example;
@@ -194,6 +205,55 @@ const fixProblem = (entry: Draft, example: Example, produced: string[]) => {
       ];
 };
 
+const comparable = (text: string) => normalize(text).replace(/\ban\b/gu, "a");
+
+const hasWords = (text: string) => /\w/u.test(text);
+
+const outsideTheMatch = (text: string, start: number, end: number) => ({
+  before: comparable(text.slice(0, start)),
+  after: comparable(text.slice(end)),
+});
+
+const replacementProblem = (example: Example, start: number, end: number) => {
+  const { before, after } = outsideTheMatch(example.text, start, end);
+  const fixed = comparable(example.fixed);
+  const keepsBefore = fixed.startsWith(before);
+  const keepsAfter = fixed.endsWith(after);
+  const isReplacementExample =
+    (hasWords(before) && keepsBefore) || (hasWords(after) && keepsAfter);
+  return isReplacementExample && !(keepsBefore && keepsAfter)
+    ? [
+        `the fix "${example.fixed}" replaces "${example.text.slice(start, end)}" but also changes words outside it, so no replacement of the matched words can produce it. Either the selector should cover those words or the replacement should change them.`,
+      ]
+    : [];
+};
+
+const producedProblems = (entry: Draft, example: Example, produced: string[]) =>
+  produced.flatMap((result) => [
+    ...introducedArtifacts(example.text, result).map(
+      (artifact) =>
+        `applying the replacement to "${example.text}" gives "${result.trim()}", which has ${artifact}.`,
+    ),
+    ...(run(entry, result).length > 0
+      ? [
+          `applying the replacement to "${example.text}" gives "${result.trim()}", which the entry still flags.`,
+        ]
+      : []),
+  ]);
+
+const replayFixProblem = (
+  entry: Draft,
+  example: Example,
+  produced: string[],
+  [start, end]: [number, number],
+) =>
+  entry.suggestions
+    ? [
+        ...producedProblems(entry, example, produced),
+        ...replacementProblem(example, start, end),
+      ]
+    : fixProblem(entry, example, produced);
+
 const escapeProblem = (entry: Draft, example: Example) =>
   run(entry, example.fixed).length > 0
     ? [
@@ -205,6 +265,7 @@ const verifyExample = (
   entry: Draft,
   example: Example,
   phraseAnchors: Set<string>,
+  check: FixCheck,
 ): ExampleResult => {
   const problems: string[] = [];
 
@@ -240,7 +301,9 @@ const verifyExample = (
 
   problems.push(
     ...anchorProblem(entry, matched, phraseAnchors),
-    ...fixProblem(entry, example, produced),
+    ...(check === "exact"
+      ? fixProblem(entry, example, produced)
+      : replayFixProblem(entry, example, produced, [error.start, error.end])),
     ...escapeProblem(entry, example),
   );
 
@@ -250,10 +313,11 @@ const verifyExample = (
 export const verifyExamples = (
   entry: BadWordEntry,
   examples: Example[],
+  check: FixCheck = "exact",
 ): ExampleResult[] => {
   const phraseAnchors = anchors(entry.phrase);
   return examples.map((example) =>
-    verifyExample({ ...entry, examples }, example, phraseAnchors),
+    verifyExample({ ...entry, examples }, example, phraseAnchors, check),
   );
 };
 

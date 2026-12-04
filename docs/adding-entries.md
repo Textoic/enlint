@@ -257,10 +257,10 @@ the generated `copula(...)` block; a new copula row is a one-line edit to that
 table and should be made by hand.
 
 Run `npm test` and `npm run build-docs` afterwards. The suite is the backstop:
-it checks the sort order, duplicate phrases, unknown attributes, and every
-containment pair against the reviewed list in
-`test/rules/no-bad-words.test.ts` — a new entry that subsumes an old one will
-fail there until the pair is either resolved or recorded with its reason.
+it checks the sort order, duplicate phrases, unknown attributes, and that a
+longer entry wins over any shorter entry inside it on the longer entry's own
+examples (`test/rules/no-bad-words.test.ts`). A new entry that the old one
+hides fails there until the shorter selector skips it.
 
 ## 8. Examples for entries that already exist
 

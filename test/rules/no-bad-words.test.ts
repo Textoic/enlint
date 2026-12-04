@@ -5,10 +5,11 @@ import lint from "../../src/index.js";
 import { caseFrom } from "../case-from.js";
 import nlp from "../nlp.js";
 import { containments } from "../../scripts/entry-index.js";
-import { attributes, eachAttribute } from "../../scripts/entry-verify.js";
+import { attributes, eachAttribute, run } from "../../scripts/entry-verify.js";
 import { entries, lookupKey } from "../../src/rules/no-bad-words.js";
 import type { LintError } from "../../src/types/index.js";
-import { assertSameItems } from "../report.js";
+import { assertNoProblems } from "../report.js";
+import { wordExamples } from "../word-examples.js";
 
 const tests = [
   ["", [], "an empty string"],
@@ -113,73 +114,41 @@ describe("no-bad-words entries", () => {
     assert.deepEqual(duplicates, []);
   });
 
-  const reviewed = [
-    ["a pivotal moment", "a crucial/pivotal/vital/key role/moment", "advice"],
-    ["a sense of", "a sense of anticipation", "advice"],
-    ["a sense of (noun)", "a sense of anticipation", "advice"],
-    ["a sense of (noun)", "make a lot of sense", "advice"],
-    ["a stark contrast", "stand in stark contrast", "advice"],
-    ["a testament to", "be a testament to", "span"],
-    ["a turning point", "mark a turning point", "advice"],
-    ["add a layer", "add a layer of complexity", "span"],
-    ["at a point in time", "at that point in time", "advice"],
-    ["at a point in time", "at this point in time", "advice"],
-    ["become/get smaller/shorter", "become/get smaller/shorter than", "span"],
-    ["become/get taller/bigger", "become/get taller/bigger than", "span"],
-    ["commitment to", "a commitment to excellence", "advice"],
-    ["delve", "delve into", "span"],
-    ["enduring", "an enduring legacy", "advice"],
-    ["enduring", "symbolize its ongoing/enduring/lasting", "advice"],
-    [
-      "emphasize",
-      "emphasize/underscore/highlight the need/potential",
-      "advice",
-    ],
-    [
-      "highlight",
-      "emphasize/underscore/highlight the need/potential",
-      "advice",
-    ],
-    ["honest", "to be honest", "span"],
-    ["interplay", "a complex interplay", "span"],
-    ["it is worth noting", "it seems important to note", "advice"],
-    ["land (place)", "land near/around", "span"],
-    ["landscape", "evolving landscape", "advice"],
-    ["matter (verb)", "as a matter of fact", "span"],
-    ["meticulous", "meticulous attention", "span"],
-    ["multifaceted", "a multifaceted nature", "span"],
-    ["navigate", "ability to navigate", "advice"],
-    ["navigate", "navigate the complex", "advice"],
-    ["pave the way", "pave the way for the future", "advice"],
-    ["pivotal", "a crucial/pivotal/vital/key role/moment", "advice"],
-    ["pivotal", "a pivotal moment", "advice"],
-    ["pivotal", "play a pivotal/crucial role", "advice"],
-    ["profound", "most profound", "span"],
-    ["quietly", "speak/say quietly", "advice"],
-    ["realm", "in the realm of", "span"],
-    ["resonate", "resonate with", "span"],
-    ["shed light", "shed light on", "span"],
-    [
-      "underscore",
-      "emphasize/underscore/highlight the need/potential",
-      "advice",
-    ],
-    ["unwavering", "an unwavering commitment", "advice"],
-  ];
-
-  it("has no unreviewed rule sitting under a broader one", () => {
-    const found = containments().map(
-      ({ broad, narrow }) => `"${broad.phrase}" inside "${narrow.phrase}"`,
+  it("lets a longer entry win over a shorter one inside it", () => {
+    const overlaps = (a: LintError, b: LintError) =>
+      a.start < b.end && b.start < a.end;
+    const clashes = containments().flatMap(({ broad, narrow }) =>
+      (wordExamples[narrow.phrase] ?? [])
+        .filter(({ text }) => run(narrow, text).length > 0)
+        .flatMap(({ text }) => {
+          const [own] = run(narrow, text);
+          const flagged = lint(nlp(text)).filter(
+            (problem) =>
+              problem.id === "no-bad-words" && overlaps(problem, own),
+          );
+          const shown = flagged.map((problem) => problem.case);
+          return shown.includes(narrow.phrase) && !shown.includes(broad.phrase)
+            ? []
+            : [
+                `"${text}": expected only "${narrow.phrase}", got ${shown.map((name) => `"${name}"`).join(" and ") || "nothing"}`,
+              ];
+        }),
     );
-    assertSameItems(
-      found,
-      reviewed.map(([broad, narrow]) => `"${broad}" inside "${narrow}"`),
-      {
-        missing:
-          "Listed in `reviewed` in this test, but no longer found (an entry was removed or changed; delete the pair from `reviewed`):",
-        unexpected:
-          "A shorter entry now matches inside a longer one, and nobody has reviewed the pair (check both entries, then add the pair to `reviewed`):",
-      },
+    assertNoProblems(
+      "A shorter entry also fires inside a longer one, or hides it. Make the shorter selector skip the longer phrase (for example with :not(:has(...))):",
+      clashes,
+    );
+  });
+
+  it("writes every suggestion directive as :inflect(word)", () => {
+    const malformed = /(?<!:)inflect\(|:(?!inflect\()[a-z-]+\(/iu;
+    assertNoProblems(
+      "These suggestions hold a directive the linter does not expand, so it would land in the text as written:",
+      entries.flatMap(({ phrase, suggestions = [] }) =>
+        suggestions
+          .filter((suggestion) => malformed.test(suggestion))
+          .map((suggestion) => `"${phrase}": "${suggestion}"`),
+      ),
     );
   });
 

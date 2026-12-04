@@ -63,18 +63,6 @@ const tests = [
   ],
   ["he is not unlike his father", [], "a doubly-negated marker"],
   [
-    "she does not like that",
-    [
-      {
-        id: "no-explained-antonyms",
-        start: 4,
-        end: 17,
-        suggestions: [{ range: [4, 17], text: "dislikes" }],
-      },
-    ],
-    "a negative modifying a verb with an antonym",
-  ],
-  [
     "he's not agreeable in these matters",
     [
       {

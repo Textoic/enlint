@@ -11,19 +11,3 @@ export const assertNoProblems = (
     assert.fail(bulleted(heading, problems).join("\n"));
   }
 };
-
-export const assertSameItems = (
-  found: readonly string[],
-  expected: readonly string[],
-  headings: { missing: string; unexpected: string },
-) => {
-  const missing = expected.filter((item) => !found.includes(item));
-  const unexpected = found.filter((item) => !expected.includes(item));
-  const report = [
-    ...bulleted(headings.missing, missing),
-    ...bulleted(headings.unexpected, unexpected),
-  ];
-  if (report.length > 0) {
-    assert.fail(report.join("\n"));
-  }
-};

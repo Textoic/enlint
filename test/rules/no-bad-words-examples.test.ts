@@ -1,18 +1,8 @@
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
-import { verifyExamples, type Example } from "../../scripts/entry-verify.js";
+import { verifyExamples } from "../../scripts/entry-verify.js";
 import { entries } from "../../src/rules/no-bad-words.js";
 import { assertNoProblems } from "../report.js";
-
-const fixture = JSON.parse(
-  await readFile(
-    fileURLToPath(
-      new URL("../../examples/word-examples.json", import.meta.url),
-    ),
-    "utf8",
-  ),
-) as Record<string, Example[]>;
+import { wordExamples as fixture } from "../word-examples.js";
 
 describe("no-bad-words examples", () => {
   const byPhrase = new Map(entries.map((entry) => [entry.phrase, entry]));
@@ -33,8 +23,9 @@ describe("no-bad-words examples", () => {
     it(`${phrase} still matches its examples`, () => {
       assertNoProblems(
         `The entry "${phrase}" no longer does what its examples in examples/word-examples.json say:`,
-        verifyExamples(entry, examples).flatMap(({ example, problems }) =>
-          problems.map((problem) => `"${example.text}": ${problem}`),
+        verifyExamples(entry, examples, "replay").flatMap(
+          ({ example, problems }) =>
+            problems.map((problem) => `"${example.text}": ${problem}`),
         ),
       );
     });

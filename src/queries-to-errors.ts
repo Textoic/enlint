@@ -26,6 +26,22 @@ const compile = (queries: Query[]) => {
 
 const caseOf = ({ case: key }: Query) => (key == null ? {} : { case: key });
 
+const isSubjectOf =
+  (verbIndex: number) =>
+  ({ head, xpos }: ParsedToken, index: number) =>
+    head === verbIndex && index < verbIndex && xpos === "NOUN";
+
+const withSubjectAgreement = (tokens: ParsedToken[], verbIndex: number) => {
+  const verb = tokens[verbIndex];
+  const subject = tokens.find(isSubjectOf(verbIndex));
+  if (verb.feats.Number != null || subject?.feats.Number == null) {
+    return verb;
+  }
+
+  const { Number, Person = 3 } = subject.feats;
+  return { ...verb, feats: { ...verb.feats, Number, Person } };
+};
+
 const withInflections = (
   tokens: ParsedToken[],
   tree: number[],
@@ -34,7 +50,7 @@ const withInflections = (
   suggestion.replace(
     /:inflect\((\w+)\)/giu,
     (_match: string, lemma: string) =>
-      inflect({ ...tokens[tree[0]], lemma }) ?? "",
+      inflect({ ...withSubjectAgreement(tokens, tree[0]), lemma }) ?? "",
   );
 
 export default (queries: Query[], sentences: ParsedToken[][]) => {

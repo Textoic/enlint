@@ -61,9 +61,9 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | be familiar/acquainted with                             | Inelegant variations     | `:inflect(know)`                                                                                                                                                                                         |
 | be in need of                                           | Inelegant variations     | `:inflect(need)`                                                                                                                                                                                         |
 | be in possession of                                     | Inelegant variations     | `:inflect(have)`                                                                                                                                                                                         |
-| be not sure                                             | Explained verbs          | `:inflect(doubt)`                                                                                                                                                                                        |
+| be not sure                                             | Explained verbs          | Express the uncertainty directly. Preserve whether the writer lacks knowledge or doubts a claim; 'doubt' does not fit every complement.                                                                  |
 | be not willing                                          | Explained verbs          | `:inflect(refuse)`                                                                                                                                                                                       |
-| be unsure                                               | Explained verbs          | `:inflect(doubt)`                                                                                                                                                                                        |
+| be unsure                                               | Explained verbs          | Express the uncertainty directly. Preserve whether the writer lacks knowledge or doubts a claim; 'doubt' does not fit every complement.                                                                  |
 | be unwilling                                            | Explained verbs          | `:inflect(refuse)`                                                                                                                                                                                       |
 | a beacon of                                             | Clichés                  | Rewrite this phrase to go from 'a beacon of X' to describe it with an adjective that conveys X. Example: 'Her smile, once a beacon of warmth' => 'Her smile, once warm'.                                 |
 | beat (comparison)                                       | AI writing               | 'Beats' turns a comparison into a contest: 'the year beats the amount'. Say which is larger and by how much: 'ten more years add more than twice the amount'                                             |
@@ -95,7 +95,6 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | become/get/make worse                                   | Explained verbs          | `:inflect(worsen)`                                                                                                                                                                                       |
 | become/make better                                      | Explained verbs          | `:inflect(improve)`                                                                                                                                                                                      |
 | become/make broad                                       | Explained verbs          | `:inflect(broaden)`                                                                                                                                                                                      |
-| become/make even                                        | Explained verbs          | `:inflect(even)`                                                                                                                                                                                         |
 | become/make stiff                                       | Explained verbs          | `:inflect(stiffen)`                                                                                                                                                                                      |
 | become/make strong                                      | Explained verbs          | `:inflect(strengthen)`                                                                                                                                                                                   |
 | become/make sweet                                       | Explained verbs          | `:inflect(sweeten)`                                                                                                                                                                                      |
@@ -212,6 +211,7 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | fully grasp                                             | AI writing               | `entirely :inflect(understand)`, `totally :inflect(get)`                                                                                                                                                 |
 | furthermore/moreover/additionally                       | Empty phrases            | `also`, ``                                                                                                                                                                                               |
 | gain an insight                                         | AI writing               | `:inflect(learn)`, `:inflect(understand)`                                                                                                                                                                |
+| gain an insight into                                    | AI writing               | `:inflect(learn) about`, `:inflect(understand)`                                                                                                                                                          |
 | galvanize                                               | AI writing               | `:inflect(motivate)`, `:inflect(inspire)`, `:inflect(rally)`                                                                                                                                             |
 | game-changer                                            | AI writing               | `revolutionary`                                                                                                                                                                                          |
 | garner                                                  | Inelegant variations     | `:inflect(get)`, `:inflect(gain)`                                                                                                                                                                        |
@@ -259,7 +259,8 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | in this section                                         | Empty phrases            | Delete it. The heading already says this                                                                                                                                                                 |
 | inasmuch as                                             | Inelegant variations     | `since`                                                                                                                                                                                                  |
 | incline toward                                          | Inelegant variations     | `:inflect(lean)`                                                                                                                                                                                         |
-| indistinguishable                                       | Inelegant variations     | `identical`, `same`                                                                                                                                                                                      |
+| indistinguishable                                       | Inelegant variations     | `identical`, `the same`                                                                                                                                                                                  |
+| indistinguishable from                                  | Inelegant variations     | `identical to`, `the same as`                                                                                                                                                                            |
 | industry reports                                        | AI writing               | Avoid vague language. Name the reports and who wrote them                                                                                                                                                |
 | an initiative aims to                                   | AI writing               | Say what the initiative does, not what it aims to do. If it has not done it yet, say when it will                                                                                                        |
 | innovative / groundbreaking / avant-garde / newfound    | Inelegant variations     | `:inflect(original)`, `:inflect(new)`, `:inflect(reserve)`                                                                                                                                               |
@@ -298,7 +299,8 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | let's dive into/explore                                 | Empty phrases            | Delete it and start with the content                                                                                                                                                                     |
 | leverage                                                | AI writing               | `:inflect(use)`                                                                                                                                                                                          |
 | load-bearing                                            | AI writing               | Avoid this when used as a metaphor                                                                                                                                                                       |
-| loom large                                              | AI writing               | `inflect(dominate)`                                                                                                                                                                                      |
+| loom large                                              | AI writing               | `:inflect(dominate)`                                                                                                                                                                                     |
+| loom large over                                         | AI writing               | `:inflect(dominate)`                                                                                                                                                                                     |
 | lucubrate                                               | Inelegant variations     | `:inflect(study)`                                                                                                                                                                                        |
 | make a long story short                                 | Clichés                  | `:inflect(summarize)`                                                                                                                                                                                    |
 | make a lot of sense                                     | Inelegant variations     | Say that it is logical: 'the plan makes a lot of sense' => 'the plan is logical'                                                                                                                         |
@@ -350,7 +352,7 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | plainly                                                 | AI writing               | `clearly`, `simply`                                                                                                                                                                                      |
 | play a pivotal/crucial role                             | AI writing               | Say what the person or thing actually did, e.g. 'he played a pivotal role in the deal' => 'he made the deal happen'                                                                                      |
 | a potential risk/concern                                | AI writing               | A risk is already potential. Drop the adjective, or say how likely the harm is                                                                                                                           |
-| potentially lead to                                     | AI writing               | `can :inflect(cause)`                                                                                                                                                                                    |
+| potentially lead to                                     | AI writing               | `:inflect(cause)`                                                                                                                                                                                        |
 | pre-fix                                                 | AI writing               | Say what you fixed, and when                                                                                                                                                                             |
 | predate                                                 | Inelegant variations     | Write 'happen before', ideally say when                                                                                                                                                                  |
 | prepossessing                                           | Inelegant variations     | `attractive`                                                                                                                                                                                             |
@@ -383,9 +385,8 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | seamlessly                                              | AI writing               | `smoothly`, `easily`                                                                                                                                                                                     |
 | send shockwaves                                         | AI writing               | `:inflect(reverberate)`, `:inflect(make) waves`, `:inflect(ripple)`                                                                                                                                      |
 | a sense of (noun)                                       | AI writing               | Rewrite using a single noun instead of a phrase. E.g. 'his sense of isolation' => 'his isolation', 'a sense of self' => 'individuality'                                                                  |
-| a sense of anticipation                                 | Clichés                  | Rewrite this whole sentence to describe the person as 'anxious' or 'nervous'                                                                                                                             |
 | serve the purpose of                                    | Inelegant variations     | `:inflect(help)`                                                                                                                                                                                         |
-| serve/stand/function/operate as                         | AI writing               | `inflect(be)`                                                                                                                                                                                            |
+| serve/stand/function/operate as                         | AI writing               | `:inflect(be)`                                                                                                                                                                                           |
 | set the stage for                                       | AI writing               | Say what happened next                                                                                                                                                                                   |
 | shape the public opinion                                | AI writing               | Say who ends up believing what, instead of 'shaping public opinion'                                                                                                                                      |
 | shared understanding                                    | AI writing               | Cut 'a shared understanding'. Say what the people agree on: 'They reached a shared understanding of the plan' becomes 'They agreed on the plan'                                                          |
@@ -395,7 +396,6 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | shimmer / glimmer / glint / glitter / glisten           | Inelegant variations     | `:inflect(shine)`, `:inflect(sparkle)`, `:inflect(glow)`, `:inflect(beam)`                                                                                                                               |
 | showcase                                                | AI writing               | `:inflect(show)`                                                                                                                                                                                         |
 | significant                                             | AI writing               | Prefer a more common, shorter version of the same notion: important, major or big                                                                                                                        |
-| sit (place)                                             | AI writing               | A thing does not 'sit' anywhere: 'the rarest words sit with specialists'. Say what is true of it: 'only specialists use the rarest words'                                                                |
 | smoke the peace pipe                                    | Clichés                  | `:inflect(make) peace`                                                                                                                                                                                   |
 | the societal expectation                                | AI writing               | `social :inflect(expectation)`                                                                                                                                                                           |
 | spate                                                   | Inelegant variations     | `:inflect(flood)`                                                                                                                                                                                        |
@@ -525,8 +525,6 @@ broader ones.
 **analysis** — an analysis of the data  
 **and** — after all is said and done; each and every; few and far between; for all intents and purposes; hale and hearty; in this day and age; trials and tribulations  
 **anticipate** — not anticipate  
-**anticipation** — a sense of anticipation  
-**anything** — sit (place)  
 **apparent** — become known/apparent  
 **appearance** — cameo appearance  
 **appears** — it seems/appears that  
@@ -543,23 +541,20 @@ broader ones.
 **attempt** — make an attempt  
 **attention** — meticulous attention  
 **audacious** — audacious  
-**audience** — sit (place)  
-**author** — sit (place)  
 **avant-garde** — innovative / groundbreaking / avant-garde / newfound  
 **avenue** — a new avenue  
 **aware** — be aware/cognizant/conscious of; become aware of  
 **away** — strip away  
-**back** — sit (place)  
 **ball** — land (place)  
 **base** — the evidence base  
 **basis** — on a regular basis; on the basis of  
-**be** — after all is said and done; as far as I am concerned; be a testament to; be aware/cognizant/conscious of; be familiar/acquainted with; be in need of; be in possession of; be not sure; be not willing; be unsure; be unwilling; he is the man who is; is a reminder; it could be suggested that; it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; land (place); let bygones be bygones; might be a reason why/for; she is the woman who is; sit (place); the stakes are high; that is to say; to be honest; what is the reason  
+**be** — after all is said and done; as far as I am concerned; be a testament to; be aware/cognizant/conscious of; be familiar/acquainted with; be in need of; be in possession of; be not sure; be not willing; be unsure; be unwilling; he is the man who is; is a reminder; it could be suggested that; it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; land (place); let bygones be bygones; might be a reason why/for; she is the woman who is; the stakes are high; that is to say; to be honest; what is the reason  
 **beacon** — a beacon of  
 **beat** — beat (comparison); beat a retreat  
 **beats** — beat (comparison)  
 **beauteous** — beauteous / ravishing / splendiferous / pulchritudinous  
 **beauty** — natural beauty  
-**become** — become aware of; become dry; become known/apparent; become liquid; become pregnant; become solid; become/get different; become/get established; become/get hot; become/get large; become/get smaller/shorter; become/get smaller/shorter than; become/get taller/bigger; become/get taller/bigger than; become/get/grow old; become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse; become/make better; become/make broad; become/make even; become/make stiff; become/make strong; become/make sweet; become/make thick  
+**become** — become aware of; become dry; become known/apparent; become liquid; become pregnant; become solid; become/get different; become/get established; become/get hot; become/get large; become/get smaller/shorter; become/get smaller/shorter than; become/get taller/bigger; become/get taller/bigger than; become/get/grow old; become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse; become/make better; become/make broad; become/make stiff; become/make strong; become/make sweet; become/make thick  
 **bee** — busy as a bee  
 **been** — might have been a reason why/for  
 **beg** — beg the question  
@@ -570,7 +565,7 @@ broader ones.
 **between** — few and far between; hang in the air between; the question hanging between them; the question hangs between them  
 **beyond** — beyond a shadow of a doubt  
 **bigger** — become/get taller/bigger; become/get taller/bigger than  
-**bird** — land (place); sit (place)  
+**bird** — land (place)  
 **bit** — bite off more than one can chew  
 **bit-for-bit** — byte-for-byte  
 **bit-identical** — byte-identical/bit-identical  
@@ -585,13 +580,11 @@ broader ones.
 **bolster** — bolster  
 **bonus** — added bonus  
 **boundary** — push boundaries  
-**boy** — sit (place)  
 **branch** — hold out an olive branch  
 **breath** — breath coming in ragged gasps  
 **brief** — brief moment  
 **broad** — become/make broad  
 **broader** — reflect broader  
-**brother** — sit (place)  
 **build** — built on top of  
 **bury** — bury the hatchet  
 **bustle** — bustle  
@@ -608,7 +601,7 @@ broader ones.
 **carefully** — carefully constructed; choose one's words carefully  
 **carry** — carry a weight  
 **case** — in the event/case of; it might be the case/possible that  
-**cat** — land (place); sit (place)  
+**cat** — land (place)  
 **catalyse** — catalyze  
 **catalysed** — catalyze  
 **catalysing** — catalyze  
@@ -624,7 +617,6 @@ broader ones.
 **chef** — beat (comparison)  
 **chest** — heart pounding in one's chest  
 **chew** — bite off more than one can chew  
-**child** — sit (place)  
 **choice** — alternative choice  
 **choose** — choose one's words carefully  
 **cite** — observers have cited  
@@ -643,7 +635,6 @@ broader ones.
 **coming** — breath coming in ragged gasps  
 **commence** — commence / dive headfirst  
 **commitment** — commitment to; a commitment to excellence; an unwavering commitment  
-**committee** — sit (place)  
 **complex** — a complex interplay; navigate the complex  
 **complexity** — add a layer of complexity  
 **compliance** — ensure compliance  
@@ -672,7 +663,6 @@ broader ones.
 **course** — during the course of; over the course of  
 **critic** — experts/critics argue  
 **critical** — it is important/critical/crucial to; it is important/critical/crucial/desirable to  
-**crowd** — sit (place)  
 **crucial** — a crucial/pivotal/vital/key role/moment; it is important/critical/crucial to; it is important/critical/crucial/desirable to; play a pivotal/crucial role  
 **crucible** — a crucible of  
 **crystal** — clear as crystal  
@@ -705,13 +695,10 @@ broader ones.
 **dimly** — dimly lit  
 **dive** — commence / dive headfirst; deep dive; let's dive into/explore  
 **diverse** — a diverse perspective  
-**do** — beat (comparison); do not remember; land (place); sit (place)  
-**doctor** — sit (place)  
-**dog** — sit (place)  
+**do** — beat (comparison); do not remember; land (place)  
 **done** — after all is said and done; easier said than done  
 **doubt** — beyond a shadow of a doubt  
-**down** — beat (comparison); sit (place)  
-**driver** — sit (place)  
+**down** — beat (comparison)  
 **drone** — land (place)  
 **drop** — cause a drop in  
 **drummer** — beat (comparison)  
@@ -741,10 +728,8 @@ broader ones.
 **equal** — all things being equal  
 **established** — become/get established  
 **estimation** — in my opinion/view/estimation/judgement  
-**even** — become/make even  
 **event** — in the event/case of  
 **every** — each and every  
-**everything** — sit (place)  
 **evidence** — the evidence base  
 **evolving** — evolving landscape  
 **exact** — exact same  
@@ -762,10 +747,8 @@ broader ones.
 **fact** — actual fact; as a matter of fact; despite the challenge/fact; the fact that  
 **fairly** — rather / somewhat / fairly / quite / pretty  
 **familiar** — be familiar/acquainted with  
-**family** — sit (place)  
 **far** — as far as I am concerned; few and far between  
 **fast-paced** — fast-paced  
-**father** — sit (place)  
 **feel** — feel the necessity for; the way I think/feel about it  
 **few** — few and far between  
 **figure** — a prominent figure  
@@ -780,14 +763,13 @@ broader ones.
 **foreseeable** — foreseeable future  
 **forward** — a step forward  
 **foster** — foster  
-**friend** — sit (place)  
-**from** — from my personal perspective/standpoint; from the point of view; from the point of view of  
+**from** — from my personal perspective/standpoint; from the point of view; from the point of view of; indistinguishable; indistinguishable from  
 **fully** — fully grasp; not fully understand  
 **function** — serve/stand/function/operate as  
 **further** — without further ado  
 **furthermore** — furthermore/moreover/additionally  
 **future** — foreseeable future; pave the way for the future  
-**gain** — gain an insight  
+**gain** — gain an insight; gain an insight into  
 **galvanise** — galvanize  
 **galvanize** — galvanize  
 **game-changer** — game-changer  
@@ -798,7 +780,6 @@ broader ones.
 **genuinely** — genuinely  
 **get** — become/get different; become/get established; become/get hot; become/get large; become/get smaller/shorter; become/get smaller/shorter than; become/get taller/bigger; become/get taller/bigger than; become/get/grow old; become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse  
 **gig** — land (place)  
-**girl** — sit (place)  
 **give** — give an account of; give rise to  
 **glimmer** — shimmer / glimmer / glint / glitter / glisten  
 **glint** — shimmer / glimmer / glint / glitter / glisten  
@@ -818,15 +799,13 @@ broader ones.
 **grounds** — on the grounds that  
 **groundwork** — lay the groundwork  
 **grow** — become/get/grow old  
-**guest** — sit (place)  
-**guy** — sit (place)  
 **hale** — hale and hearty  
 **hand** — at the hands of  
 **hang** — hang in the air between; the question hangs between them  
 **hanging** — the question hanging between them  
 **harness** — harness  
 **hatchet** — bury the hatchet  
-**have** — have knowledge of; have the effect of; land (place); might have been a reason why/for; observers have cited; sit (place)  
+**have** — have knowledge of; have the effect of; land (place); might have been a reason why/for; observers have cited  
 **he** — he is the man who is  
 **head** — off the top of my head  
 **headfirst** — commence / dive headfirst  
@@ -856,7 +835,7 @@ broader ones.
 **inasmuch** — inasmuch as  
 **incline** — incline toward  
 **indelible** — a lasting/indelible mark  
-**indistinguishable** — indistinguishable  
+**indistinguishable** — indistinguishable; indistinguishable from  
 **industry** — industry reports  
 **initiative** — an initiative aims to  
 **injury** — add insult to injury  
@@ -864,7 +843,7 @@ broader ones.
 **innovative** — innovative / groundbreaking / avant-garde / newfound  
 **innovatory** — innovative / groundbreaking / avant-garde / newfound  
 **inoperative** — render inoperative  
-**insight** — gain an insight; provide insight  
+**insight** — gain an insight; gain an insight into; provide insight  
 **inspire** — continue to inspire  
 **insult** — add insult to injury  
 **intellectualize** — cerebrate / ideate / intellectualize / logicalize  
@@ -876,29 +855,25 @@ broader ones.
 **intersection** — at the intersection of  
 **intervention** — target an intervention  
 **interview** — land (place)  
-**into** — delve into; put into words; woven into  
+**into** — delve into; gain an insight; gain an insight into; put into words; woven into  
 **intricacy** — intricacies  
 **intricate** — intricate  
 **introduce** — introduce for the first time  
-**it** — beat (comparison); it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; it seems to me; it seems/appears that; land (place); sit (place); the way I see it; the way I think/feel about it; when it comes to  
-**its** — beat (comparison); land (place); sit (place)  
+**it** — beat (comparison); it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; it seems to me; it seems/appears that; land (place); the way I see it; the way I think/feel about it; when it comes to  
+**its** — beat (comparison); land (place)  
 **jet** — land (place)  
 **job** — land (place)  
 **journey** — the journey begins  
-**judge** — sit (place)  
 **judgement** — cloud one's judgement; in my opinion/view/estimation/judgement  
-**jury** — sit (place)  
 **just** — just only  
 **juxtapose** — juxtapose  
 **key** — a crucial/pivotal/vital/key role/moment  
-**kid** — sit (place)  
 **kind** — kind of / sort of  
-**king** — sit (place)  
 **knowledge** — have knowledge of  
 **known** — become known/apparent  
 **land** — land (place); land near/around  
 **landscape** — evolving landscape; landscape  
-**large** — become/get large; loom large  
+**large** — become/get large; loom large; loom large over  
 **last** — last but not least  
 **lasting** — a lasting/indelible mark; symbolize its ongoing/enduring/lasting  
 **lay** — lay eyes on; lay the groundwork  
@@ -917,14 +892,14 @@ broader ones.
 **load-bearing** — load-bearing  
 **logicalize** — cerebrate / ideate / intellectualize / logicalize  
 **longer** — become/get/make longer; matter (verb)  
-**loom** — loom large  
+**loom** — loom large; loom large over  
 **loose** — at loose ends  
 **lot** — make a lot of sense  
 **loudly** — call loudly; speak loudly  
 **lucubrate** — lucubrate  
 **magnitude** — by orders of magnitude  
-**make** — become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse; become/make better; become/make broad; become/make even; become/make stiff; become/make strong; become/make sweet; become/make thick; make a long story short; make a lot of sense; make an attempt  
-**man** — he is the man who is; sit (place)  
+**make** — become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse; become/make better; become/make broad; become/make stiff; become/make strong; become/make sweet; become/make thick; make a long story short; make a lot of sense; make an attempt  
+**man** — he is the man who is  
 **mark** — leave a mark; mark a turning point; represent/mark a shift  
 **matter** — as a matter of fact; matter (verb)  
 **may** — may vary  
@@ -937,7 +912,6 @@ broader ones.
 **more** — bite off more than one can chew; more specifically  
 **moreover** — furthermore/moreover/additionally  
 **most** — for the most part; most profound  
-**mother** — sit (place)  
 **mount** — mounting pressure  
 **multifaceted** — multifaceted  
 **multiplicity** — multiplicity  
@@ -957,7 +931,6 @@ broader ones.
 **never** — matter (verb)  
 **new** — a new avenue  
 **newfound** — innovative / groundbreaking / avant-garde / newfound  
-**nobody** — sit (place)  
 **not** — be not sure; be not willing; cannot help but; do not remember; last but not least; matter (verb); not anticipate; not fully understand  
 **notably** — importantly/notably/interestingly  
 **note** — it is worth noting; it seems important to note  
@@ -965,7 +938,7 @@ broader ones.
 **nuanced** — nuanced  
 **observer** — observers have cited  
 **ocean** — boil the ocean  
-**of** — add a layer of complexity; along the lines of; an analysis of the data; as a matter of fact; as a result of; at the end of the day; at the hands of; at the intersection of; be aware/cognizant/conscious of; be in need of; be in possession of; a beacon of; become aware of; beyond a shadow of a doubt; built on top of; by cause/reason/virtue of; by orders of magnitude; a crucible of; during the course of; for the purpose of; from the point of view; from the point of view of; give an account of; have knowledge of; have the effect of; identify an area of improvement; in spite of; in the event/case of; in the heart of; in the nature of; in the neighborhood of; in the process of; in the realm of; in the scheme of things; kind of / sort of; make a lot of sense; a myriad/plethora of; off the top of my head; on the basis of; over the course of; a sense of (noun); a sense of anticipation; serve the purpose of; a symphony of; think in terms of; through the agency/medium of; with a grain/pinch of salt; with the advent of  
+**of** — add a layer of complexity; along the lines of; an analysis of the data; as a matter of fact; as a result of; at the end of the day; at the hands of; at the intersection of; be aware/cognizant/conscious of; be in need of; be in possession of; a beacon of; become aware of; beyond a shadow of a doubt; built on top of; by cause/reason/virtue of; by orders of magnitude; a crucible of; during the course of; for the purpose of; from the point of view; from the point of view of; give an account of; have knowledge of; have the effect of; identify an area of improvement; in spite of; in the event/case of; in the heart of; in the nature of; in the neighborhood of; in the process of; in the realm of; in the scheme of things; kind of / sort of; make a lot of sense; a myriad/plethora of; off the top of my head; on the basis of; over the course of; a sense of (noun); serve the purpose of; a symphony of; think in terms of; through the agency/medium of; with a grain/pinch of salt; with the advent of  
 **off** — bite off more than one can chew; off the top of my head  
 **offer** — offer/present/provide something unique/valuable  
 **oft** — oft  
@@ -984,23 +957,19 @@ broader ones.
 **order** — by orders of magnitude; in order to  
 **organic** — matter (verb)  
 **out** — hold out an olive branch  
-**over** — over the course of  
+**over** — loom large; loom large over; over the course of  
 **owing** — owing to  
 **paradigm** — paradigm  
 **part** — for the most part; land (place)  
 **particulate** — matter (verb)  
-**passenger** — sit (place)  
-**patient** — sit (place)  
 **pave** — pave the way; pave the way for the future  
 **peace** — smoke the peace pipe  
 **per** — beat (comparison)  
 **performance** — an exceptional performance  
-**person** — sit (place)  
 **personae** — personae  
 **personal** — from my personal perspective/standpoint  
 **personally** — imo / imho / personally  
 **perspective** — a diverse perspective; from my personal perspective/standpoint  
-**pianist** — sit (place)  
 **pilot** — land (place)  
 **pinch** — with a grain/pinch of salt  
 **pipe** — smoke the peace pipe  
@@ -1008,7 +977,6 @@ broader ones.
 **plainly** — plainly  
 **plane** — land (place)  
 **play** — play a pivotal/crucial role  
-**player** — sit (place)  
 **plethora** — a myriad/plethora of  
 **point** — at a point in time; at that point in time; at this point in time; focal point; from the point of view; from the point of view of; mark a turning point; a turning point; up to the time/moment/point when  
 **possession** — be in possession of  
@@ -1049,7 +1017,6 @@ broader ones.
 **pursuit** — a relentless pursuit  
 **push** — push boundaries  
 **put** — put into words; utilize / utilise / put to use  
-**queen** — sit (place)  
 **question** — beg the question; the question hanging between them; the question hangs between them; raise an important question  
 **quick** — quick as a flash  
 **quietly** — speak/say quietly  
@@ -1071,7 +1038,6 @@ broader ones.
 **re-verifies** — re-derive/re-verify/re-measure  
 **re-verify** — re-derive/re-verify/re-measure  
 **re-verifying** — re-derive/re-verify/re-measure  
-**reader** — sit (place)  
 **realize** — than you think  
 **realm** — in the realm of; realm  
 **reason** — by cause/reason/virtue of; for the reason that; might be a reason why/for; might have been a reason why/for; what is the reason  
@@ -1113,7 +1079,7 @@ broader ones.
 **seem** — it seems to me  
 **seems** — it seems important to note; it seems/appears that  
 **send** — send shockwaves  
-**sense** — make a lot of sense; a renewed sense; a sense of (noun); a sense of anticipation  
+**sense** — make a lot of sense; a renewed sense; a sense of (noun)  
 **serve** — serve the purpose of; serve/stand/function/operate as  
 **set** — set the stage for  
 **shadow** — beyond a shadow of a doubt  
@@ -1134,16 +1100,12 @@ broader ones.
 **showcases** — showcase  
 **showcasing** — showcase  
 **significant** — significant  
-**sister** — sit (place)  
-**sit** — sit (place)  
-**sitter** — sit (place)  
 **skill** — hone one's skills  
 **slowly** — walk slowly  
 **smaller** — become/get smaller/shorter; become/get smaller/shorter than  
 **smoke** — smoke the peace pipe  
 **societal** — the societal expectation  
 **solid** — become solid  
-**something** — sit (place)  
 **somewhat** — rather / somewhat / fairly / quite / pretty  
 **sooner** — easier said than done  
 **sort** — kind of / sort of  
@@ -1173,7 +1135,6 @@ broader ones.
 **strongly** — want/need strongly/desperately  
 **structural** — structural  
 **structurally** — structurally  
-**student** — sit (place)  
 **subject** — matter (verb)  
 **suddenly** — leave suddenly  
 **suggest** — it could be suggested that  
@@ -1196,7 +1157,6 @@ broader ones.
 **tapestry** — a tapestry of  
 **target** — target an intervention  
 **tbh** — tbh  
-**teacher** — sit (place)  
 **tendency** — exhibit a tendency to  
 **terms** — think in terms of  
 **testament** — be a testament to; a testament to  
@@ -1208,10 +1168,9 @@ broader ones.
 **think** — than you think; think in terms of; the way I think/feel about it  
 **this** — at a point in time; at this point in time; in this day and age; in this section  
 **thrilling** — thrilling  
-**through** — sit (place); through the agency/medium of  
+**through** — through the agency/medium of  
 **thrum** — thrum  
 **thusly** — thusly  
-**tight** — sit (place)  
 **tightly** — hold tightly  
 **time** — at a point in time; at that point in time; at the present time; at this point in time; introduce for the first time; up to the time/moment/point when  
 **tirelessly** — work tirelessly  
@@ -1243,7 +1202,7 @@ broader ones.
 **unsure** — be unsure  
 **unwavering** — unwavering; an unwavering commitment  
 **unwilling** — be unwilling  
-**up** — sit (place); up to the time/moment/point when  
+**up** — up to the time/moment/point when  
 **us** — let's dive into/explore  
 **use** — utilize / utilise / put to use  
 **utilise** — utilize / utilise / put to use  
@@ -1258,7 +1217,6 @@ broader ones.
 **very** — the very  
 **vibrant** — vibrant  
 **view** — from the point of view; from the point of view of; in my opinion/view/estimation/judgement; with a view to  
-**viewer** — sit (place)  
 **virtue** — by cause/reason/virtue of  
 **vis-a-vis** — vis-a-vis  
 **vis-à-vis** — vis-a-vis  
@@ -1279,12 +1237,11 @@ broader ones.
 **whether** — as to whether  
 **whilst** — whilst  
 **white** — matter (verb); white as a sheet  
-**who** — sit (place)  
 **why** — might be a reason why/for; might have been a reason why/for  
 **willing** — be not willing  
 **with** — align with; associated with; be familiar/acquainted with; connected with/to; green with envy; in accordance with; in association with; in connection with/to; resonate with; with a grain/pinch of salt; with a view to; with or in regard/reference to; with practiced ease; with the advent of; with the condition that  
 **without** — it goes without saying; without further ado  
-**woman** — she is the woman who is; sit (place)  
+**woman** — she is the woman who is  
 **word** — choose one's words carefully  
 **words** — put into words  
 **work** — work tirelessly  
@@ -1292,7 +1249,6 @@ broader ones.
 **worse** — become/get/make worse  
 **worth** — it is worth noting; it seems important to note  
 **woven** — woven into  
-**writer** — sit (place)  
 **yet** — as yet  
 **you** — than you think
 
@@ -1353,7 +1309,7 @@ Default message: _Replace redundant expressions with stronger single words_
 | introduce for the first time | `introduce`         |
 | more specifically            | `specifically`      |
 
-### Inelegant variations (141)
+### Inelegant variations (142)
 
 Rare words and long expressions standing in for common short ones, often chosen to avoid repeating a word. Sometimes this produces better prose. Usually it does not.
 
@@ -1440,7 +1396,8 @@ Default message: _Prefer short, common words over rare words and long expression
 | in the neighborhood of                                  | `around`                                                                                                                             |
 | inasmuch as                                             | `since`                                                                                                                              |
 | incline toward                                          | `:inflect(lean)`                                                                                                                     |
-| indistinguishable                                       | `identical`, `same`                                                                                                                  |
+| indistinguishable                                       | `identical`, `the same`                                                                                                              |
+| indistinguishable from                                  | `identical to`, `the same as`                                                                                                        |
 | innovative / groundbreaking / avant-garde / newfound    | `:inflect(original)`, `:inflect(new)`, `:inflect(reserve)`                                                                           |
 | internalize                                             | `:inflect(absorb)`, `:inflect(learn)`                                                                                                |
 | interplay                                               | `:inflect(interaction)`                                                                                                              |
@@ -1503,56 +1460,55 @@ Default message: _Prefer short, common words over rare words and long expression
 | with or in regard/reference to                          | `about`                                                                                                                              |
 | with the condition that                                 | `if`                                                                                                                                 |
 
-### Explained verbs (42)
+### Explained verbs (41)
 
 A verb plus a modifier where one stronger verb already exists. "Walk slowly" is "crawl"; "become smaller" is "shrink".
 
 Default message: _Avoid verb + adverb constructions when there's a stronger, shorter alternative_
 
-| Expression                      | Replace with                    |
-| ------------------------------- | ------------------------------- |
-| be not sure                     | `:inflect(doubt)`               |
-| be not willing                  | `:inflect(refuse)`              |
-| be unsure                       | `:inflect(doubt)`               |
-| be unwilling                    | `:inflect(refuse)`              |
-| become aware of                 | `:inflect(realize)`             |
-| become dry                      | `:inflect(dry)`                 |
-| become known/apparent           | `:inflect(emerge)`              |
-| become liquid                   | `:inflect(liquefy)`             |
-| become pregnant                 | `:inflect(conceive)`            |
-| become solid                    | `:inflect(solidify)`            |
-| become/get different            | `:inflect(change)`              |
-| become/get established          | `:inflect(establish)`           |
-| become/get hot                  | `:inflect(heat)`                |
-| become/get large                | `:inflect(enlarge)`             |
-| become/get smaller/shorter      | `:inflect(shrink)`              |
-| become/get smaller/shorter than | `:inflect(shrink) to less than` |
-| become/get taller/bigger        | `:inflect(grow)`                |
-| become/get taller/bigger than   | `:inflect(grow) bigger than`    |
-| become/get/grow old             | `:inflect(age)`                 |
-| become/get/make blacker         | `:inflect(blacken)`             |
-| become/get/make cold            | `:inflect(chill)`               |
-| become/get/make damp            | `:inflect(dampen)`              |
-| become/get/make darker          | `:inflect(darken)`              |
-| become/get/make deep            | `:inflect(deepen)`              |
-| become/get/make lighter         | `:inflect(lighten)`             |
-| become/get/make longer          | `:inflect(lengthen)`            |
-| become/get/make stronger        | `:inflect(strengthen)`          |
-| become/get/make worse           | `:inflect(worsen)`              |
-| become/make better              | `:inflect(improve)`             |
-| become/make broad               | `:inflect(broaden)`             |
-| become/make even                | `:inflect(even)`                |
-| become/make stiff               | `:inflect(stiffen)`             |
-| become/make strong              | `:inflect(strengthen)`          |
-| become/make sweet               | `:inflect(sweeten)`             |
-| become/make thick               | `:inflect(thicken)`             |
-| call loudly                     | `:inflect(cry)`                 |
-| hold tightly                    | `:inflect(clutch)`              |
-| leave suddenly                  | `:inflect(disappear)`           |
-| speak loudly                    | `:inflect(shout)`               |
-| speak/say quietly               | `:inflect(whisper)`             |
-| walk slowly                     | `:inflect(stroll)`              |
-| want/need strongly/desperately  | `:inflect(crave)`               |
+| Expression                      | Replace with                                                                                                                            |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| be not sure                     | Express the uncertainty directly. Preserve whether the writer lacks knowledge or doubts a claim; 'doubt' does not fit every complement. |
+| be not willing                  | `:inflect(refuse)`                                                                                                                      |
+| be unsure                       | Express the uncertainty directly. Preserve whether the writer lacks knowledge or doubts a claim; 'doubt' does not fit every complement. |
+| be unwilling                    | `:inflect(refuse)`                                                                                                                      |
+| become aware of                 | `:inflect(realize)`                                                                                                                     |
+| become dry                      | `:inflect(dry)`                                                                                                                         |
+| become known/apparent           | `:inflect(emerge)`                                                                                                                      |
+| become liquid                   | `:inflect(liquefy)`                                                                                                                     |
+| become pregnant                 | `:inflect(conceive)`                                                                                                                    |
+| become solid                    | `:inflect(solidify)`                                                                                                                    |
+| become/get different            | `:inflect(change)`                                                                                                                      |
+| become/get established          | `:inflect(establish)`                                                                                                                   |
+| become/get hot                  | `:inflect(heat)`                                                                                                                        |
+| become/get large                | `:inflect(enlarge)`                                                                                                                     |
+| become/get smaller/shorter      | `:inflect(shrink)`                                                                                                                      |
+| become/get smaller/shorter than | `:inflect(shrink) to less than`                                                                                                         |
+| become/get taller/bigger        | `:inflect(grow)`                                                                                                                        |
+| become/get taller/bigger than   | `:inflect(grow) bigger than`                                                                                                            |
+| become/get/grow old             | `:inflect(age)`                                                                                                                         |
+| become/get/make blacker         | `:inflect(blacken)`                                                                                                                     |
+| become/get/make cold            | `:inflect(chill)`                                                                                                                       |
+| become/get/make damp            | `:inflect(dampen)`                                                                                                                      |
+| become/get/make darker          | `:inflect(darken)`                                                                                                                      |
+| become/get/make deep            | `:inflect(deepen)`                                                                                                                      |
+| become/get/make lighter         | `:inflect(lighten)`                                                                                                                     |
+| become/get/make longer          | `:inflect(lengthen)`                                                                                                                    |
+| become/get/make stronger        | `:inflect(strengthen)`                                                                                                                  |
+| become/get/make worse           | `:inflect(worsen)`                                                                                                                      |
+| become/make better              | `:inflect(improve)`                                                                                                                     |
+| become/make broad               | `:inflect(broaden)`                                                                                                                     |
+| become/make stiff               | `:inflect(stiffen)`                                                                                                                     |
+| become/make strong              | `:inflect(strengthen)`                                                                                                                  |
+| become/make sweet               | `:inflect(sweeten)`                                                                                                                     |
+| become/make thick               | `:inflect(thicken)`                                                                                                                     |
+| call loudly                     | `:inflect(cry)`                                                                                                                         |
+| hold tightly                    | `:inflect(clutch)`                                                                                                                      |
+| leave suddenly                  | `:inflect(disappear)`                                                                                                                   |
+| speak loudly                    | `:inflect(shout)`                                                                                                                       |
+| speak/say quietly               | `:inflect(whisper)`                                                                                                                     |
+| walk slowly                     | `:inflect(stroll)`                                                                                                                      |
+| want/need strongly/desperately  | `:inflect(crave)`                                                                                                                       |
 
 ### Hedges (12)
 
@@ -1609,7 +1565,7 @@ Default message: _Avoid formal or academic phrases if you aim for a natural tone
 | it is important/critical/crucial/desirable to | Avoid formal or academic phrases if you aim for a natural tone |
 | with the advent of                            | Avoid formal or academic phrases if you aim for a natural tone |
 
-### Clichés (35)
+### Clichés (34)
 
 Overused expressions that most readers have already seen a hundred times before. They add nothing new, don't engage readers and make your content look generic.
 
@@ -1644,7 +1600,6 @@ Default message: _Avoid clichés that make your writing stale_
 | the question hanging between them | Rewrite this sentence to succinctly describe how characters stood physically.                                                                                                                            |
 | the question hangs between them   | Rewrite this sentence to succinctly describe how characters stood physically.                                                                                                                            |
 | quick as a flash                  | `quick`                                                                                                                                                                                                  |
-| a sense of anticipation           | Rewrite this whole sentence to describe the person as 'anxious' or 'nervous'                                                                                                                             |
 | smoke the peace pipe              | `:inflect(make) peace`                                                                                                                                                                                   |
 | a tapestry of                     | If used as a tailoring metaphor, rewrite this whole sentence to remove it. Describe the concrete actions or details.                                                                                     |
 | a testament to                    | Rewrite this whole sentence to avoid using 'testament' as a metaphor. Describe something as 'proof' or 'evidence' instead.                                                                               |
@@ -1653,7 +1608,7 @@ Default message: _Avoid clichés that make your writing stale_
 | with a grain/pinch of salt        | `with caution`                                                                                                                                                                                           |
 | with practiced ease               | `effortlessly`                                                                                                                                                                                           |
 
-### AI writing (176)
+### AI writing (177)
 
 Words and expressions that turn up constantly in text generated by language models. None of them is wrong on its own; together they are a house style, and readers have learned to recognize it.
 
@@ -1717,6 +1672,7 @@ Default message: _Avoid words and expressions that are common in AI-generated wr
 | foster                                             | `:inflect(encourage)`, `:inflect(support)`                                                                                                                                             |
 | fully grasp                                        | `entirely :inflect(understand)`, `totally :inflect(get)`                                                                                                                               |
 | gain an insight                                    | `:inflect(learn)`, `:inflect(understand)`                                                                                                                                              |
+| gain an insight into                               | `:inflect(learn) about`, `:inflect(understand)`                                                                                                                                        |
 | galvanize                                          | `:inflect(motivate)`, `:inflect(inspire)`, `:inflect(rally)`                                                                                                                           |
 | game-changer                                       | `revolutionary`                                                                                                                                                                        |
 | ground-truth                                       | `reference`                                                                                                                                                                            |
@@ -1742,7 +1698,8 @@ Default message: _Avoid words and expressions that are common in AI-generated wr
 | leave a mark                                       | `:inflect(make) an impact`, `:inflect(impress)`                                                                                                                                        |
 | leverage                                           | `:inflect(use)`                                                                                                                                                                        |
 | load-bearing                                       | Avoid this when used as a metaphor                                                                                                                                                     |
-| loom large                                         | `inflect(dominate)`                                                                                                                                                                    |
+| loom large                                         | `:inflect(dominate)`                                                                                                                                                                   |
+| loom large over                                    | `:inflect(dominate)`                                                                                                                                                                   |
 | mark a turning point                               | Say what changed and when, e.g. 'it marked a turning point in the war' => 'from then on the war went the other way'                                                                    |
 | matter (verb)                                      | Saying that something matters tells the reader nothing about it: 'That is why the year you start matters so much'. Say what it changes: 'Start ten years sooner and the total doubles' |
 | meticulous                                         | Rewrite using 'detailed', 'accurate' or 'thorough' if describing something, or 'perfectionist' or 'conscientious' if describing someone                                                |
@@ -1769,7 +1726,7 @@ Default message: _Avoid words and expressions that are common in AI-generated wr
 | plainly                                            | `clearly`, `simply`                                                                                                                                                                    |
 | play a pivotal/crucial role                        | Say what the person or thing actually did, e.g. 'he played a pivotal role in the deal' => 'he made the deal happen'                                                                    |
 | a potential risk/concern                           | A risk is already potential. Drop the adjective, or say how likely the harm is                                                                                                         |
-| potentially lead to                                | `can :inflect(cause)`                                                                                                                                                                  |
+| potentially lead to                                | `:inflect(cause)`                                                                                                                                                                      |
 | pre-fix                                            | Say what you fixed, and when                                                                                                                                                           |
 | profound                                           | `deep`                                                                                                                                                                                 |
 | a prominent figure                                 | `notable :inflect(person)`, `key :inflect(individual)`                                                                                                                                 |
@@ -1791,7 +1748,7 @@ Default message: _Avoid words and expressions that are common in AI-generated wr
 | seamlessly                                         | `smoothly`, `easily`                                                                                                                                                                   |
 | send shockwaves                                    | `:inflect(reverberate)`, `:inflect(make) waves`, `:inflect(ripple)`                                                                                                                    |
 | a sense of (noun)                                  | Rewrite using a single noun instead of a phrase. E.g. 'his sense of isolation' => 'his isolation', 'a sense of self' => 'individuality'                                                |
-| serve/stand/function/operate as                    | `inflect(be)`                                                                                                                                                                          |
+| serve/stand/function/operate as                    | `:inflect(be)`                                                                                                                                                                         |
 | set the stage for                                  | Say what happened next                                                                                                                                                                 |
 | shape the public opinion                           | Say who ends up believing what, instead of 'shaping public opinion'                                                                                                                    |
 | shared understanding                               | Cut 'a shared understanding'. Say what the people agree on: 'They reached a shared understanding of the plan' becomes 'They agreed on the plan'                                        |
@@ -1799,7 +1756,6 @@ Default message: _Avoid words and expressions that are common in AI-generated wr
 | shed light on                                      | `:inflect(explain)`, `:inflect(clarify)`, `:inflect(reveal)`                                                                                                                           |
 | showcase                                           | `:inflect(show)`                                                                                                                                                                       |
 | significant                                        | Prefer a more common, shorter version of the same notion: important, major or big                                                                                                      |
-| sit (place)                                        | A thing does not 'sit' anywhere: 'the rarest words sit with specialists'. Say what is true of it: 'only specialists use the rarest words'                                              |
 | the societal expectation                           | `social :inflect(expectation)`                                                                                                                                                         |
 | speaks volumes                                     | `shows`, `indicates`, `says a lot`                                                                                                                                                     |
 | the stakes are high                                | Rewrite with the equivalent of 'there is a lot at risk'                                                                                                                                |
