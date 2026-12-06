@@ -1756,7 +1756,7 @@ export const entries: BadWordEntry[] = [
     selector:
       "[lemma=matter][xpos=VERB]:not(:has(> :matches([lemma=not], [form=never i], [form=longer i], [PronType=Neg], [form=subject i], [form=grey i], [form=gray i], [form=dark i], [form=white i], [form=organic i], [form=particulate i], [form=volatile i], [form=printed i])))",
     message:
-      "Saying that something matters tells the reader nothing about it: 'That is why the year you start matters so much'. Say what it changes: 'Start ten years sooner and the total doubles'",
+      "Saying that something matters tells the reader nothing about it.",
   },
   {
     phrase: "may vary",

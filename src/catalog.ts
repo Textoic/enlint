@@ -35,7 +35,7 @@ type RuleText = Omit<RuleInfo, "id" | "enabledByDefault" | "hasCases">;
 const ruleTexts: Record<ErrorId, RuleText> = {
   [ErrorId.NO_ABSOLUTE_PHRASES]: {
     name: "Absolute phrases",
-    summary: "A noun and a participle hung off the main clause.",
+    summary: "Putting a participle phrase before the main sentence.",
     description:
       "Absolute phrases put the modifier ahead of the action and make the reader wait for the point. Turn the phrase into its own clause or sentence.",
     examples: [
@@ -56,9 +56,9 @@ const ruleTexts: Record<ErrorId, RuleText> = {
   [ErrorId.NO_BAD_SENTENCE_STRUCTURES]: {
     name: "Bad sentence structures",
     summary:
-      "Stock sentence shapes that mark text as written on autopilot, most of them common in AI writing.",
+      "Syntactic patterns that either impair reading or they are overused to the point of being noticeable.",
     description:
-      "Some sentence shapes do the work of a writer's habit rather than the content: a contrast set up only to be knocked down, a question asked only to be answered, a verdict that sums up the paragraph, three adjectives where one says it. Each pattern below names the shape, shows a flagged sentence and, where one exists, a plainer version.",
+      "Bad style patterns like 'not X but Y', asking a question and immediately answering it or grouping modifiers in threes.",
     examples: [
       {
         text: "Will you be my partner, not just in life, but in every sense of the word?",
@@ -71,7 +71,7 @@ const ruleTexts: Record<ErrorId, RuleText> = {
     name: "Bad words",
     summary: "Clichés, filler, hedges and words common in AI writing.",
     description:
-      "A list of words and expressions that dilute prose: clichés, empty phrases, hedges, formalisms, redundancies and the vocabulary that marks machine-written text. Most come with a shorter replacement.",
+      "A list of words and expressions that dilute prose: clichés, empty phrases, hedges, formalisms, redundancies and the vocabulary that marks machine-written text.",
     examples: [
       { text: "We need to delve into the data.", suggestion: "explore" },
       { text: "At this point in time we agree.", suggestion: "now" },
@@ -82,7 +82,7 @@ const ruleTexts: Record<ErrorId, RuleText> = {
     name: "Convoluted sentences",
     summary: "More than three clause joins in one sentence.",
     description:
-      "Each “and”, “so”, “because”, “who” or “whether” hangs another clause on the sentence. Past three, the reader loses which clause explains which. The length of the sentence is not what is counted.",
+      "Sentences that combine too many clauses together",
     examples: [
       {
         text: "He stayed because the car that she drove broke down, and nobody knew when the bus left or whether it ran.",
@@ -97,7 +97,7 @@ const ruleTexts: Record<ErrorId, RuleText> = {
   },
   [ErrorId.NO_EXPLAINED_ANTONYMS]: {
     name: "Explained antonyms",
-    summary: "“not X” where a single word says the same.",
+    summary: "“not X” where there's a better word to say the same.",
     description:
       "A negated word makes the reader build the opposite themselves. When a clear antonym exists, use it. Gradable or ambiguous words are left alone.",
     examples: [
@@ -108,7 +108,7 @@ const ruleTexts: Record<ErrorId, RuleText> = {
   },
   [ErrorId.NO_EXPLAINED_INTENSIFIERS]: {
     name: "Explained intensifiers",
-    summary: "“very X” where a stronger word exists.",
+    summary: "“very X” where there's a better word to say the same.",
     description:
       "“Very” and “really” prop up a weak word. Replace the pair with a word that carries the intensity on its own.",
     examples: [
