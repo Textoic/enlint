@@ -2269,11 +2269,6 @@ const selectors = [
     "en-CA": true,
   },
   {
-    selector: "[form=draft i]",
-    suggestions: ["draught"],
-    "en-GB": true,
-  },
-  {
     selector: "[form=draught i]",
     suggestions: ["draft"],
     "en-US": true,

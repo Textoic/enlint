@@ -27,6 +27,12 @@ const tests = [
     "an invalid American spelling, defaulting to en-US",
   ],
   [
+    "I sent the first draft to my editor.",
+    { locale: "en-GB", "no-mixed-dialects": true },
+    [],
+    "draft of a text, which is British English too",
+  ],
+  [
     "you are my favorite",
     { locale: "en-US", "no-mixed-dialects": true },
     [],

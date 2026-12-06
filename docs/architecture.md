@@ -16,6 +16,16 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-06, "draft" is British English too
+
+`no-mixed-dialects` told en-GB writers to spell "draft" as "draught". British
+English uses "draft" for a version of a text, a bank draft and the verb, and
+keeps "draught" for air, drink and the game. The rule cannot tell those senses
+apart, so the en-GB entry is gone. The en-US entry that flags "draught" stays.
+The owner saw this as a wrong detected dialect: on a British draft that used
+the word "draft", en-GB scored one issue worse than en-AU, so the editor
+reported Australian English.
+
 ### 2026-12-06, presets, rule groups and the split of the sentence-structure rule
 
 The owner asked for two presets and for rules grouped by what they read.
