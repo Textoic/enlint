@@ -16,6 +16,45 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-06, a passive whose agent carries a clause or a time phrase gets no rewrite
+
+On textoic.com, "The report was written by the team in order to utilize the
+new data." was offered "The team in order to utilize the new data wrote the
+report". artisan hung "in order to ..." on "team", and the rewrite moves the
+agent's whole subtree into the subject. The same happens with "to use the
+data" and "in the morning", and behind an "of" phrase: in "by the team of
+engineers to use the data" the infinitive hangs on "engineers". Phrases such
+as "because they had time" hang on the verb and were never a problem.
+
+A first version dropped the rewrite whenever the agent's head noun had any
+`MARK` child after it except "of". An independent review showed what that
+cost: artisan tags "and" as `MARK`, so "John and Mary wrote the report" was
+lost, and so were correct rewrites such as "A team from Spain built the house",
+"Researchers at Stanford collected the data" and "The team in charge wrote the
+report". It also missed the "of" cases above, because it looked only at the
+head noun.
+
+The rule now drops the rewrite, and still reports the passive, when any noun in
+the agent has a phrase after it that opens with a `MARK` other than "of",
+"and", "or", "nor" or "but", and that phrase either opens with "during" or
+"despite" or holds a verb or a time noun from `nonAgentNouns`. Such a phrase
+almost always belongs to the verb, whatever the parse says.
+
+This is a heuristic, and a second review measured both of its edges:
+
+- It still misses phrases with no verb, no time noun and an ordinary
+  preposition. These rewrites were wrong before this change and stay wrong:
+  "The team in a hurry wrote the report", "The team with great care wrote the
+  report", "The team from memory wrote the report", "The board in a vote
+  decided it", "John to Mary sent the letter", "It at all does not amuse me"
+  and "A gay man on roblox for stanning minghao is bullying me". Telling "a team
+  from Spain" (the agent) from "from memory" (the manner) needs meaning, not
+  tags. "without" was left out of the list because "a girl without a hat" is a
+  noun phrase.
+- It drops a correct rewrite when a noun modifier holds a relative clause:
+  "by a team from a company that makes houses" now gets no rewrite. The
+  passive is still reported, so the cost is a lost suggestion, not a wrong one.
+
 ### 2026-12-06, eight patterns moved from rules to the rewrite style guide
 
 The owner moved eight patterns out of enlint: announcements ("Here's X:"),

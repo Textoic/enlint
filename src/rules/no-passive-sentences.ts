@@ -721,6 +721,50 @@ const hasUsableAgent = (
   !isNonAgent(entities, passiveAgentSubtree) &&
   !isIdiomaticAgent(entities, passiveAgentSubtree);
 
+const nounLinkingMarks = new Set(["of", "and", "or", "nor", "but"]);
+
+const isNounLinkingMark = ({ lemma, form }: ParsedToken) =>
+  nounLinkingMarks.has((lemma ?? form).toLowerCase());
+
+const isTimeNoun = ({ xpos, lemma, form }: ParsedToken) =>
+  xpos === "NOUN" && nonAgentNouns.has((lemma ?? form).toLowerCase());
+
+const cannotModifyANoun = (token: ParsedToken) =>
+  token.xpos === "VERB" || isTimeNoun(token);
+
+const verbOnlyMarks = new Set(["during", "despite"]);
+
+const isVerbOnlyMark = ({ lemma, form }: ParsedToken) =>
+  verbOnlyMarks.has((lemma ?? form).toLowerCase());
+
+const holdsClauseOrTime = (entities: ParsedToken[], marker: number) =>
+  parseToSubtree(entities, marker).some((index) =>
+    cannotModifyANoun(entities[index]),
+  );
+
+const opensClauseOrTimePhrase = (entities: ParsedToken[], marker: number) => {
+  const token = entities[marker];
+  return (
+    token.xpos === "MARK" &&
+    !isNounLinkingMark(token) &&
+    (isVerbOnlyMark(token) || holdsClauseOrTime(entities, marker))
+  );
+};
+
+const carriesClauseOrTimePhrase = (entities: ParsedToken[], noun: number) =>
+  entities[noun].xpos === "NOUN" &&
+  entities[noun].misc.children.some(
+    (child) => child > noun && opensClauseOrTimePhrase(entities, child),
+  );
+
+const hasTrailingModifier = (
+  entities: ParsedToken[],
+  passiveAgentSubtree: number[],
+) =>
+  passiveAgentSubtree.some((index) =>
+    carriesClauseOrTimePhrase(entities, index),
+  );
+
 const PASSIVE_MESSAGE = `Prefer the active voice over the passive to make your message clear in the reader's mind`;
 
 const toErrors = (
@@ -777,7 +821,8 @@ const toErrors = (
     id: ErrorId.NO_PASSIVE_SENTENCES,
     message: PASSIVE_MESSAGE,
   };
-  return passiveSubjectPronType === "Rel"
+  return passiveSubjectPronType === "Rel" ||
+    hasTrailingModifier(entities, passiveAgentSubtree)
     ? [reported]
     : [
         {

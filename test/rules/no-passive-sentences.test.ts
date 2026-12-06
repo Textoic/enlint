@@ -489,6 +489,106 @@ const tests = [
     ],
     "the same noun with a determiner, which is a real agent",
   ],
+  [
+    "The report was written by the team in order to utilize the new data.",
+    [
+      { id: "no-passive-sentences", start: 0, end: 67 },
+      {
+        id: "no-bad-words",
+        start: 35,
+        end: 46,
+        case: "in order to",
+        suggestions: [{ range: [35, 46], text: "to" }],
+      },
+      {
+        id: "no-bad-words",
+        start: 47,
+        end: 54,
+        case: "utilize / utilise / put to use",
+        suggestions: [{ range: [47, 54], text: "use" }],
+      },
+    ],
+    "an agent followed by a purpose clause the parse hangs on the agent offers no rewrite",
+  ],
+  [
+    "The report was written by the team to use the data.",
+    [{ id: "no-passive-sentences", start: 0, end: 50 }],
+    "an agent followed by an infinitive offers no rewrite",
+  ],
+  [
+    "The report was written by the team in the morning.",
+    [{ id: "no-passive-sentences", start: 0, end: 49 }],
+    "an agent followed by a prepositional phrase offers no rewrite",
+  ],
+  [
+    "The report was written by the team of engineers.",
+    [
+      {
+        id: "no-passive-sentences",
+        start: 0,
+        end: 47,
+        suggestions: [
+          { range: [0, 47], text: "The team of engineers wrote the report" },
+        ],
+      },
+    ],
+    "an of-phrase belongs to the agent and keeps the rewrite",
+  ],
+  [
+    "The report was written by the team.",
+    [
+      {
+        id: "no-passive-sentences",
+        start: 0,
+        end: 34,
+        suggestions: [{ range: [0, 34], text: "The team wrote the report" }],
+      },
+    ],
+    "a bare agent keeps the rewrite",
+  ],
+  [
+    "The report was written by the team of engineers to use the data.",
+    [{ id: "no-passive-sentences", start: 0, end: 63 }],
+    "an infinitive that hangs on a noun inside an of-phrase offers no rewrite",
+  ],
+  [
+    "The report was written by members of the team in the morning.",
+    [{ id: "no-passive-sentences", start: 0, end: 60 }],
+    "a time phrase that hangs on a noun inside an of-phrase offers no rewrite",
+  ],
+  [
+    "The report was written by the team during the meeting.",
+    [{ id: "no-passive-sentences", start: 0, end: 53 }],
+    "a during-phrase belongs to the verb and offers no rewrite",
+  ],
+  [
+    "The report was written by John and Mary.",
+    [
+      {
+        id: "no-passive-sentences",
+        start: 0,
+        end: 39,
+        suggestions: [
+          { range: [0, 39], text: "John and Mary wrote the report" },
+        ],
+      },
+    ],
+    "a coordinated agent keeps the rewrite",
+  ],
+  [
+    "The house was built by a team from Spain.",
+    [
+      {
+        id: "no-passive-sentences",
+        start: 0,
+        end: 40,
+        suggestions: [
+          { range: [0, 40], text: "A team from Spain built the house" },
+        ],
+      },
+    ],
+    "a place phrase that describes the agent keeps the rewrite",
+  ],
 ] as [text: string, errors: LintError[], name: string][];
 
 const config = defaults;
