@@ -16,6 +16,86 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-06, presets, rule groups and the split of the sentence-structure rule
+
+The owner asked for two presets and for rules grouped by what they read.
+`src/presets.ts` holds both: `ruleDefaults` gives every rule a group
+(`structure` or `words`) and a severity under `human` (the default) and `ai`
+(AI editing). The severities are the owner's table, not a measurement. Rules
+aimed at model-written mannerisms are `off` for human writing. `defaults` is
+now derived from the human preset, so `no-mixed-dialects` (warn),
+`no-noun-clusters` (info) and `no-special-punctuation` (info) are on by
+default, and `no-absolute-phrases`, `no-negated-contrasts` and `no-similes`
+are off. Tests that ran a rule through `defaults` now switch it on themselves.
+
+`no-bad-sentence-structures` reported 22 patterns under one id, so a writer
+could not turn one off without losing the rest. Each pattern is now its own
+rule (`src/structure-tells.ts`, `src/rules/no-not-just-but.ts`).
+`tells(sentences)` still finds all patterns in one pass; a `WeakMap` keyed on
+the sentences array keeps the 18 tell rules from running it 18 times.
+`replacedRuleIds` maps the old id to the new ones for products that read old
+configs.
+
+Four patterns did not survive the split. ", and" hanging a second clause and
+"X is Y" were removed as noise at the owner's request (examples:
+"…and so far all we've found is death and despair" read as "X is Y"). The
+tagline pattern became `no-unmarked-relatives`. The "X matters" pattern was a
+backup for the bad-words entry "matter (verb)", which the owner removed. The
+"beats" backup now reports under `no-bad-words` with the case
+"beat (comparison)", so ignoring that case silences both paths.
+
+`sentence-patterns.ts` and `catalog.patternsOf` are gone; each pattern has its
+own catalog entry instead (`src/structure-catalog.ts`).
+
+### 2026-12-06, the dialect that fits a text
+
+`preferredDialect(sentences)` runs `no-mixed-dialects` once per locale and
+picks the one with the fewest reports, preferring en-US, en-GB, en-CA, en-AU
+in that order on a tie. Products use it when the writer has not chosen a
+locale, and show the choice with a label. A text with no dialect words gets
+en-US.
+
+### 2026-12-06, unmarked relatives report fragments only
+
+The owner found the rule noisy on full sentences ("the feeling she had tried
+to erase") and asked for fragments only ("The open-source pieces every
+product shares."). `fragmentRelatives` in `src/clauses.ts` reuses the
+unmarked-relative test with a different anchor: the noun must have no verb
+above it and must be a common noun. `unmarkedRelatives` keeps the old anchor
+because `no-convoluted-sentences` counts those clauses. Three of the owner's
+examples needed artisan fixes first (a bare infinitive after "hear anyone",
+a fronted time phrase with no article, a pronoun clause after a fronted
+preposition); see artisan's notes of the same date. The pronoun check is a
+guard for one rules-alone parse error ("Some I found interesting").
+
+### 2026-12-06, false positives in five rules
+
+From the owner's list of false positives:
+
+- `no-absolute-phrases` now reports only a phrase before the main clause
+  ("His hands shaking, he opened the envelope"). A trailing one ("The high
+  priest chanted, his voice growing louder") is ordinary narration.
+- `no-convoluted-sentences` counts each side of a colon or semicolon on its
+  own, does not count "and" between two nouns or two question words, and does
+  not count a relative clause that is one item of a list after an earlier
+  relative item.
+- `no-explained-antonyms` abstains when a degree word ("that", "so", "too",
+  "this", "all") comes directly before the predicate ("wouldn't be that bad")
+  and on "able to" ("won't be able to stop me"). The degree-word check is a
+  word-order fallback: artisan tags degree "that" as a determiner, and the
+  adverb reading tried in artisan was net negative and reverted (artisan
+  notes, 2026-12-06).
+- `no-negated-contrasts` leaves stance verbs alone ("I don't know, …", "It
+  doesn't matter, …": care, know, matter, mind, remember, understand), and a
+  negated tail inside a question or one that opens on a possessive,
+  demonstrative or name ("I should be king, not that demon").
+- `no-similes` leaves "like" alone before a personal pronoun ("thought like
+  you") and after a modified plural noun when no article follows ("small
+  details like making sense", where "like" means "such as"). The second check
+  is a word-order fallback: artisan hangs that "like" on the verb, not on
+  "details". A gerund test was tried first and dropped, because it also hid
+  "lands on the root cleanly, like ringing a bell".
+
 ### 2026-12-04, three selectors follow the trained parse
 
 With the tests on the trained parser, three selectors assumed the shape the

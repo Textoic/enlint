@@ -1,6 +1,6 @@
 {
   "name": "@textoic/enlint",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Finds flaws in English writing and offers mechanical replacements.",
   "keywords": [
     "writing",
@@ -40,7 +40,7 @@
     "typecheck": "tsc --build --force"
   },
   "dependencies": {
-    "@textoic/artisan": "^0.1.0",
+    "@textoic/artisan": "^0.1.2",
     "css-select": "6.0.0",
     "css-what": "7.0.0"
   },

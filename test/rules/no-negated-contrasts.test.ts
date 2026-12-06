@@ -6,7 +6,7 @@ import type { LintError } from "../../src/types/index.js";
 
 const config = {
   ...defaults,
-  "no-bad-sentence-structures": false,
+  "no-negated-contrasts": true,
   "no-bad-words": false,
   "no-explained-antonyms": false,
   "no-high-lexical-density": false,
@@ -70,6 +70,26 @@ const tests = [
     "Do not worry, it will be fine.",
     [],
     "an imperative followed by a reason, which restates nothing",
+  ],
+  [
+    "I don't know, I fell into the abyss and woke up here.",
+    [],
+    "a stance verb, which contrasts nothing",
+  ],
+  [
+    "It doesn't matter, it always ends the same.",
+    [],
+    "'does not matter', a stance and not a definition",
+  ],
+  [
+    "Did you notice how the little girl mentioned a war, not a fight?",
+    [],
+    "a tail inside a question",
+  ],
+  [
+    "I should be king, not that demon.",
+    [],
+    "a tail that points at a known referent",
   ],
   [
     "He can't drive, but he can ride a bike.",

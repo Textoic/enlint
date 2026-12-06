@@ -1,25 +1,29 @@
 import { antonyms } from "./antonyms.js";
-import { defaults } from "./index.js";
 import {
   categoryMessages,
   entries,
   type BadWordCategory,
 } from "./rules/no-bad-words.js";
 import { intensifierDictionary } from "./rules/no-explained-intensifiers.js";
-import { sentencePatterns, type RulePattern } from "./sentence-patterns.js";
+import { ruleDefaults, type RuleCategory, type Severity } from "./presets.js";
+import {
+  structureRuleTexts,
+  type RuleExample,
+  type RuleText,
+} from "./structure-catalog.js";
 import { CaseRuleId, ErrorId } from "./types/index.js";
 
-export type { RulePattern };
-
-export type RuleExample = { text: string; suggestion?: string };
+export type { RuleExample };
 
 export type RuleInfo = {
   id: ErrorId;
   name: string;
   summary: string;
   description: string;
+  examples: RuleText["examples"];
+  category: RuleCategory;
+  severity: { human: Severity; ai: Severity };
   enabledByDefault: boolean;
-  examples: RuleExample[];
   hasCases: boolean;
 };
 
@@ -30,9 +34,7 @@ export type RuleCase = {
   group?: string;
 };
 
-type RuleText = Omit<RuleInfo, "id" | "enabledByDefault" | "hasCases">;
-
-const ruleTexts: Record<ErrorId, RuleText> = {
+const ownTexts: Partial<Record<ErrorId, RuleText>> = {
   [ErrorId.NO_ABSOLUTE_PHRASES]: {
     name: "Absolute phrases",
     summary: "Putting a participle phrase before the main sentence.",
@@ -53,20 +55,6 @@ const ruleTexts: Record<ErrorId, RuleText> = {
       },
     ],
   },
-  [ErrorId.NO_BAD_SENTENCE_STRUCTURES]: {
-    name: "Bad sentence structures",
-    summary:
-      "Syntactic patterns that either impair reading or they are overused to the point of being noticeable.",
-    description:
-      "Bad style patterns like 'not X but Y', asking a question and immediately answering it or grouping modifiers in threes.",
-    examples: [
-      {
-        text: "Will you be my partner, not just in life, but in every sense of the word?",
-      },
-      { text: "It is not just a tool, but a way of life." },
-      { text: "This is not merely a bug, but a design flaw." },
-    ],
-  },
   [ErrorId.NO_BAD_WORDS]: {
     name: "Bad words",
     summary: "Clichés, filler, hedges and words common in AI writing.",
@@ -81,8 +69,7 @@ const ruleTexts: Record<ErrorId, RuleText> = {
   [ErrorId.NO_CONVOLUTED_SENTENCES]: {
     name: "Convoluted sentences",
     summary: "More than three clause joins in one sentence.",
-    description:
-      "Sentences that combine too many clauses together",
+    description: "Sentences that combine too many clauses together",
     examples: [
       {
         text: "He stayed because the car that she drove broke down, and nobody knew when the bus left or whether it ran.",
@@ -235,21 +222,18 @@ const ruleTexts: Record<ErrorId, RuleText> = {
   },
   [ErrorId.NO_UNMARKED_RELATIVES]: {
     name: "Unmarked relatives",
-    summary: "A relative clause with no “that” in front of it.",
+    summary:
+      "A noun with a relative clause standing alone as a sentence, with no main verb.",
     description:
-      "A clause that describes the noun before it, with its own subject and nothing to mark where it starts. The reader takes the two nouns for one phrase until the verb arrives. Put “that” between them.",
+      "A sentence made of a noun and an unmarked relative clause about it: the clause has its own subject and verb, but the noun never gets one, so the reader waits for a main verb that never comes. Give the noun a verb of its own, or attach the phrase to a full sentence. A relative clause inside a full sentence is left alone.",
     examples: [
       {
-        text: "You work inside rules another person can check.",
-        suggestion: "You work inside rules that another person can check.",
+        text: "The open-source pieces every product shares.",
+        suggestion: "Every product shares these open-source pieces.",
       },
       {
-        text: "The book you asked for is here.",
-        suggestion: "The book that you asked for is here.",
-      },
-      {
-        text: "She kept the letters he wrote.",
-        suggestion: "She kept the letters that he wrote.",
+        text: "Or a first name he'd never hear anyone use.",
+        suggestion: "Or he would get a first name he'd never hear anyone use.",
       },
     ],
   },
@@ -260,12 +244,22 @@ const caseRuleIds: string[] = Object.values(CaseRuleId);
 export const hasCases = (id: string): id is CaseRuleId =>
   caseRuleIds.includes(id);
 
-export const ruleCatalog: RuleInfo[] = Object.values(ErrorId).map((id) => ({
-  id,
-  ...ruleTexts[id],
-  enabledByDefault: defaults[id] === true,
-  hasCases: hasCases(id),
-}));
+const ruleTexts = { ...ownTexts, ...structureRuleTexts } as Record<
+  ErrorId,
+  RuleText
+>;
+
+export const ruleCatalog: RuleInfo[] = Object.values(ErrorId).map((id) => {
+  const { category, human, ai } = ruleDefaults[id];
+  return {
+    id,
+    ...ruleTexts[id],
+    category,
+    severity: { human, ai },
+    enabledByDefault: human !== "off",
+    hasCases: hasCases(id),
+  };
+});
 
 export const ruleInfo = (id: string): RuleInfo | undefined =>
   ruleCatalog.find((rule) => rule.id === id);
@@ -317,6 +311,3 @@ const casesByRule: Record<CaseRuleId, () => RuleCase[]> = {
 
 export const casesOf = (id: string): RuleCase[] =>
   hasCases(id) ? casesByRule[id]() : [];
-
-export const patternsOf = (id: string): RulePattern[] =>
-  id === ErrorId.NO_BAD_SENTENCE_STRUCTURES ? sentencePatterns : [];

@@ -1,17 +1,40 @@
-import parseToSubtree from "../parse-to-subtree.js";
-import tells, { type TellKind } from "../tells.js";
-import { ErrorId, type LintError, type ParsedToken } from "../types/index.js";
+import tells, { type Tell, type TellKind } from "./tells.js";
+import {
+  ErrorId,
+  type LintError,
+  type ParsedToken,
+  type Rule,
+} from "./types/index.js";
+
+export type ReportedTell = Exclude<TellKind, "beat-comparison">;
+
+export const tellRuleIds: Record<ReportedTell, ErrorId> = {
+  teaser: ErrorId.NO_TEASERS,
+  announcement: ErrorId.NO_ANNOUNCEMENTS,
+  "which-tail": ErrorId.NO_WHICH_TAILS,
+  "precise-figure": ErrorId.NO_PRECISE_FIGURES,
+  "can-cannot": ErrorId.NO_CAN_CANNOT,
+  "split-contrast": ErrorId.NO_SPLIT_CONTRASTS,
+  "reasoned-echo": ErrorId.NO_REASONED_ECHOES,
+  "staccato-run": ErrorId.NO_STACCATO_RUNS,
+  "parallel-pair": ErrorId.NO_PARALLEL_PAIRS,
+  "verdict-closer": ErrorId.NO_VERDICT_CLOSERS,
+  "hindsight-closer": ErrorId.NO_HINDSIGHT_CLOSERS,
+  "past-cleft": ErrorId.NO_PAST_CLEFTS,
+  "vague-actor": ErrorId.NO_VAGUE_ACTORS,
+  "named-feeling": ErrorId.NO_NAMED_FEELINGS,
+  "answered-question": ErrorId.NO_ANSWERED_QUESTIONS,
+  "staged-example": ErrorId.NO_STAGED_EXAMPLES,
+  "repeated-opener": ErrorId.NO_REPEATED_OPENERS,
+  triad: ErrorId.NO_TRIADS,
+};
 
 export const tellMessages: Record<TellKind, string> = {
-  "noun-fragment": `This is a noun with a clause hung on it and no main verb, like a tagline: "The open-source pieces every product shares." Give it a subject and a verb: "Every product shares these open-source pieces."`,
   teaser: `This announces an idea and praises it before giving it: "There's one more effect, and it's the one I like best." Delete the announcement and state the idea.`,
   announcement: `"Here's X:" announces what comes next instead of saying it. Open with the thing itself.`,
   "which-tail": `This tail comments on the sentence it hangs from: ", which is the bit a page buries in a chart". End the sentence before it, and say the comment in a sentence of its own if it is worth keeping.`,
   "precise-figure": `Round the figure and leave the arithmetic out: "3.869 times 1.967, near 7.61" becomes "~7.6".`,
   "beat-comparison": `"Beats" turns a comparison into a contest: "the year beats the amount". Say which is larger and by how much: "ten more years add more than twice the amount".`,
-  "matters-claim": `Saying that something matters tells the reader nothing about it: "That's why the year you start matters so much." Say what it changes: "Start ten years sooner and the total doubles."`,
-  equation: `"X is Y" sets one noun equal to another instead of saying what happens: "A puzzle you did not ask for is just an interruption." Give the subject a verb of its own: "Random puzzles interrupt the reader."`,
-  "comma-and": `", and" hangs a second full clause on the first: "They looked, the picture did not answer, and a staff member called that a failure." End the sentence at the comma, or drop the weaker clause.`,
   "split-contrast": `These two sentences deny one thing and then assert another: "It doesn't challenge anything. It just costs money." It is "not X, it is Y" with a full stop in the middle. Say only what the thing does: "It costs money."`,
   "reasoned-echo": `This sentence proves its claim with its own words: "You felt nothing because there was nothing there to feel." The reason repeats the claim and only sounds like an argument. Say the claim once, bluntly, or give a reason that brings something new.`,
   "staccato-run": `Three or more clipped sentences in a row: "I looked at the blue. It was blue. I walked away." Join two of them, or say the whole thing in one ordinary sentence.`,
@@ -28,69 +51,33 @@ export const tellMessages: Record<TellKind, string> = {
   triad: `Three describing words in a row, as in "clear, concise, and compelling", is the rule of three on autopilot. Keep the one that says the most.`,
 };
 
-const tellErrors = (sentences: ParsedToken[][]): LintError[] =>
-  tells(sentences).map(({ kind, start, end }) => ({
-    start,
-    end,
-    message: tellMessages[kind],
-    id: ErrorId.NO_BAD_SENTENCE_STRUCTURES,
-  }));
+const found = new WeakMap<ParsedToken[][], Tell[]>();
 
-const withNoJustStructure = (tokens: ParsedToken[]) =>
-  tokens
-    .filter(({ lemma, form }) =>
-      ["just", "merely", "only", "simply", "solely"].includes(
-        lemma ?? form.toLowerCase(),
-      ),
-    )
-    .reduce((errors: LintError[], { id, misc: { children, at }, head }) => {
-      if (
-        head < 0 ||
-        !children.some(
-          (id) =>
-            tokens[id].lemma === "not" ||
-            tokens[id].form.toLowerCase() === "not",
-        )
-      ) {
-        return errors;
-      }
+const tellsOf = (sentences: ParsedToken[][]) => {
+  const cached = found.get(sentences);
+  if (cached != null) {
+    return cached;
+  }
 
-      const {
-        misc: { children: headChildren },
-      } = tokens[head];
-      const headModifierBut = headChildren.find(
-        (headChildId) =>
-          headChildId > id && tokens[headChildId].lemma === "but",
-      );
-      if (headModifierBut) {
-        const rightMostChild = Math.max(
-          ...parseToSubtree(tokens, headModifierBut),
-        );
-        const {
-          form: lastWord,
-          misc: { at: endOffset },
-        } = tokens[rightMostChild];
-        return [
-          ...errors,
-          {
-            start: at,
-            end: endOffset + lastWord.length,
-            message: `Instead of 'not just X but Y', rewrite this section to say 'X and Y'.`,
-            id: ErrorId.NO_BAD_SENTENCE_STRUCTURES,
-          },
-        ];
-      }
+  const all = tells(sentences);
+  found.set(sentences, all);
+  return all;
+};
 
-      return errors;
-    }, []);
+const errorsOfKind = (
+  sentences: ParsedToken[][],
+  kind: TellKind,
+  id: ErrorId,
+): LintError[] =>
+  tellsOf(sentences)
+    .filter((tell) => tell.kind === kind)
+    .map(({ start, end }) => ({ start, end, message: tellMessages[kind], id }));
 
-export default (sentences: ParsedToken[][]) => [
-  ...sentences.reduce(
-    (errors: LintError[], tokens) => [
-      ...errors,
-      ...withNoJustStructure(tokens),
-    ],
-    [],
-  ),
-  ...tellErrors(sentences),
-];
+export const tellRules: [ErrorId, Rule][] = (
+  Object.entries(tellRuleIds) as [ReportedTell, ErrorId][]
+).map(([kind, id]) => [id, (sentences) => errorsOfKind(sentences, kind, id)]);
+
+export const beatComparisons: Rule = (sentences) =>
+  errorsOfKind(sentences, "beat-comparison", ErrorId.NO_BAD_WORDS).map(
+    (error) => ({ ...error, case: "beat (comparison)" }),
+  );

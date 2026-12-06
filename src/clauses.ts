@@ -207,7 +207,7 @@ const isInCase = (tokens: ParsedToken[], antecedent: ParsedToken) =>
   antecedent.id > 0 &&
   formOf(tokens[antecedent.id - 1]) === "in";
 
-const canAnchorAClause = (
+const canTakeAnUnmarkedClause = (
   tokens: ParsedToken[],
   antecedent: ParsedToken,
   verb: ParsedToken,
@@ -216,8 +216,22 @@ const canAnchorAClause = (
   !CONNECTIVES.has(formOf(antecedent)) &&
   !isInCase(tokens, antecedent) &&
   !asksWhich(tokens, antecedent) &&
-  !asksHowMuch(tokens, antecedent, verb) &&
+  !asksHowMuch(tokens, antecedent, verb);
+
+type Anchor = (
+  tokens: ParsedToken[],
+  antecedent: ParsedToken,
+  verb: ParsedToken,
+) => boolean;
+
+const canAnchorAClause: Anchor = (tokens, antecedent, verb) =>
+  canTakeAnUnmarkedClause(tokens, antecedent, verb) &&
   !opensTheSentenceAlone(tokens, antecedent);
+
+const headsAFragment: Anchor = (tokens, antecedent, verb) =>
+  antecedent.feats.PronType == null &&
+  canTakeAnUnmarkedClause(tokens, antecedent, verb) &&
+  !ancestorsOf(tokens, antecedent).some(isVerb);
 
 const opensAnotherClause = (token: ParsedToken) =>
   isPunctuation(token) ||
@@ -313,13 +327,14 @@ const isUnmarkedOpening = (
 const unmarkedRelativeAt = (
   tokens: ParsedToken[],
   verb: ParsedToken,
+  anchors: Anchor,
 ): UnmarkedRelative[] => {
   const antecedent = tokens[verb.head] as ParsedToken | undefined;
   if (antecedent == null || antecedent.id > verb.id) {
     return [];
   }
 
-  const subject = canAnchorAClause(tokens, antecedent, verb)
+  const subject = anchors(tokens, antecedent, verb)
     ? subjectOf(tokens, verb, antecedent)
     : undefined;
   if (subject == null || !holdsOnlyTheClause(tokens, subject, verb)) {
@@ -334,7 +349,14 @@ const unmarkedRelativeAt = (
 };
 
 export const unmarkedRelatives = (tokens: ParsedToken[]): UnmarkedRelative[] =>
-  tokens.filter(isVerb).flatMap((verb) => unmarkedRelativeAt(tokens, verb));
+  tokens
+    .filter(isVerb)
+    .flatMap((verb) => unmarkedRelativeAt(tokens, verb, canAnchorAClause));
+
+export const fragmentRelatives = (tokens: ParsedToken[]): UnmarkedRelative[] =>
+  tokens
+    .filter(isVerb)
+    .flatMap((verb) => unmarkedRelativeAt(tokens, verb, headsAFragment));
 
 const HELPERS = new Set(["be", "have", "do", "get"]);
 
@@ -496,8 +518,24 @@ const isNoSubordinator = (sentence: Sentence, token: ParsedToken) =>
   isUsedAsANoun(sentence, token) ||
   isBecauseOf(sentence, token);
 
+const sharesAQuestionWord = ({ tokens }: Sentence, token: ParsedToken) => {
+  const before = tokens[token.id - 1] as ParsedToken | undefined;
+  const next = tokens[token.id + 1] as ParsedToken | undefined;
+  return (
+    before != null &&
+    next != null &&
+    COORDINATORS.has(formOf(token)) &&
+    SUBORDINATORS.has(formOf(before)) &&
+    SUBORDINATORS.has(formOf(next))
+  );
+};
+
+const isSecondOfAPair = (sentence: Sentence, token: ParsedToken) =>
+  token.id > 1 && sharesAQuestionWord(sentence, sentence.tokens[token.id - 1]);
+
 const subordinates = (sentence: Sentence, token: ParsedToken) =>
   SUBORDINATORS.has(formOf(token)) &&
+  !isSecondOfAPair(sentence, token) &&
   !(token.id === 0 && formOf(token) === "so") &&
   !isNoSubordinator(sentence, token) &&
   !pointsAtANoun(sentence, token) &&
@@ -506,8 +544,28 @@ const subordinates = (sentence: Sentence, token: ParsedToken) =>
   !completesTheWordBefore(sentence, token) &&
   verbsAfter(sentence, token).length > 0;
 
+const headsAClause = (tokens: ParsedToken[], token: ParsedToken) =>
+  isVerb(token) ||
+  (SUBORDINATORS.has(formOf(token)) &&
+    token.misc.children.some((id) => isVerb(tokens[id])));
+
+const joinsOnlyNominals = ({ tokens }: Sentence, token: ParsedToken) => {
+  const conjuncts = token.misc.children
+    .filter((id) => id > token.id)
+    .map((id) => tokens[id]);
+  return (
+    conjuncts.some(isNoun) &&
+    !conjuncts.some((conjunct) => headsAClause(tokens, conjunct))
+  );
+};
+
 const coordinatesAClause = (sentence: Sentence, token: ParsedToken) => {
-  if (!COORDINATORS.has(formOf(token)) || token.id === 0) {
+  if (
+    !COORDINATORS.has(formOf(token)) ||
+    token.id === 0 ||
+    sharesAQuestionWord(sentence, token) ||
+    joinsOnlyNominals(sentence, token)
+  ) {
     return false;
   }
 

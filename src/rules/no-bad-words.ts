@@ -1301,9 +1301,9 @@ export const entries: BadWordEntry[] = [
     message: "Rewrite saying what to improve",
   },
   {
-    phrase: "imo / imho / personally",
+    phrase: "imo / imho",
     category: "opinion",
-    selector: ":matches([form=imo i], [form=imho i], [form=personally i])",
+    selector: ":matches([form=imo i], [form=imho i])",
     suggestions: [""],
   },
   {
@@ -1620,23 +1620,6 @@ export const entries: BadWordEntry[] = [
       ":matches([form=kind i], [form=sort i]) > [lemma=of] > :matches([xpos=ADJ], [xpos=ADV])",
   },
   {
-    phrase: "land (place)",
-    category: "ai",
-    selector:
-      "[lemma=land][xpos=VERB]:not(:has(> :matches([PronType=Prs]:not([form=it i]):not([form=its i]), [lemma=plane], [lemma=aircraft], [lemma=flight], [lemma=pilot], [lemma=helicopter], [lemma=jet], [lemma=bird], [lemma=rocket], [lemma=probe], [lemma=spacecraft], [lemma=drone], [lemma=troop], [lemma=ship], [lemma=boat], [lemma=fish], [lemma=eagle], [lemma=ball], [lemma=cat], [lemma=job], [lemma=deal], [lemma=role], [lemma=contract], [lemma=punch], [lemma=blow], [lemma=interview], [lemma=gig], [lemma=client], [lemma=part], [form=safely i], [form=near i], [form=around i]))):not(:matches([Mood=Pot], [Mood=Nec], [Mood=Cnd], [lemma=do], [lemma=be], [lemma=have]):has(> :matches([PronType=Prs]:not([form=it i]):not([form=its i]), [lemma=plane], [lemma=aircraft], [lemma=flight], [lemma=pilot], [lemma=helicopter], [lemma=jet], [lemma=bird], [lemma=rocket], [lemma=probe], [lemma=spacecraft], [lemma=drone], [lemma=troop], [lemma=ship], [lemma=boat], [lemma=fish], [lemma=eagle], [lemma=ball], [lemma=cat])) > *):not(:matches([lemma=plane], [lemma=aircraft], [lemma=flight], [lemma=pilot], [lemma=helicopter], [lemma=jet], [lemma=bird], [lemma=rocket], [lemma=probe], [lemma=spacecraft], [lemma=drone], [lemma=troop], [lemma=ship], [lemma=boat], [lemma=fish], [lemma=eagle], [lemma=ball], [lemma=cat]) > *)",
-    message:
-      "A thing does not 'land' anywhere: 'the joke lands in the middle of the scene'. Say what happens: 'the joke interrupts the scene'",
-  },
-  {
-    phrase: "land near/around",
-    category: "ai",
-    selector:
-      "[lemma=land][xpos=VERB] > :matches([form=near i], [form=around i])",
-    suggestions: [":inflect(give) you"],
-    message:
-      "A result does not 'land' anywhere. Say what it gives you: 'Forty years gives you ~15'",
-  },
-  {
     phrase: "landscape",
     category: "ai",
     selector: "[lemma=landscape]",
@@ -1749,14 +1732,6 @@ export const entries: BadWordEntry[] = [
     selector: "[lemma=mark] > [lemma=point] > [form=turning i]",
     message:
       "Say what changed and when, e.g. 'it marked a turning point in the war' => 'from then on the war went the other way'",
-  },
-  {
-    phrase: "matter (verb)",
-    category: "ai",
-    selector:
-      "[lemma=matter][xpos=VERB]:not(:has(> :matches([lemma=not], [form=never i], [form=longer i], [PronType=Neg], [form=subject i], [form=grey i], [form=gray i], [form=dark i], [form=white i], [form=organic i], [form=particulate i], [form=volatile i], [form=printed i])))",
-    message:
-      "Saying that something matters tells the reader nothing about it.",
   },
   {
     phrase: "may vary",
@@ -2144,13 +2119,6 @@ export const entries: BadWordEntry[] = [
     selector:
       ":matches([form=re-derive i], [form=re-derives i], [form=re-derived i], [form=re-deriving i], [form=re-verify i], [form=re-verifies i], [form=re-verified i], [form=re-verifying i], [form=re-measure i], [form=re-measures i], [form=re-measured i], [form=re-measuring i])",
     message: "Drop the 're-': say you worked it out again, and what changed",
-  },
-  {
-    phrase: "realm",
-    category: "ai",
-    selector: "[lemma=realm]",
-    suggestions: [":inflect(area)", ":inflect(field)"],
-    message: "Avoid 'realm' as a metaphor, outside of a fictional context",
   },
   {
     phrase: "reflect broader",

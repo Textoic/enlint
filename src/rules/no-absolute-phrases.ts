@@ -11,43 +11,6 @@ const isStructuralBoundary = ({ form, feats, xpos }: ParsedToken) =>
   /^[—–]$/u.test(form) ||
   (xpos === "PUNCT" && /^-{2,3}$/u.test(form));
 
-const reportingVerbs = [
-  "say",
-  "ask",
-  "reply",
-  "answer",
-  "whisper",
-  "mutter",
-  "murmur",
-  "add",
-  "continue",
-  "explain",
-  "remark",
-  "note",
-  "shout",
-  "call",
-  "cry",
-  "sigh",
-  "think",
-  "muse",
-  "wonder",
-  "announce",
-  "declare",
-  "insist",
-  "admit",
-  "confess",
-  "offer",
-  "interrupt",
-  "snap",
-  "laugh",
-  "repeat",
-  "recall",
-  "report",
-];
-
-const isReportingClause = ({ lemma, form }: ParsedToken) =>
-  reportingVerbs.includes(lemma ?? form.toLowerCase());
-
 const isBareSubject = (entities: ParsedToken[], subject: ParsedToken) =>
   parseToSubtree(entities, subject.id).every(
     (id) => entities[id].xpos !== "VERB" && !isComma(entities[id]),
@@ -109,17 +72,7 @@ const countBetween = (
   from: number,
   to: number,
   matches: (token: ParsedToken) => boolean,
-) => {
-  const [start, end] = from < to ? [from, to] : [to, from];
-  let count = 0;
-  for (let index = start + 1; index <= end; index += 1) {
-    if (matches(entities[index])) {
-      count += 1;
-    }
-  }
-
-  return count;
-};
+) => entities.slice(from + 1, to + 1).filter(matches).length;
 
 const isEdgeOfClause = (
   entities: ParsedToken[],
@@ -127,18 +80,12 @@ const isEdgeOfClause = (
   participle: ParsedToken,
   subtree: number[],
 ) => {
-  const isRightFloating = participle.id > root.id;
-  const outerBound = isRightFloating
-    ? Math.max(...subtree)
-    : Math.min(...subtree);
+  const opening = Math.min(...subtree);
   return !root.misc.children.some((child) => {
-    if (child === participle.id) {
-      return false;
-    }
-
     const { id, xpos } = entities[child];
     return (
-      (isRightFloating ? id > outerBound : id < outerBound) &&
+      child !== participle.id &&
+      id < opening &&
       !["PUNCT", "ADV"].includes(xpos)
     );
   });
@@ -155,82 +102,62 @@ const hasParticipleSiblingCloserToRoot = (
 ) =>
   root.misc.children.some((child) => {
     const sibling = entities[child];
-    const isBetweenRootAndParticiple =
-      participle.id > root.id
-        ? sibling.id > root.id && sibling.id < participle.id
-        : sibling.id < root.id && sibling.id > participle.id;
-    return isBetweenRootAndParticiple && isFloatingParticiple(sibling);
+    return (
+      sibling.id < root.id &&
+      sibling.id > participle.id &&
+      isFloatingParticiple(sibling)
+    );
   });
 
-const isAdjacentToComma = (
-  entities: ParsedToken[],
-  boundary: number,
-  isRightFloating: boolean,
-) => {
-  if (isComma(entities[boundary])) {
-    return true;
-  }
-
-  const outside = isRightFloating ? boundary - 1 : boundary + 1;
-  return entities[outside] != null && isComma(entities[outside]);
-};
+const isFollowedByComma = (entities: ParsedToken[], boundary: number) =>
+  isComma(entities[boundary]) ||
+  (entities[boundary + 1] != null && isComma(entities[boundary + 1]));
 
 const isAbsoluteInForm = (
   entities: ParsedToken[],
   participle: ParsedToken,
   subtree: number[],
-  isRightFloating: boolean,
 ) =>
   hasOwnSubject(entities, participle) &&
   !hasLeadingSubordinator(entities, participle) &&
   !introducesCoordinatedClause(entities, participle) &&
-  !isQuoted(entities, subtree) &&
-  !(isRightFloating && isReportingClause(participle));
+  !isQuoted(entities, subtree);
 
 type Placement = {
   entities: ParsedToken[];
   root: ParsedToken;
   participle: ParsedToken;
   subtree: number[];
-  boundary: number;
-  isRightFloating: boolean;
 };
 
-const sitsAtAClauseEdge = ({
+const leadsTheMainClause = ({
   entities,
   root,
   participle,
   subtree,
-  boundary,
-  isRightFloating,
-}: Placement) =>
-  isAdjacentToComma(entities, boundary, isRightFloating) &&
-  countBetween(entities, root.id, boundary, isComma) % 2 === 1 &&
-  countBetween(entities, root.id, boundary, isCoordinator) === 0 &&
-  countBetween(entities, root.id, participle.id, isStructuralBoundary) === 0 &&
-  isEdgeOfClause(entities, root, participle, subtree) &&
-  !hasParticipleSiblingCloserToRoot(entities, root, participle);
+}: Placement) => {
+  const boundary = Math.max(...subtree);
+  return (
+    participle.id < root.id &&
+    isFollowedByComma(entities, boundary) &&
+    countBetween(entities, boundary, root.id, isComma) % 2 === 1 &&
+    countBetween(entities, boundary, root.id, isCoordinator) === 0 &&
+    countBetween(entities, participle.id, root.id, isStructuralBoundary) ===
+      0 &&
+    isEdgeOfClause(entities, root, participle, subtree) &&
+    !hasParticipleSiblingCloserToRoot(entities, root, participle)
+  );
+};
 
-const findFloatingParticiples = (entities: ParsedToken[], root: ParsedToken) =>
+const findLeadingAbsolutes = (entities: ParsedToken[], root: ParsedToken) =>
   root.misc.children
     .map((child) => entities[child])
     .filter(isFloatingParticiple)
     .filter((participle) => {
       const subtree = parseToSubtree(entities, participle.id);
-      const isRightFloating = participle.id > root.id;
-      const boundary = isRightFloating
-        ? Math.min(...subtree)
-        : Math.max(...subtree);
       return (
-        isAbsoluteInForm(entities, participle, subtree, isRightFloating) &&
-        sitsAtAClauseEdge({
-          entities,
-          root,
-          participle,
-          subtree,
-          boundary,
-          isRightFloating,
-        })
+        isAbsoluteInForm(entities, participle, subtree) &&
+        leadsTheMainClause({ entities, root, participle, subtree })
       );
     });
 
@@ -245,7 +172,7 @@ const buildError = (entities: ParsedToken[], participle: ParsedToken) => {
   return {
     start: entities[leftMostChild].misc.at,
     end: endOffset + lastWord.length,
-    message: `Rewrite absolute phrases by joining them with a conjunction, or by separating the two clauses into their own sentences. Example: "We scrambled along the shore, the waves splashing at our feet" should be rewritten as "The waves splashed at our feet as we scrambled along the shore."`,
+    message: `This absolute phrase makes the reader wait for the main clause: "His hands shaking, he opened the envelope." Give the phrase a verb of its own and join it after the action: "His hands shook as he opened the envelope."`,
     id: ErrorId.NO_ABSOLUTE_PHRASES,
   };
 };
@@ -256,7 +183,7 @@ const applyRule = (entities: ParsedToken[]) => {
     return [];
   }
 
-  return findFloatingParticiples(entities, root).map((participle) =>
+  return findLeadingAbsolutes(entities, root).map((participle) =>
     buildError(entities, participle),
   );
 };

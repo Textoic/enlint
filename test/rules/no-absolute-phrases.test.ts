@@ -9,14 +9,23 @@ const tests = [
   ["it's there", [], "no absolute phrases"],
   [
     "He typed a reply, his fingers trembling slightly",
-    [
-      {
-        id: "no-absolute-phrases",
-        start: 16,
-        end: 39,
-      },
-    ],
-    "a right-floating absolute phrase",
+    [],
+    "a trailing absolute phrase is left alone",
+  ],
+  [
+    "He could smell treason in the air, schemes being plotted against him.",
+    [],
+    "a trailing absolute phrase with a passive participle is left alone",
+  ],
+  [
+    "The high priest chanted, his voice growing louder.",
+    [],
+    "a trailing absolute phrase about the subject is left alone",
+  ],
+  [
+    "As she walked back to the top level, the horde of people following her picked up everyone from every level.",
+    [],
+    "a participle inside the subject of the main clause is not an absolute phrase",
   ],
   [
     "Fingers crossed tightly, she waited.",
@@ -157,8 +166,9 @@ const tests = [
 ] as [text: string, errors: LintError[], name: string][];
 
 const config = {
-  ...defaults,
-  "no-bad-sentence-structures": false,
+  ...Object.fromEntries(Object.keys(defaults).map((id) => [id, false])),
+  locale: "en-US",
+  "no-absolute-phrases": true,
   "no-bad-words": false,
   "no-high-lexical-density": false,
 };

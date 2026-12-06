@@ -235,7 +235,7 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | hone one's skills                                       | AI writing               | Rewrite with the equivalent of 'improve (one's) skills'                                                                                                                                                  |
 | I believe that                                          | Personal opinion phrases | _delete_                                                                                                                                                                                                 |
 | identify an area of improvement                         | AI writing               | Rewrite saying what to improve                                                                                                                                                                           |
-| imo / imho / personally                                 | Personal opinion phrases | _delete_                                                                                                                                                                                                 |
+| imo / imho                                              | Personal opinion phrases | _delete_                                                                                                                                                                                                 |
 | implication                                             | AI writing               | Rewrite the sentence to avoid using a noun here. Say what the implication is instead of saying there is an implication.                                                                                  |
 | importance                                              | AI writing               | Rewrite into a verb that turns 'importance of X' into 'X is important/crucial/critical'.                                                                                                                 |
 | importantly/notably/interestingly                       | Empty phrases            | _delete_                                                                                                                                                                                                 |
@@ -286,8 +286,6 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | just only                                               | Inelegant variations     | `just`                                                                                                                                                                                                   |
 | juxtapose                                               | Inelegant variations     | `:inflect(compare)`, `:inflect(contrast)`                                                                                                                                                                |
 | kind of / sort of                                       | Hedges                   | Avoid cautious language to make your writing more persuasive                                                                                                                                             |
-| land (place)                                            | AI writing               | A thing does not 'land' anywhere: 'the joke lands in the middle of the scene'. Say what happens: 'the joke interrupts the scene'                                                                         |
-| land near/around                                        | AI writing               | `:inflect(give) you`                                                                                                                                                                                     |
 | landscape                                               | AI writing               | If you mean a field, a market or a situation rather than scenery, say which                                                                                                                              |
 | last but not least                                      | Inelegant variations     | `finally`                                                                                                                                                                                                |
 | a lasting/indelible mark                                | AI writing               | Say what the thing actually changed, instead of saying it left something that lasts                                                                                                                      |
@@ -306,7 +304,6 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | make a lot of sense                                     | Inelegant variations     | Say that it is logical: 'the plan makes a lot of sense' => 'the plan is logical'                                                                                                                         |
 | make an attempt                                         | Inelegant variations     | `:inflect(try)`                                                                                                                                                                                          |
 | mark a turning point                                    | AI writing               | Say what changed and when, e.g. 'it marked a turning point in the war' => 'from then on the war went the other way'                                                                                      |
-| matter (verb)                                           | AI writing               | Saying that something matters tells the reader nothing about it: 'That is why the year you start matters so much'. Say what it changes: 'Start ten years sooner and the total doubles'                   |
 | may vary                                                | Hedges                   | Say what changes it, or give the range                                                                                                                                                                   |
 | meticulous                                              | AI writing               | Rewrite using 'detailed', 'accurate' or 'thorough' if describing something, or 'perfectionist' or 'conscientious' if describing someone                                                                  |
 | meticulous attention                                    | AI writing               | `special care`                                                                                                                                                                                           |
@@ -368,7 +365,6 @@ Sorted ignoring a leading "a", "an" or "the", so "a beacon of" files under B.
 | raise an important question                             | AI writing               | Avoid filler. Directly state the question                                                                                                                                                                |
 | rather / somewhat / fairly / quite / pretty             | Hedges                   | Avoid cautious language to make your writing more persuasive                                                                                                                                             |
 | re-derive/re-verify/re-measure                          | AI writing               | Drop the 're-': say you worked it out again, and what changed                                                                                                                                            |
-| realm                                                   | AI writing               | `:inflect(area)`, `:inflect(field)`                                                                                                                                                                      |
 | reflect broader                                         | AI writing               | Name the bigger thing you mean                                                                                                                                                                           |
 | regard as being                                         | Inelegant variations     | `:inflect(consider)`                                                                                                                                                                                     |
 | a relentless pursuit                                    | AI writing               | Rewrite using 'drive to get'                                                                                                                                                                             |
@@ -513,7 +509,6 @@ broader ones.
 **agreed** — it is agreed/probable/conceivable that  
 **aim** — aim to explore; an initiative aims to  
 **air** — hang in the air between  
-**aircraft** — land (place)  
 **align** — align with  
 **all** — after all is said and done; for all intents and purposes  
 **along** — along the lines of  
@@ -531,7 +526,6 @@ broader ones.
 **approach** — an approach ensures  
 **area** — identify an area of improvement  
 **argue** — experts/critics argue; it might be said/argued; one might say/argue  
-**around** — land (place); land near/around  
 **as** — as a matter of fact; as a result of; as far as I am concerned; as mentioned earlier; as to whether; as we can see; as yet; busy as a bee; clear as crystal; inasmuch as; quick as a flash; regard as being; serve/stand/function/operate as; white as a sheet  
 **associated** — associated with  
 **association** — in association with  
@@ -545,10 +539,9 @@ broader ones.
 **avenue** — a new avenue  
 **aware** — be aware/cognizant/conscious of; become aware of  
 **away** — strip away  
-**ball** — land (place)  
 **base** — the evidence base  
 **basis** — on a regular basis; on the basis of  
-**be** — after all is said and done; as far as I am concerned; be a testament to; be aware/cognizant/conscious of; be familiar/acquainted with; be in need of; be in possession of; be not sure; be not willing; be unsure; be unwilling; he is the man who is; is a reminder; it could be suggested that; it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; land (place); let bygones be bygones; might be a reason why/for; she is the woman who is; the stakes are high; that is to say; to be honest; what is the reason  
+**be** — after all is said and done; as far as I am concerned; be a testament to; be aware/cognizant/conscious of; be familiar/acquainted with; be in need of; be in possession of; be not sure; be not willing; be unsure; be unwilling; he is the man who is; is a reminder; it could be suggested that; it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; let bygones be bygones; might be a reason why/for; she is the woman who is; the stakes are high; that is to say; to be honest; what is the reason  
 **beacon** — a beacon of  
 **beat** — beat (comparison); beat a retreat  
 **beats** — beat (comparison)  
@@ -565,7 +558,6 @@ broader ones.
 **between** — few and far between; hang in the air between; the question hanging between them; the question hangs between them  
 **beyond** — beyond a shadow of a doubt  
 **bigger** — become/get taller/bigger; become/get taller/bigger than  
-**bird** — land (place)  
 **bit** — bite off more than one can chew  
 **bit-for-bit** — byte-for-byte  
 **bit-identical** — byte-identical/bit-identical  
@@ -574,8 +566,6 @@ broader ones.
 **bits** — bite off more than one can chew  
 **blacker** — become/get/make blacker  
 **blend** — blend together; a unique blend  
-**blow** — land (place)  
-**boat** — land (place)  
 **boil** — boil the ocean  
 **bolster** — bolster  
 **bonus** — added bonus  
@@ -601,7 +591,6 @@ broader ones.
 **carefully** — carefully constructed; choose one's words carefully  
 **carry** — carry a weight  
 **case** — in the event/case of; it might be the case/possible that  
-**cat** — land (place)  
 **catalyse** — catalyze  
 **catalysed** — catalyze  
 **catalysing** — catalyze  
@@ -623,7 +612,6 @@ broader ones.
 **claim** — experts/critics argue  
 **clarion** — a clarion call  
 **clear** — clear as crystal; it is clear to me  
-**client** — land (place)  
 **close** — close proximity  
 **cloud** — cloud one's judgement  
 **cogitate** — cogitate  
@@ -653,7 +641,6 @@ broader ones.
 **consideration** — take under consideration  
 **constructed** — carefully constructed  
 **continue** — continue to inspire  
-**contract** — land (place)  
 **contrast** — stand in stark contrast; a stark contrast  
 **contribute** — contribute to  
 **cook** — beat (comparison)  
@@ -671,11 +658,9 @@ broader ones.
 **cut** — cut to the chase; make a long story short  
 **cutting-edge** — cutting-edge  
 **damp** — become/get/make damp  
-**dark** — matter (verb)  
 **darker** — become/get/make darker  
 **data** — an analysis of the data  
 **day** — at the end of the day; in this day and age  
-**deal** — land (place)  
 **deconstruct** — deconstruct  
 **decrease** — decrease in strength  
 **deep** — become/get/make deep; deep dive  
@@ -695,18 +680,16 @@ broader ones.
 **dimly** — dimly lit  
 **dive** — commence / dive headfirst; deep dive; let's dive into/explore  
 **diverse** — a diverse perspective  
-**do** — beat (comparison); do not remember; land (place)  
+**do** — beat (comparison); do not remember  
 **done** — after all is said and done; easier said than done  
 **doubt** — beyond a shadow of a doubt  
 **down** — beat (comparison)  
-**drone** — land (place)  
 **drop** — cause a drop in  
 **drummer** — beat (comparison)  
 **dry** — become dry  
 **during** — during the course of  
 **dynamic** — dynamic  
 **each** — each and every  
-**eagle** — land (place)  
 **earlier** — as mentioned earlier  
 **ease** — with practiced ease  
 **easier** — easier said than done  
@@ -754,10 +737,8 @@ broader ones.
 **figure** — a prominent figure  
 **fill** — a voice fills  
 **first** — introduce for the first time  
-**fish** — land (place)  
 **flash** — quick as a flash  
 **fleeting** — fleeting  
-**flight** — land (place)  
 **focal** — focal point  
 **for** — feel the necessity for; for all intents and purposes; for the most part; for the purpose of; for the reason that; introduce for the first time; might be a reason why/for; might have been a reason why/for; pave the way for the future  
 **foreseeable** — foreseeable future  
@@ -779,7 +760,6 @@ broader ones.
 **gasp** — breath coming in ragged gasps  
 **genuinely** — genuinely  
 **get** — become/get different; become/get established; become/get hot; become/get large; become/get smaller/shorter; become/get smaller/shorter than; become/get taller/bigger; become/get taller/bigger than; become/get/grow old; become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse  
-**gig** — land (place)  
 **give** — give an account of; give rise to  
 **glimmer** — shimmer / glimmer / glint / glitter / glisten  
 **glint** — shimmer / glimmer / glint / glitter / glisten  
@@ -789,10 +769,8 @@ broader ones.
 **grain** — with a grain/pinch of salt  
 **granted** — assuming/conceding/granted/supposing that  
 **grasp** — fully grasp  
-**gray** — matter (verb)  
 **greed** — corporate greed  
 **green** — green with envy  
-**grey** — matter (verb)  
 **ground-truth** — ground-truth  
 **ground-truths** — ground-truth  
 **groundbreaking** — innovative / groundbreaking / avant-garde / newfound  
@@ -805,13 +783,12 @@ broader ones.
 **hanging** — the question hanging between them  
 **harness** — harness  
 **hatchet** — bury the hatchet  
-**have** — have knowledge of; have the effect of; land (place); might have been a reason why/for; observers have cited  
+**have** — have knowledge of; have the effect of; might have been a reason why/for; observers have cited  
 **he** — he is the man who is  
 **head** — off the top of my head  
 **headfirst** — commence / dive headfirst  
 **heart** — beat (comparison); heart pounding against one's ribs; heart pounding in one's chest; in the heart of  
 **hearty** — hale and hearty  
-**helicopter** — land (place)  
 **help** — cannot help but  
 **high** — the stakes are high  
 **highlight** — emphasize/underscore/highlight the need/potential; highlight  
@@ -824,8 +801,8 @@ broader ones.
 **ideate** — cerebrate / ideate / intellectualize / logicalize  
 **identify** — identify an area of improvement  
 **imagine** — than you think  
-**imho** — imo / imho / personally  
-**imo** — imo / imho / personally  
+**imho** — imo / imho  
+**imo** — imo / imho  
 **implication** — implication  
 **importance** — importance  
 **important** — it is important/critical/crucial to; it is important/critical/crucial/desirable to; it seems important to note; raise an important question  
@@ -854,15 +831,12 @@ broader ones.
 **interplay** — a complex interplay; interplay  
 **intersection** — at the intersection of  
 **intervention** — target an intervention  
-**interview** — land (place)  
 **into** — delve into; gain an insight; gain an insight into; put into words; woven into  
 **intricacy** — intricacies  
 **intricate** — intricate  
 **introduce** — introduce for the first time  
-**it** — beat (comparison); it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; it seems to me; it seems/appears that; land (place); the way I see it; the way I think/feel about it; when it comes to  
-**its** — beat (comparison); land (place)  
-**jet** — land (place)  
-**job** — land (place)  
+**it** — beat (comparison); it is agreed/probable/conceivable that; it is clear to me; it is important/critical/crucial to; it is important/critical/crucial/desirable to; it is worth noting; it might be said/argued; it might be the case/possible that; it seems important to note; it seems to me; it seems/appears that; the way I see it; the way I think/feel about it; when it comes to  
+**its** — beat (comparison)  
 **journey** — the journey begins  
 **judgement** — cloud one's judgement; in my opinion/view/estimation/judgement  
 **just** — just only  
@@ -871,7 +845,6 @@ broader ones.
 **kind** — kind of / sort of  
 **knowledge** — have knowledge of  
 **known** — become known/apparent  
-**land** — land (place); land near/around  
 **landscape** — evolving landscape; landscape  
 **large** — become/get large; loom large; loom large over  
 **last** — last but not least  
@@ -891,7 +864,7 @@ broader ones.
 **lit** — dimly lit  
 **load-bearing** — load-bearing  
 **logicalize** — cerebrate / ideate / intellectualize / logicalize  
-**longer** — become/get/make longer; matter (verb)  
+**longer** — become/get/make longer  
 **loom** — loom large; loom large over  
 **loose** — at loose ends  
 **lot** — make a lot of sense  
@@ -901,7 +874,7 @@ broader ones.
 **make** — become/get/make blacker; become/get/make cold; become/get/make damp; become/get/make darker; become/get/make deep; become/get/make lighter; become/get/make longer; become/get/make stronger; become/get/make worse; become/make better; become/make broad; become/make stiff; become/make strong; become/make sweet; become/make thick; make a long story short; make a lot of sense; make an attempt  
 **man** — he is the man who is  
 **mark** — leave a mark; mark a turning point; represent/mark a shift  
-**matter** — as a matter of fact; matter (verb)  
+**matter** — as a matter of fact  
 **may** — may vary  
 **me** — according to me; it is clear to me; it seems to me  
 **medium** — through the agency/medium of  
@@ -923,15 +896,13 @@ broader ones.
 **natural** — natural beauty  
 **nature** — in the nature of  
 **navigate** — ability to navigate; navigate; navigate the complex  
-**near** — land (place); land near/around  
 **necessity** — feel the necessity for  
 **need** — be in need of; emphasize/underscore/highlight the need/potential; want/need strongly/desperately  
 **neighborhood** — in the neighborhood of  
 **nestled** — nestled  
-**never** — matter (verb)  
 **new** — a new avenue  
 **newfound** — innovative / groundbreaking / avant-garde / newfound  
-**not** — be not sure; be not willing; cannot help but; do not remember; last but not least; matter (verb); not anticipate; not fully understand  
+**not** — be not sure; be not willing; cannot help but; do not remember; last but not least; not anticipate; not fully understand  
 **notably** — importantly/notably/interestingly  
 **note** — it is worth noting; it seems important to note  
 **notwithstanding** — notwithstanding  
@@ -955,27 +926,22 @@ broader ones.
 **optimise** — optimize  
 **optimize** — optimize  
 **order** — by orders of magnitude; in order to  
-**organic** — matter (verb)  
 **out** — hold out an olive branch  
 **over** — loom large; loom large over; over the course of  
 **owing** — owing to  
 **paradigm** — paradigm  
-**part** — for the most part; land (place)  
-**particulate** — matter (verb)  
+**part** — for the most part  
 **pave** — pave the way; pave the way for the future  
 **peace** — smoke the peace pipe  
 **per** — beat (comparison)  
 **performance** — an exceptional performance  
 **personae** — personae  
 **personal** — from my personal perspective/standpoint  
-**personally** — imo / imho / personally  
 **perspective** — a diverse perspective; from my personal perspective/standpoint  
-**pilot** — land (place)  
 **pinch** — with a grain/pinch of salt  
 **pipe** — smoke the peace pipe  
 **pivotal** — a crucial/pivotal/vital/key role/moment; pivotal; a pivotal moment; play a pivotal/crucial role  
 **plainly** — plainly  
-**plane** — land (place)  
 **play** — play a pivotal/crucial role  
 **plethora** — a myriad/plethora of  
 **point** — at a point in time; at that point in time; at this point in time; focal point; from the point of view; from the point of view of; mark a turning point; a turning point; up to the time/moment/point when  
@@ -997,10 +963,8 @@ broader ones.
 **present** — at the present time; offer/present/provide something unique/valuable  
 **pressure** — mounting pressure  
 **pretty** — rather / somewhat / fairly / quite / pretty  
-**printed** — matter (verb)  
 **prior** — prior to  
 **probable** — it is agreed/probable/conceivable that  
-**probe** — land (place)  
 **process** — in the process of  
 **profit** — turn a profit  
 **profound** — most profound; profound  
@@ -1011,7 +975,6 @@ broader ones.
 **public** — shape the public opinion  
 **pulchritudinous** — beauteous / ravishing / splendiferous / pulchritudinous  
 **pulse** — beat (comparison)  
-**punch** — land (place)  
 **purpose** — for the purpose of; serve the purpose of  
 **purposes** — for all intents and purposes  
 **pursuit** — a relentless pursuit  
@@ -1039,7 +1002,7 @@ broader ones.
 **re-verify** — re-derive/re-verify/re-measure  
 **re-verifying** — re-derive/re-verify/re-measure  
 **realize** — than you think  
-**realm** — in the realm of; realm  
+**realm** — in the realm of  
 **reason** — by cause/reason/virtue of; for the reason that; might be a reason why/for; might have been a reason why/for; what is the reason  
 **reference** — with or in regard/reference to  
 **reflect** — reflect broader  
@@ -1062,11 +1025,9 @@ broader ones.
 **rib** — heart pounding against one's ribs  
 **rise** — give rise to  
 **risk** — a potential risk/concern  
-**rocket** — land (place)  
-**role** — a crucial/pivotal/vital/key role/moment; land (place); play a pivotal/crucial role; a role in shaping  
+**role** — a crucial/pivotal/vital/key role/moment; play a pivotal/crucial role; a role in shaping  
 **root** — address the root cause  
 **rooted** — deeply rooted  
-**safely** — land (place)  
 **said** — after all is said and done  
 **salt** — with a grain/pinch of salt  
 **same** — exact same  
@@ -1091,7 +1052,6 @@ broader ones.
 **sheet** — white as a sheet  
 **shift** — represent/mark a shift  
 **shimmer** — shimmer / glimmer / glint / glitter / glisten  
-**ship** — land (place)  
 **shockwave** — send shockwaves  
 **short** — make a long story short  
 **shorter** — become/get smaller/shorter; become/get smaller/shorter than  
@@ -1109,7 +1069,6 @@ broader ones.
 **somewhat** — rather / somewhat / fairly / quite / pretty  
 **sooner** — easier said than done  
 **sort** — kind of / sort of  
-**spacecraft** — land (place)  
 **spate** — spate  
 **speak** — speak loudly; speak/say quietly  
 **speaks** — speaks volumes  
@@ -1135,7 +1094,6 @@ broader ones.
 **strongly** — want/need strongly/desperately  
 **structural** — structural  
 **structurally** — structurally  
-**subject** — matter (verb)  
 **suddenly** — leave suddenly  
 **suggest** — it could be suggested that  
 **summarise** — to summarize  
@@ -1185,7 +1143,6 @@ broader ones.
 **trend** — current trend  
 **trial** — trials and tribulations  
 **tribulation** — trials and tribulations  
-**troop** — land (place)  
 **trove** — treasure trove  
 **try** — try to shake  
 **turn** — turn a profit  
@@ -1222,7 +1179,6 @@ broader ones.
 **vis-à-vis** — vis-a-vis  
 **vital** — a crucial/pivotal/vital/key role/moment  
 **voice** — a voice fills  
-**volatile** — matter (verb)  
 **volumes** — speaks volumes  
 **walk** — walk slowly  
 **want** — want/need strongly/desperately  
@@ -1236,7 +1192,7 @@ broader ones.
 **where** — in a world where; up to the time/moment/point when  
 **whether** — as to whether  
 **whilst** — whilst  
-**white** — matter (verb); white as a sheet  
+**white** — white as a sheet  
 **why** — might be a reason why/for; might have been a reason why/for  
 **willing** — be not willing  
 **with** — align with; associated with; be familiar/acquainted with; connected with/to; green with envy; in accordance with; in association with; in connection with/to; resonate with; with a grain/pinch of salt; with a view to; with or in regard/reference to; with practiced ease; with the advent of; with the condition that  
@@ -1544,7 +1500,7 @@ Default message: _Omit unpersuasive constructions that indicate something is the
 | from my personal perspective/standpoint | _delete_     |
 | from the point of view                  | _delete_     |
 | I believe that                          | _delete_     |
-| imo / imho / personally                 | _delete_     |
+| imo / imho                              | _delete_     |
 | in my opinion/view/estimation/judgement | _delete_     |
 | it is clear to me                       | _delete_     |
 | it seems to me                          | _delete_     |
@@ -1608,188 +1564,184 @@ Default message: _Avoid clichés that make your writing stale_
 | with a grain/pinch of salt        | `with caution`                                                                                                                                                                                           |
 | with practiced ease               | `effortlessly`                                                                                                                                                                                           |
 
-### AI writing (177)
+### AI writing (173)
 
 Words and expressions that turn up constantly in text generated by language models. None of them is wrong on its own; together they are a house style, and readers have learned to recognize it.
 
 Default message: _Avoid words and expressions that are common in AI-generated writing._
 
-| Expression                                         | Replace with                                                                                                                                                                           |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ability to navigate                                | Rewrite with the equivalent of 'can handle' or 'knows how to get through'                                                                                                              |
-| add a layer                                        | Rewrite with 'add an extra element'                                                                                                                                                    |
-| add a layer of complexity                          | `:inflect(complicate)`                                                                                                                                                                 |
-| address the root cause                             | Name what actually causes the problem and say you are fixing that, instead of 'addressing the root cause'                                                                              |
-| aim to explore                                     | Say what the work does, not what it aims to do: 'the study aims to explore X' => 'the study looks at X'                                                                                |
-| align with                                         | `:inflect(match)`, `:inflect(agree)`, `:inflect(fit)`                                                                                                                                  |
-| an analysis of the data                            | Rewrite as a phrase: 'the data shows'                                                                                                                                                  |
-| an approach ensures                                | Say who does what and what happens as a result, instead of crediting the approach                                                                                                      |
-| beat (comparison)                                  | 'Beats' turns a comparison into a contest: 'the year beats the amount'. Say which is larger and by how much: 'ten more years add more than twice the amount'                           |
-| bolster                                            | `:inflect(strengthen)`, `:inflect(support)`                                                                                                                                            |
-| built on top of                                    | When one technology relies on another, say that the other powers it: 'the app is built on top of Postgres' => 'Postgres powers the app'                                                |
-| byte-for-byte                                      | Write 'identical', or say what you compared and how                                                                                                                                    |
-| byte-identical/bit-identical                       | `identical`                                                                                                                                                                            |
-| carefully constructed                              | `well-planned`, `thoughtfully put together`                                                                                                                                            |
-| carry a weight                                     | `:inflect(count)`                                                                                                                                                                      |
-| certainly                                          | Cut it, along with whatever qualifies it: 'the release will almost certainly slip' => 'the release will slip'                                                                          |
-| choose one's words carefully                       | Rewrite using 'watching (his/her) words'                                                                                                                                               |
-| cloud one's judgement                              | Rewrite with the equivalent of 'bias', either as a verb or as a noun                                                                                                                   |
-| commitment to                                      | Use a verb: say what they promised to do                                                                                                                                               |
-| a commitment to excellence                         | Rewrite this as a verb expressing someone is 'decided to do things right'                                                                                                              |
-| a complex interplay                                | `link`, `complicated relationship`                                                                                                                                                     |
-| comprehensive                                      | `broad`, `wide`, `complete`                                                                                                                                                            |
-| continue to inspire                                | `still :inflect(inspire)`                                                                                                                                                              |
-| contribute to                                      | `:inflect(lead)`, `:inflect(cause)`                                                                                                                                                    |
-| cornerstone                                        | `:inflect(foundation)`, `:inflect(basis)`                                                                                                                                              |
-| a crucial/pivotal/vital/key role/moment            | Say what the person or thing actually did                                                                                                                                              |
-| cultivate                                          | `:inflect(build)`, `:inflect(grow)`, `:inflect(develop)`                                                                                                                               |
-| cutting-edge                                       | `new`, `latest`, `modern`                                                                                                                                                              |
-| deep dive                                          | Rewrite when it's a metaphor for a long exploration of a subject                                                                                                                       |
-| deeply rooted                                      | `ingrained`, `entrenched`                                                                                                                                                              |
-| deeply-rooted                                      | `ingrained`, `entrenched`                                                                                                                                                              |
-| demonstrate                                        | `:inflect(show)`, `:inflect(display)`                                                                                                                                                  |
-| despite the challenge/fact                         | Name the specific obstacle, or drop the concession and state what happened                                                                                                             |
-| a diverse perspective                              | `different :inflect(view)`, `varied :inflect(opinion)`                                                                                                                                 |
-| dynamic                                            | `changing`, `active`                                                                                                                                                                   |
-| echo                                               | When it means 'repeat', rewrite as 'repeat'. When it means 'resonate', rewrite as 'resonate'                                                                                           |
-| emphasize                                          | `:inflect(underline)`, `:inflect(stress)`, `:inflect(point) out`                                                                                                                       |
-| emphasize/underscore/highlight the need/potential  | Say what is needed or what is possible, instead of reporting that a need or a potential is being pointed at                                                                            |
-| endeavor (noun)                                    | `:inflect(attempt)`, `:inflect(effort)`                                                                                                                                                |
-| endeavor (verb)                                    | `:inflect(try)`                                                                                                                                                                        |
-| enduring                                           | `lasting`                                                                                                                                                                              |
-| an enduring legacy                                 | Drop 'enduring', or say what the person left behind that people still use                                                                                                              |
-| enhance                                            | `:inflect(improve)`, `:inflect(boost)`                                                                                                                                                 |
-| ensure compliance                                  | Rewrite to mean 'make sure (someone) plays/follows along' or 'make (someone) go along with it'                                                                                         |
-| the evidence base                                  | `:inflect(evidence)`                                                                                                                                                                   |
-| evolving landscape                                 | Name the thing that is changing, and say how                                                                                                                                           |
-| an exceptional performance                         | Rewrite with the equivalent of 'great', 'outstanding' or 'remarkable'                                                                                                                  |
-| exemplify                                          | `:inflect(show)`                                                                                                                                                                       |
-| experts/critics argue                              | Avoid vague generalizations, point to specific claims                                                                                                                                  |
-| face adversity                                     | `:inflect(struggle)`, `:inflect(suffer)`                                                                                                                                               |
-| fast-paced                                         | `fast`, `hectic`, `quick`                                                                                                                                                              |
-| fleeting                                           | `brief`, `quick`                                                                                                                                                                       |
-| focal point                                        | `:inflect(center)`, `:inflect(focus)`                                                                                                                                                  |
-| foster                                             | `:inflect(encourage)`, `:inflect(support)`                                                                                                                                             |
-| fully grasp                                        | `entirely :inflect(understand)`, `totally :inflect(get)`                                                                                                                               |
-| gain an insight                                    | `:inflect(learn)`, `:inflect(understand)`                                                                                                                                              |
-| gain an insight into                               | `:inflect(learn) about`, `:inflect(understand)`                                                                                                                                        |
-| galvanize                                          | `:inflect(motivate)`, `:inflect(inspire)`, `:inflect(rally)`                                                                                                                           |
-| game-changer                                       | `revolutionary`                                                                                                                                                                        |
-| ground-truth                                       | `reference`                                                                                                                                                                            |
-| harness                                            | `:inflect(use)`                                                                                                                                                                        |
-| highlight                                          | `:inflect(underline)`, `:inflect(stress)`, `:inflect(point) out`                                                                                                                       |
-| hone one's skills                                  | Rewrite with the equivalent of 'improve (one's) skills'                                                                                                                                |
-| identify an area of improvement                    | Rewrite saying what to improve                                                                                                                                                         |
-| implication                                        | Rewrite the sentence to avoid using a noun here. Say what the implication is instead of saying there is an implication.                                                                |
-| importance                                         | Rewrite into a verb that turns 'importance of X' into 'X is important/crucial/critical'.                                                                                               |
-| in the digital age                                 | Rewrite to avoid speaking about the 'modern day' or 'digital age', use 'anachronistic' or 'out of date' for things which are out of date.                                              |
-| in the heart of                                    | `in`                                                                                                                                                                                   |
-| industry reports                                   | Avoid vague language. Name the reports and who wrote them                                                                                                                              |
-| an initiative aims to                              | Say what the initiative does, not what it aims to do. If it has not done it yet, say when it will                                                                                      |
-| intricacies                                        | `:inflect(detail)`                                                                                                                                                                     |
-| intricate                                          | `complex`, `complicated`                                                                                                                                                               |
-| is a reminder                                      | Say what it reminds the reader of, or cut the sentence                                                                                                                                 |
-| the journey begins                                 | Name what is actually starting instead of calling it a journey                                                                                                                         |
-| land (place)                                       | A thing does not 'land' anywhere: 'the joke lands in the middle of the scene'. Say what happens: 'the joke interrupts the scene'                                                       |
-| land near/around                                   | `:inflect(give) you`                                                                                                                                                                   |
-| landscape                                          | If you mean a field, a market or a situation rather than scenery, say which                                                                                                            |
-| a lasting/indelible mark                           | Say what the thing actually changed, instead of saying it left something that lasts                                                                                                    |
-| lay the groundwork                                 | `:inflect(prepare)`, `:inflect(set) up`                                                                                                                                                |
-| leave a mark                                       | `:inflect(make) an impact`, `:inflect(impress)`                                                                                                                                        |
-| leverage                                           | `:inflect(use)`                                                                                                                                                                        |
-| load-bearing                                       | Avoid this when used as a metaphor                                                                                                                                                     |
-| loom large                                         | `:inflect(dominate)`                                                                                                                                                                   |
-| loom large over                                    | `:inflect(dominate)`                                                                                                                                                                   |
-| mark a turning point                               | Say what changed and when, e.g. 'it marked a turning point in the war' => 'from then on the war went the other way'                                                                    |
-| matter (verb)                                      | Saying that something matters tells the reader nothing about it: 'That is why the year you start matters so much'. Say what it changes: 'Start ten years sooner and the total doubles' |
-| meticulous                                         | Rewrite using 'detailed', 'accurate' or 'thorough' if describing something, or 'perfectionist' or 'conscientious' if describing someone                                                |
-| meticulous attention                               | `special care`                                                                                                                                                                         |
-| meticulously                                       | `accurately`, `exactly`, `precisely`                                                                                                                                                   |
-| most profound                                      | `deepest`                                                                                                                                                                              |
-| mounting pressure                                  | `heat :inflect(rise)`, `tension :inflect(escalate)`                                                                                                                                    |
-| multifaceted                                       | `complex`, `varied`, `versatile`                                                                                                                                                       |
-| mutation-tested/mutation-checked/mutation-verified | `tested`                                                                                                                                                                               |
-| navigate                                           | Rewrite using the most appropriate from 'making/finding one's way', 'sail' or 'maneuver'                                                                                               |
-| navigate the complex                               | Rewrite with the equivalent of 'finding one's way through', and drop 'complex' if the difficulty is already clear                                                                      |
-| nestled                                            | Write 'sits in' or 'is in'                                                                                                                                                             |
-| a new avenue                                       | `new :inflect(possibility)`, `new :inflect(option)`                                                                                                                                    |
-| not fully understand                               | `partially :inflect(understand)`, `only somewhat :inflect(comprehend)`                                                                                                                 |
-| nuanced                                            | `subtle`, `complex`                                                                                                                                                                    |
-| observers have cited                               | Avoid vague claims and statements. Name who said it                                                                                                                                    |
-| offer/present/provide something unique/valuable    | Say what the thing actually gives the reader, instead of calling it unique or valuable                                                                                                 |
-| an ongoing dialogue                                | Rewrite with the equivalent of 'they keep talking' and/or say what the talks are about                                                                                                 |
-| optimize                                           | `:inflect(improve)`, `:inflect(tune)`                                                                                                                                                  |
-| pave the way                                       | `:inflect(make) way`, `:inflect(aid)`                                                                                                                                                  |
-| pave the way for the future                        | 'Paving the way' already points forward. Drop 'for the future', or name what it makes possible                                                                                         |
-| pivotal                                            | `important`, `key`, `central`                                                                                                                                                          |
-| a pivotal moment                                   | `decisive :inflect(moment)`                                                                                                                                                            |
-| plainly                                            | `clearly`, `simply`                                                                                                                                                                    |
-| play a pivotal/crucial role                        | Say what the person or thing actually did, e.g. 'he played a pivotal role in the deal' => 'he made the deal happen'                                                                    |
-| a potential risk/concern                           | A risk is already potential. Drop the adjective, or say how likely the harm is                                                                                                         |
-| potentially lead to                                | `:inflect(cause)`                                                                                                                                                                      |
-| pre-fix                                            | Say what you fixed, and when                                                                                                                                                           |
-| profound                                           | `deep`                                                                                                                                                                                 |
-| a prominent figure                                 | `notable :inflect(person)`, `key :inflect(individual)`                                                                                                                                 |
-| provide insight                                    | `:inflect(clarify)`, `:inflect(explain)`, `:inflect(reveal)`                                                                                                                           |
-| push boundaries                                    | `:inflect(innovate)`, `:inflect(pioneer)`                                                                                                                                              |
-| raise an important question                        | Avoid filler. Directly state the question                                                                                                                                              |
-| re-derive/re-verify/re-measure                     | Drop the 're-': say you worked it out again, and what changed                                                                                                                          |
-| realm                                              | `:inflect(area)`, `:inflect(field)`                                                                                                                                                    |
-| reflect broader                                    | Name the bigger thing you mean                                                                                                                                                         |
-| a relentless pursuit                               | Rewrite using 'drive to get'                                                                                                                                                           |
-| a renewed sense                                    | Name the feeling directly: 'a renewed sense of purpose' => 'she knew what she was for again'                                                                                           |
-| reply in a tone                                    | Use a speech verb that carries the tone: 'replied in a soft tone' => 'whispered'                                                                                                       |
-| represent/mark a shift                             | Say what changed, from what to what                                                                                                                                                    |
-| resonate                                           | Avoid as a metaphor, say how it connects with or matches something else                                                                                                                |
-| resonate with                                      | `:inflect(align)`, `:inflect(match)`                                                                                                                                                   |
-| revolutionize                                      | `:inflect(transform)`, `:inflect(reimagine)`                                                                                                                                           |
-| a role in shaping                                  | Rewrite without 'a role' to say what the thing did: 'played a role in shaping society' => 'shaped society'                                                                             |
-| seamless                                           | `smooth`                                                                                                                                                                               |
-| seamlessly                                         | `smoothly`, `easily`                                                                                                                                                                   |
-| send shockwaves                                    | `:inflect(reverberate)`, `:inflect(make) waves`, `:inflect(ripple)`                                                                                                                    |
-| a sense of (noun)                                  | Rewrite using a single noun instead of a phrase. E.g. 'his sense of isolation' => 'his isolation', 'a sense of self' => 'individuality'                                                |
-| serve/stand/function/operate as                    | `:inflect(be)`                                                                                                                                                                         |
-| set the stage for                                  | Say what happened next                                                                                                                                                                 |
-| shape the public opinion                           | Say who ends up believing what, instead of 'shaping public opinion'                                                                                                                    |
-| shared understanding                               | Cut 'a shared understanding'. Say what the people agree on: 'They reached a shared understanding of the plan' becomes 'They agreed on the plan'                                        |
-| shed light                                         | `:inflect(illuminate)`, `:inflect(clarify)`, `:inflect(explain)`                                                                                                                       |
-| shed light on                                      | `:inflect(explain)`, `:inflect(clarify)`, `:inflect(reveal)`                                                                                                                           |
-| showcase                                           | `:inflect(show)`                                                                                                                                                                       |
-| significant                                        | Prefer a more common, shorter version of the same notion: important, major or big                                                                                                      |
-| the societal expectation                           | `social :inflect(expectation)`                                                                                                                                                         |
-| speaks volumes                                     | `shows`, `indicates`, `says a lot`                                                                                                                                                     |
-| the stakes are high                                | Rewrite with the equivalent of 'there is a lot at risk'                                                                                                                                |
-| stand in stark contrast                            | Rewrite with the equivalent of 'X and Y are nothing alike' or 'X clashes with Y'                                                                                                       |
-| a stark contrast                                   | `clear :inflect(distinction)`, `sharp :inflect(contrast)`                                                                                                                              |
-| a stark reminder                                   | `harsh :inflect(reminder)`, `clear :inflect(reminder)`, `strong :inflect(reminder)`                                                                                                    |
-| a step forward                                     | Rewrite the sentence to use an action verb, e.g. 'it is a step forward for the industry' => 'it advances the industry'                                                                 |
-| a step toward                                      | Rewrite the sentence to use an action verb, e.g. rewrite 'X is a step toward Y' to 'X brings Y closer', or 'with each step toward X' => 'as he approached X'                           |
-| streamline                                         | `:inflect(simplify)`                                                                                                                                                                   |
-| strip away                                         | 'Strip away' is a dressed-up 'remove': 'the edit strips away the jokes' becomes 'the edit removes the jokes'                                                                           |
-| structural                                         | Avoid vague metaphors, use concrete language.                                                                                                                                          |
-| structurally                                       | Avoid vague metaphors, use concrete language.                                                                                                                                          |
-| swear to protect                                   | Rewrite with the equivalent of 'vow to defend', or 'pledge to protect'                                                                                                                 |
-| symbolize its ongoing/enduring/lasting             | Say what the thing keeps doing                                                                                                                                                         |
-| a symphony of                                      | Rewrite saying something is 'full of X' rather than saying it's a 'symphony of X'                                                                                                      |
-| synergy/synergize                                  | Delete it, and say what the two things do together                                                                                                                                     |
-| target an intervention                             | Say who is helped and how, instead of 'targeted interventions'                                                                                                                         |
-| than you think                                     | _delete_                                                                                                                                                                               |
-| thrilling                                          | `exciting`, `exhilarating`                                                                                                                                                             |
-| a transformative power                             | `driving force`                                                                                                                                                                        |
-| try to shake                                       | `:inflect(try) to get rid of`                                                                                                                                                          |
-| a turning point                                    | `crossroads`, `decisive moment`, `watershed`                                                                                                                                           |
-| undeniable                                         | `certain`, `sure`                                                                                                                                                                      |
-| underscore                                         | `:inflect(highlight)`, `:inflect(stress)`, `:inflect(show)`                                                                                                                            |
-| understanding                                      | Rewrite the phrase using 'know' or 'understand' acting as verbs.                                                                                                                       |
-| a unique blend                                     | `particular combination`, `special mix`                                                                                                                                                |
-| unleash                                            | `:inflect(release)`, `:inflect(let) loose`, `:inflect(free)`                                                                                                                           |
-| unleashed                                          | `unfettered`, `liberated`, `free`, `unbound`                                                                                                                                           |
-| unwavering                                         | `unshakable`, `resolute`, `staunch`                                                                                                                                                    |
-| an unwavering commitment                           | Rewrite with a verb phrase: 'they showed an unwavering commitment to quality' => 'they refused to ship anything shoddy'                                                                |
-| vacuously                                          | Say the test proves nothing, and why                                                                                                                                                   |
-| vibrant                                            | `alive`, `vivid`, `lively`                                                                                                                                                             |
-| a voice fills                                      | Generally avoid this cliche, just write what the character said                                                                                                                        |
-| wedge                                              | Say what got stuck, or what you drove in between                                                                                                                                       |
-| wedged                                             | `stuck`, `jammed`                                                                                                                                                                      |
-| work tirelessly                                    | `:inflect(toil)`, `:inflect(strive)`, `:inflect(labor)`                                                                                                                                |
-| woven into                                         | `embedded in`, `included in`                                                                                                                                                           |
+| Expression                                         | Replace with                                                                                                                                                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ability to navigate                                | Rewrite with the equivalent of 'can handle' or 'knows how to get through'                                                                                    |
+| add a layer                                        | Rewrite with 'add an extra element'                                                                                                                          |
+| add a layer of complexity                          | `:inflect(complicate)`                                                                                                                                       |
+| address the root cause                             | Name what actually causes the problem and say you are fixing that, instead of 'addressing the root cause'                                                    |
+| aim to explore                                     | Say what the work does, not what it aims to do: 'the study aims to explore X' => 'the study looks at X'                                                      |
+| align with                                         | `:inflect(match)`, `:inflect(agree)`, `:inflect(fit)`                                                                                                        |
+| an analysis of the data                            | Rewrite as a phrase: 'the data shows'                                                                                                                        |
+| an approach ensures                                | Say who does what and what happens as a result, instead of crediting the approach                                                                            |
+| beat (comparison)                                  | 'Beats' turns a comparison into a contest: 'the year beats the amount'. Say which is larger and by how much: 'ten more years add more than twice the amount' |
+| bolster                                            | `:inflect(strengthen)`, `:inflect(support)`                                                                                                                  |
+| built on top of                                    | When one technology relies on another, say that the other powers it: 'the app is built on top of Postgres' => 'Postgres powers the app'                      |
+| byte-for-byte                                      | Write 'identical', or say what you compared and how                                                                                                          |
+| byte-identical/bit-identical                       | `identical`                                                                                                                                                  |
+| carefully constructed                              | `well-planned`, `thoughtfully put together`                                                                                                                  |
+| carry a weight                                     | `:inflect(count)`                                                                                                                                            |
+| certainly                                          | Cut it, along with whatever qualifies it: 'the release will almost certainly slip' => 'the release will slip'                                                |
+| choose one's words carefully                       | Rewrite using 'watching (his/her) words'                                                                                                                     |
+| cloud one's judgement                              | Rewrite with the equivalent of 'bias', either as a verb or as a noun                                                                                         |
+| commitment to                                      | Use a verb: say what they promised to do                                                                                                                     |
+| a commitment to excellence                         | Rewrite this as a verb expressing someone is 'decided to do things right'                                                                                    |
+| a complex interplay                                | `link`, `complicated relationship`                                                                                                                           |
+| comprehensive                                      | `broad`, `wide`, `complete`                                                                                                                                  |
+| continue to inspire                                | `still :inflect(inspire)`                                                                                                                                    |
+| contribute to                                      | `:inflect(lead)`, `:inflect(cause)`                                                                                                                          |
+| cornerstone                                        | `:inflect(foundation)`, `:inflect(basis)`                                                                                                                    |
+| a crucial/pivotal/vital/key role/moment            | Say what the person or thing actually did                                                                                                                    |
+| cultivate                                          | `:inflect(build)`, `:inflect(grow)`, `:inflect(develop)`                                                                                                     |
+| cutting-edge                                       | `new`, `latest`, `modern`                                                                                                                                    |
+| deep dive                                          | Rewrite when it's a metaphor for a long exploration of a subject                                                                                             |
+| deeply rooted                                      | `ingrained`, `entrenched`                                                                                                                                    |
+| deeply-rooted                                      | `ingrained`, `entrenched`                                                                                                                                    |
+| demonstrate                                        | `:inflect(show)`, `:inflect(display)`                                                                                                                        |
+| despite the challenge/fact                         | Name the specific obstacle, or drop the concession and state what happened                                                                                   |
+| a diverse perspective                              | `different :inflect(view)`, `varied :inflect(opinion)`                                                                                                       |
+| dynamic                                            | `changing`, `active`                                                                                                                                         |
+| echo                                               | When it means 'repeat', rewrite as 'repeat'. When it means 'resonate', rewrite as 'resonate'                                                                 |
+| emphasize                                          | `:inflect(underline)`, `:inflect(stress)`, `:inflect(point) out`                                                                                             |
+| emphasize/underscore/highlight the need/potential  | Say what is needed or what is possible, instead of reporting that a need or a potential is being pointed at                                                  |
+| endeavor (noun)                                    | `:inflect(attempt)`, `:inflect(effort)`                                                                                                                      |
+| endeavor (verb)                                    | `:inflect(try)`                                                                                                                                              |
+| enduring                                           | `lasting`                                                                                                                                                    |
+| an enduring legacy                                 | Drop 'enduring', or say what the person left behind that people still use                                                                                    |
+| enhance                                            | `:inflect(improve)`, `:inflect(boost)`                                                                                                                       |
+| ensure compliance                                  | Rewrite to mean 'make sure (someone) plays/follows along' or 'make (someone) go along with it'                                                               |
+| the evidence base                                  | `:inflect(evidence)`                                                                                                                                         |
+| evolving landscape                                 | Name the thing that is changing, and say how                                                                                                                 |
+| an exceptional performance                         | Rewrite with the equivalent of 'great', 'outstanding' or 'remarkable'                                                                                        |
+| exemplify                                          | `:inflect(show)`                                                                                                                                             |
+| experts/critics argue                              | Avoid vague generalizations, point to specific claims                                                                                                        |
+| face adversity                                     | `:inflect(struggle)`, `:inflect(suffer)`                                                                                                                     |
+| fast-paced                                         | `fast`, `hectic`, `quick`                                                                                                                                    |
+| fleeting                                           | `brief`, `quick`                                                                                                                                             |
+| focal point                                        | `:inflect(center)`, `:inflect(focus)`                                                                                                                        |
+| foster                                             | `:inflect(encourage)`, `:inflect(support)`                                                                                                                   |
+| fully grasp                                        | `entirely :inflect(understand)`, `totally :inflect(get)`                                                                                                     |
+| gain an insight                                    | `:inflect(learn)`, `:inflect(understand)`                                                                                                                    |
+| gain an insight into                               | `:inflect(learn) about`, `:inflect(understand)`                                                                                                              |
+| galvanize                                          | `:inflect(motivate)`, `:inflect(inspire)`, `:inflect(rally)`                                                                                                 |
+| game-changer                                       | `revolutionary`                                                                                                                                              |
+| ground-truth                                       | `reference`                                                                                                                                                  |
+| harness                                            | `:inflect(use)`                                                                                                                                              |
+| highlight                                          | `:inflect(underline)`, `:inflect(stress)`, `:inflect(point) out`                                                                                             |
+| hone one's skills                                  | Rewrite with the equivalent of 'improve (one's) skills'                                                                                                      |
+| identify an area of improvement                    | Rewrite saying what to improve                                                                                                                               |
+| implication                                        | Rewrite the sentence to avoid using a noun here. Say what the implication is instead of saying there is an implication.                                      |
+| importance                                         | Rewrite into a verb that turns 'importance of X' into 'X is important/crucial/critical'.                                                                     |
+| in the digital age                                 | Rewrite to avoid speaking about the 'modern day' or 'digital age', use 'anachronistic' or 'out of date' for things which are out of date.                    |
+| in the heart of                                    | `in`                                                                                                                                                         |
+| industry reports                                   | Avoid vague language. Name the reports and who wrote them                                                                                                    |
+| an initiative aims to                              | Say what the initiative does, not what it aims to do. If it has not done it yet, say when it will                                                            |
+| intricacies                                        | `:inflect(detail)`                                                                                                                                           |
+| intricate                                          | `complex`, `complicated`                                                                                                                                     |
+| is a reminder                                      | Say what it reminds the reader of, or cut the sentence                                                                                                       |
+| the journey begins                                 | Name what is actually starting instead of calling it a journey                                                                                               |
+| landscape                                          | If you mean a field, a market or a situation rather than scenery, say which                                                                                  |
+| a lasting/indelible mark                           | Say what the thing actually changed, instead of saying it left something that lasts                                                                          |
+| lay the groundwork                                 | `:inflect(prepare)`, `:inflect(set) up`                                                                                                                      |
+| leave a mark                                       | `:inflect(make) an impact`, `:inflect(impress)`                                                                                                              |
+| leverage                                           | `:inflect(use)`                                                                                                                                              |
+| load-bearing                                       | Avoid this when used as a metaphor                                                                                                                           |
+| loom large                                         | `:inflect(dominate)`                                                                                                                                         |
+| loom large over                                    | `:inflect(dominate)`                                                                                                                                         |
+| mark a turning point                               | Say what changed and when, e.g. 'it marked a turning point in the war' => 'from then on the war went the other way'                                          |
+| meticulous                                         | Rewrite using 'detailed', 'accurate' or 'thorough' if describing something, or 'perfectionist' or 'conscientious' if describing someone                      |
+| meticulous attention                               | `special care`                                                                                                                                               |
+| meticulously                                       | `accurately`, `exactly`, `precisely`                                                                                                                         |
+| most profound                                      | `deepest`                                                                                                                                                    |
+| mounting pressure                                  | `heat :inflect(rise)`, `tension :inflect(escalate)`                                                                                                          |
+| multifaceted                                       | `complex`, `varied`, `versatile`                                                                                                                             |
+| mutation-tested/mutation-checked/mutation-verified | `tested`                                                                                                                                                     |
+| navigate                                           | Rewrite using the most appropriate from 'making/finding one's way', 'sail' or 'maneuver'                                                                     |
+| navigate the complex                               | Rewrite with the equivalent of 'finding one's way through', and drop 'complex' if the difficulty is already clear                                            |
+| nestled                                            | Write 'sits in' or 'is in'                                                                                                                                   |
+| a new avenue                                       | `new :inflect(possibility)`, `new :inflect(option)`                                                                                                          |
+| not fully understand                               | `partially :inflect(understand)`, `only somewhat :inflect(comprehend)`                                                                                       |
+| nuanced                                            | `subtle`, `complex`                                                                                                                                          |
+| observers have cited                               | Avoid vague claims and statements. Name who said it                                                                                                          |
+| offer/present/provide something unique/valuable    | Say what the thing actually gives the reader, instead of calling it unique or valuable                                                                       |
+| an ongoing dialogue                                | Rewrite with the equivalent of 'they keep talking' and/or say what the talks are about                                                                       |
+| optimize                                           | `:inflect(improve)`, `:inflect(tune)`                                                                                                                        |
+| pave the way                                       | `:inflect(make) way`, `:inflect(aid)`                                                                                                                        |
+| pave the way for the future                        | 'Paving the way' already points forward. Drop 'for the future', or name what it makes possible                                                               |
+| pivotal                                            | `important`, `key`, `central`                                                                                                                                |
+| a pivotal moment                                   | `decisive :inflect(moment)`                                                                                                                                  |
+| plainly                                            | `clearly`, `simply`                                                                                                                                          |
+| play a pivotal/crucial role                        | Say what the person or thing actually did, e.g. 'he played a pivotal role in the deal' => 'he made the deal happen'                                          |
+| a potential risk/concern                           | A risk is already potential. Drop the adjective, or say how likely the harm is                                                                               |
+| potentially lead to                                | `:inflect(cause)`                                                                                                                                            |
+| pre-fix                                            | Say what you fixed, and when                                                                                                                                 |
+| profound                                           | `deep`                                                                                                                                                       |
+| a prominent figure                                 | `notable :inflect(person)`, `key :inflect(individual)`                                                                                                       |
+| provide insight                                    | `:inflect(clarify)`, `:inflect(explain)`, `:inflect(reveal)`                                                                                                 |
+| push boundaries                                    | `:inflect(innovate)`, `:inflect(pioneer)`                                                                                                                    |
+| raise an important question                        | Avoid filler. Directly state the question                                                                                                                    |
+| re-derive/re-verify/re-measure                     | Drop the 're-': say you worked it out again, and what changed                                                                                                |
+| reflect broader                                    | Name the bigger thing you mean                                                                                                                               |
+| a relentless pursuit                               | Rewrite using 'drive to get'                                                                                                                                 |
+| a renewed sense                                    | Name the feeling directly: 'a renewed sense of purpose' => 'she knew what she was for again'                                                                 |
+| reply in a tone                                    | Use a speech verb that carries the tone: 'replied in a soft tone' => 'whispered'                                                                             |
+| represent/mark a shift                             | Say what changed, from what to what                                                                                                                          |
+| resonate                                           | Avoid as a metaphor, say how it connects with or matches something else                                                                                      |
+| resonate with                                      | `:inflect(align)`, `:inflect(match)`                                                                                                                         |
+| revolutionize                                      | `:inflect(transform)`, `:inflect(reimagine)`                                                                                                                 |
+| a role in shaping                                  | Rewrite without 'a role' to say what the thing did: 'played a role in shaping society' => 'shaped society'                                                   |
+| seamless                                           | `smooth`                                                                                                                                                     |
+| seamlessly                                         | `smoothly`, `easily`                                                                                                                                         |
+| send shockwaves                                    | `:inflect(reverberate)`, `:inflect(make) waves`, `:inflect(ripple)`                                                                                          |
+| a sense of (noun)                                  | Rewrite using a single noun instead of a phrase. E.g. 'his sense of isolation' => 'his isolation', 'a sense of self' => 'individuality'                      |
+| serve/stand/function/operate as                    | `:inflect(be)`                                                                                                                                               |
+| set the stage for                                  | Say what happened next                                                                                                                                       |
+| shape the public opinion                           | Say who ends up believing what, instead of 'shaping public opinion'                                                                                          |
+| shared understanding                               | Cut 'a shared understanding'. Say what the people agree on: 'They reached a shared understanding of the plan' becomes 'They agreed on the plan'              |
+| shed light                                         | `:inflect(illuminate)`, `:inflect(clarify)`, `:inflect(explain)`                                                                                             |
+| shed light on                                      | `:inflect(explain)`, `:inflect(clarify)`, `:inflect(reveal)`                                                                                                 |
+| showcase                                           | `:inflect(show)`                                                                                                                                             |
+| significant                                        | Prefer a more common, shorter version of the same notion: important, major or big                                                                            |
+| the societal expectation                           | `social :inflect(expectation)`                                                                                                                               |
+| speaks volumes                                     | `shows`, `indicates`, `says a lot`                                                                                                                           |
+| the stakes are high                                | Rewrite with the equivalent of 'there is a lot at risk'                                                                                                      |
+| stand in stark contrast                            | Rewrite with the equivalent of 'X and Y are nothing alike' or 'X clashes with Y'                                                                             |
+| a stark contrast                                   | `clear :inflect(distinction)`, `sharp :inflect(contrast)`                                                                                                    |
+| a stark reminder                                   | `harsh :inflect(reminder)`, `clear :inflect(reminder)`, `strong :inflect(reminder)`                                                                          |
+| a step forward                                     | Rewrite the sentence to use an action verb, e.g. 'it is a step forward for the industry' => 'it advances the industry'                                       |
+| a step toward                                      | Rewrite the sentence to use an action verb, e.g. rewrite 'X is a step toward Y' to 'X brings Y closer', or 'with each step toward X' => 'as he approached X' |
+| streamline                                         | `:inflect(simplify)`                                                                                                                                         |
+| strip away                                         | 'Strip away' is a dressed-up 'remove': 'the edit strips away the jokes' becomes 'the edit removes the jokes'                                                 |
+| structural                                         | Avoid vague metaphors, use concrete language.                                                                                                                |
+| structurally                                       | Avoid vague metaphors, use concrete language.                                                                                                                |
+| swear to protect                                   | Rewrite with the equivalent of 'vow to defend', or 'pledge to protect'                                                                                       |
+| symbolize its ongoing/enduring/lasting             | Say what the thing keeps doing                                                                                                                               |
+| a symphony of                                      | Rewrite saying something is 'full of X' rather than saying it's a 'symphony of X'                                                                            |
+| synergy/synergize                                  | Delete it, and say what the two things do together                                                                                                           |
+| target an intervention                             | Say who is helped and how, instead of 'targeted interventions'                                                                                               |
+| than you think                                     | _delete_                                                                                                                                                     |
+| thrilling                                          | `exciting`, `exhilarating`                                                                                                                                   |
+| a transformative power                             | `driving force`                                                                                                                                              |
+| try to shake                                       | `:inflect(try) to get rid of`                                                                                                                                |
+| a turning point                                    | `crossroads`, `decisive moment`, `watershed`                                                                                                                 |
+| undeniable                                         | `certain`, `sure`                                                                                                                                            |
+| underscore                                         | `:inflect(highlight)`, `:inflect(stress)`, `:inflect(show)`                                                                                                  |
+| understanding                                      | Rewrite the phrase using 'know' or 'understand' acting as verbs.                                                                                             |
+| a unique blend                                     | `particular combination`, `special mix`                                                                                                                      |
+| unleash                                            | `:inflect(release)`, `:inflect(let) loose`, `:inflect(free)`                                                                                                 |
+| unleashed                                          | `unfettered`, `liberated`, `free`, `unbound`                                                                                                                 |
+| unwavering                                         | `unshakable`, `resolute`, `staunch`                                                                                                                          |
+| an unwavering commitment                           | Rewrite with a verb phrase: 'they showed an unwavering commitment to quality' => 'they refused to ship anything shoddy'                                      |
+| vacuously                                          | Say the test proves nothing, and why                                                                                                                         |
+| vibrant                                            | `alive`, `vivid`, `lively`                                                                                                                                   |
+| a voice fills                                      | Generally avoid this cliche, just write what the character said                                                                                              |
+| wedge                                              | Say what got stuck, or what you drove in between                                                                                                             |
+| wedged                                             | `stuck`, `jammed`                                                                                                                                            |
+| work tirelessly                                    | `:inflect(toil)`, `:inflect(strive)`, `:inflect(labor)`                                                                                                      |
+| woven into                                         | `embedded in`, `included in`                                                                                                                                 |

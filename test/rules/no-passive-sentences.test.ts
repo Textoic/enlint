@@ -491,7 +491,7 @@ const tests = [
   ],
 ] as [text: string, errors: LintError[], name: string][];
 
-const config = { ...defaults, "no-bad-sentence-structures": false };
+const config = defaults;
 
 describe("no-passive-sentences", () => {
   tests.forEach(([text, expected, name]) => {

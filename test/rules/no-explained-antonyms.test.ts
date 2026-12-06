@@ -153,6 +153,22 @@ const tests = [
   ["It's not fair at all.", [], "'at all', which needs the negation"],
   ["She doesn't agree anymore.", [], "'anymore', which needs the negation"],
   [
+    "Perhaps it wouldn't be that bad.",
+    [],
+    "a degree word before the predicate",
+  ],
+  ["It was not so bad.", [], "'so' grading the predicate"],
+  [
+    "Why won't he be able to stop me?",
+    [],
+    "'able to', the usual form of the idiom",
+  ],
+  [
+    "I thought I wouldn't be able to defeat you, yet here we are.",
+    [],
+    "'able to' after a modal",
+  ],
+  [
     "IT WASN'T FAIR.",
     [
       {

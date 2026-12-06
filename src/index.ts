@@ -24,7 +24,6 @@ import {
   type VerbPerson,
 } from "./types/index.js";
 import noAbsolutePhrases from "./rules/no-absolute-phrases.js";
-import noBadSentenceStructures from "./rules/no-bad-sentence-structures.js";
 import noBadWords, {
   type BadWordCategory,
   type BadWordEntry,
@@ -35,17 +34,56 @@ import noExplainedIntensifiers from "./rules/no-explained-intensifiers.js";
 import noHighLexicalDensity from "./rules/no-high-lexical-density.js";
 import noMixedDialects from "./rules/no-mixed-dialects.js";
 import noNegatedContrasts from "./rules/no-negated-contrasts.js";
+import noNotJustBut from "./rules/no-not-just-but.js";
 import noNestedClauses from "./rules/no-nested-clauses.js";
 import noNounClusters from "./rules/no-noun-clusters.js";
 import noPassiveSentences from "./rules/no-passive-sentences.js";
 import noSimiles from "./rules/no-similes.js";
 import noSpecialPunctuation from "./rules/no-special-punctuation.js";
 import noUnmarkedRelatives from "./rules/no-unmarked-relatives.js";
+import { beatComparisons, tellRules } from "./structure-tells.js";
+import {
+  defaultPreset,
+  presetNames,
+  presetSeverities,
+  presetSeverity,
+  replacedRuleIds,
+  ruleDefaults,
+  type PresetName,
+  type RuleCategory,
+  type Severity,
+} from "./presets.js";
+import {
+  defaultDialect,
+  dialectErrorCounts,
+  dialectNames,
+  dialects,
+  preferredDialect,
+  type Dialect,
+} from "./dialects.js";
 
-export { CaseRuleId, ErrorId };
+export {
+  CaseRuleId,
+  ErrorId,
+  defaultDialect,
+  defaultPreset,
+  dialectErrorCounts,
+  dialectNames,
+  dialects,
+  preferredDialect,
+  presetNames,
+  presetSeverities,
+  presetSeverity,
+  replacedRuleIds,
+  ruleDefaults,
+};
 export type {
   AdpositionType,
   BadWordCategory,
+  Dialect,
+  PresetName,
+  RuleCategory,
+  Severity,
   BadWordEntry,
   Config,
   IgnoredCases,
@@ -71,7 +109,6 @@ export type {
 
 const {
   NO_ABSOLUTE_PHRASES,
-  NO_BAD_SENTENCE_STRUCTURES,
   NO_BAD_WORDS,
   NO_CONVOLUTED_SENTENCES,
   NO_EXPLAINED_ANTONYMS,
@@ -85,6 +122,7 @@ const {
   NO_SIMILES,
   NO_SPECIAL_PUNCTUATION,
   NO_UNMARKED_RELATIVES,
+  NO_NOT_JUST_BUT,
 } = ErrorId;
 
 const rules: [ErrorId, Rule][] = [
@@ -100,32 +138,32 @@ const rules: [ErrorId, Rule][] = [
   [NO_UNMARKED_RELATIVES, noUnmarkedRelatives],
   [NO_SIMILES, noSimiles],
   [NO_SPECIAL_PUNCTUATION, noSpecialPunctuation],
-  [NO_BAD_SENTENCE_STRUCTURES, noBadSentenceStructures],
+  [NO_NOT_JUST_BUT, noNotJustBut],
+  ...tellRules,
   [NO_NEGATED_CONTRASTS, noNegatedContrasts],
   [NO_ABSOLUTE_PHRASES, noAbsolutePhrases],
 
-  [NO_BAD_WORDS, noBadWords],
+  [
+    NO_BAD_WORDS,
+    (sentences, config) => [
+      ...noBadWords(sentences),
+      ...beatComparisons(sentences, config),
+    ],
+  ],
   [NO_MIXED_DIALECTS, noMixedDialects],
 ];
 
-export const defaults: Config = {
-  locale: "en-US",
-  [NO_ABSOLUTE_PHRASES]: true,
-  [NO_BAD_SENTENCE_STRUCTURES]: true,
-  [NO_BAD_WORDS]: true,
-  [NO_CONVOLUTED_SENTENCES]: true,
-  [NO_EXPLAINED_ANTONYMS]: true,
-  [NO_EXPLAINED_INTENSIFIERS]: true,
-  [NO_HIGH_LEXICAL_DENSITY]: true,
-  [NO_MIXED_DIALECTS]: false,
-  [NO_NEGATED_CONTRASTS]: true,
-  [NO_NESTED_CLAUSES]: true,
-  [NO_NOUN_CLUSTERS]: false,
-  [NO_PASSIVE_SENTENCES]: true,
-  [NO_SIMILES]: true,
-  [NO_SPECIAL_PUNCTUATION]: false,
-  [NO_UNMARKED_RELATIVES]: false,
-};
+export const configForPreset = (preset: PresetName): Config => ({
+  locale: defaultDialect,
+  ...Object.fromEntries(
+    Object.entries(presetSeverities(preset)).map(([id, severity]) => [
+      id,
+      severity !== "off",
+    ]),
+  ),
+});
+
+export const defaults: Config = configForPreset(defaultPreset);
 
 const overlaps = (one: LintError, other: LintError) =>
   one.start < other.end && other.start < one.end;

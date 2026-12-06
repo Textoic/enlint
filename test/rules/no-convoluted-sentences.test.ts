@@ -57,6 +57,12 @@ const counted = [
   ],
   ["I spend so much time here that she worries.", ["that"], "so much that"],
   ["She kept the letters he wrote.", [""], "a relative clause with no marker"],
+  ["She and her sister left.", [], "two subjects joined by and"],
+  [
+    "I know how or why it broke.",
+    ["how"],
+    "two question words sharing a clause",
+  ],
 ] as [text: string, words: string[], name: string][];
 
 providers.forEach(([provider, parse]) => {
@@ -102,6 +108,25 @@ providers.forEach(([provider, parse]) => {
           config,
         ),
         [],
+      );
+    });
+
+    [
+      "Nobody ever learned how or why she and her sister were born.",
+      "Now that we understand each other, this is what you will do: every single man, woman or child who have even slightly offended Him will be burnt in one great pyre.",
+      "There was the Liberation Army that freed people from the empire's yoke, the Freedom Communes where prisoners and political enemies worked, the Free Press that only printed pieces favorable to him personally, and the list went on and on.",
+    ].forEach((text) => {
+      it(`stays quiet on "${text.slice(0, 40)}..."`, () => {
+        assert.deepEqual(lint(parse(text), config), []);
+      });
+    });
+
+    it("counts each side of a colon on its own", () => {
+      const text = `${convoluted.slice(0, -1)}: she left when he came back.`;
+      const errors = lint(parse(text), config);
+      assert.deepEqual(
+        errors.map(({ start, end }) => text.slice(start, end)),
+        [convoluted.slice(0, -1)],
       );
     });
 

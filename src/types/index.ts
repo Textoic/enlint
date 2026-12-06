@@ -35,7 +35,6 @@ export type {
 
 export const ErrorId = {
   NO_ABSOLUTE_PHRASES: "no-absolute-phrases",
-  NO_BAD_SENTENCE_STRUCTURES: "no-bad-sentence-structures",
   NO_BAD_WORDS: "no-bad-words",
   NO_CONVOLUTED_SENTENCES: "no-convoluted-sentences",
   NO_EXPLAINED_ANTONYMS: "no-explained-antonyms",
@@ -49,6 +48,25 @@ export const ErrorId = {
   NO_SIMILES: "no-similes",
   NO_SPECIAL_PUNCTUATION: "no-special-punctuation",
   NO_UNMARKED_RELATIVES: "no-unmarked-relatives",
+  NO_NOT_JUST_BUT: "no-not-just-but",
+  NO_TEASERS: "no-teasers",
+  NO_ANNOUNCEMENTS: "no-announcements",
+  NO_WHICH_TAILS: "no-which-tails",
+  NO_PRECISE_FIGURES: "no-precise-figures",
+  NO_CAN_CANNOT: "no-can-cannot",
+  NO_SPLIT_CONTRASTS: "no-split-contrasts",
+  NO_REASONED_ECHOES: "no-reasoned-echoes",
+  NO_STACCATO_RUNS: "no-staccato-runs",
+  NO_PARALLEL_PAIRS: "no-parallel-pairs",
+  NO_VERDICT_CLOSERS: "no-verdict-closers",
+  NO_HINDSIGHT_CLOSERS: "no-hindsight-closers",
+  NO_PAST_CLEFTS: "no-past-clefts",
+  NO_VAGUE_ACTORS: "no-vague-actors",
+  NO_NAMED_FEELINGS: "no-named-feelings",
+  NO_ANSWERED_QUESTIONS: "no-answered-questions",
+  NO_STAGED_EXAMPLES: "no-staged-examples",
+  NO_REPEATED_OPENERS: "no-repeated-openers",
+  NO_TRIADS: "no-triads",
 } as const;
 
 export type ErrorId = (typeof ErrorId)[keyof typeof ErrorId];

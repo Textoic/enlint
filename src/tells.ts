@@ -1,18 +1,13 @@
 import stagingTells, { type StagingKind } from "./staging-tells.js";
-import parseToSubtree from "./parse-to-subtree.js";
 import type { ParsedToken } from "./types/index.js";
 
 export type TellKind =
-  | "noun-fragment"
   | "teaser"
   | "announcement"
   | "which-tail"
   | "precise-figure"
   | "beat-comparison"
-  | "matters-claim"
   | "can-cannot"
-  | "equation"
-  | "comma-and"
   | "split-contrast"
   | "reasoned-echo"
   | "staccato-run"
@@ -47,46 +42,8 @@ const wholeSentence = (kind: TellKind, tokens: ParsedToken[]): Tell[] => {
 const punctuationOf = (tokens: ParsedToken[]) =>
   tokens.map(({ feats: { PunctType } }) => PunctType);
 
-const SHORTEST_FRAGMENT = 4;
-
-const RELATIVIZERS = new Set(["that", "where", "which", "who", "whose"]);
-
 const isCommonNoun = ({ xpos, feats }: ParsedToken) =>
   xpos === "NOUN" && feats.PronType == null;
-
-const LONGEST_FRAGMENT = 12;
-
-const hangsAClause = (tokens: ParsedToken[], root: ParsedToken) => {
-  const verbs = tokens.filter(({ xpos }) => xpos === "VERB");
-  const words = tokens.filter(isWord);
-  return (
-    words.length <= LONGEST_FRAGMENT &&
-    verbs.every(({ id }) => id > root.id) &&
-    lastWord(tokens)?.xpos === "VERB" &&
-    (verbs.length === 1 ||
-      tokens.some((token) => RELATIVIZERS.has(formOf(token))))
-  );
-};
-
-const endsPlainly = (tokens: ParsedToken[]) => {
-  const marks = punctuationOf(tokens);
-  return (
-    marks[marks.length - 1] === "Peri" &&
-    !marks.includes("Colo") &&
-    !marks.includes("Quot")
-  );
-};
-
-const nounFragment = (tokens: ParsedToken[]): Tell[] => {
-  const root = tokens.find(({ head }) => head === -1);
-  return root != null &&
-    isCommonNoun(root) &&
-    tokens.filter(isWord).length >= SHORTEST_FRAGMENT &&
-    endsPlainly(tokens) &&
-    hangsAClause(tokens, root)
-    ? wholeSentence("noun-fragment", tokens)
-    : [];
-};
 
 const textOf = (tokens: ParsedToken[]) =>
   tokens
@@ -293,172 +250,6 @@ const beatComparisons = (tokens: ParsedToken[]): Tell[] => {
     .map((word) => single("beat-comparison", word));
 };
 
-const TAKES_MATTERS_AS_OBJECT = new Set([
-  "make",
-  "complicate",
-  "settle",
-  "simplify",
-  "take",
-  "discuss",
-  "resolve",
-  "help",
-  "handle",
-  "worsen",
-  "improve",
-  "clarify",
-  "confuse",
-]);
-
-const MATTER_COMPOUNDS = new Set([
-  "subject",
-  "grey",
-  "gray",
-  "dark",
-  "white",
-  "organic",
-  "printed",
-  "reading",
-  "particulate",
-  "plant",
-  "front",
-  "back",
-]);
-
-const FOLLOWS_MATTER_THE_NOUN = new Set(["of", "worse", "arising", "and"]);
-
-const FOLLOWS_MATTER_THE_VERB = new Set([
-  "more",
-  "most",
-  "less",
-  "least",
-  "so",
-  "too",
-  "much",
-  "little",
-  "because",
-]);
-
-const POINTS_AT_A_CLAUSE = new Set(["what", "that", "which", "whatever", "it"]);
-
-const PLURAL_POINTERS = new Set(["they", "these", "those", "both"]);
-
-type Spot = {
-  governor: ParsedToken | undefined;
-  previous: ParsedToken | undefined;
-  next: ParsedToken | undefined;
-  helped: boolean;
-};
-
-const isPreposition = ({ feats }: ParsedToken) => feats.AdpType === "Prep";
-
-const modifiesANoun = (previous: ParsedToken) =>
-  previous.xpos === "ADJ" ||
-  isPreposition(previous) ||
-  TAKES_MATTERS_AS_OBJECT.has(wordOf(previous)) ||
-  MATTER_COMPOUNDS.has(formOf(previous));
-
-const takesADegree = ({ next }: Spot) =>
-  next != null && FOLLOWS_MATTER_THE_VERB.has(formOf(next));
-
-const headsANounPhrase = (spot: Spot) =>
-  spot.previous == null ||
-  (modifiesANoun(spot.previous) && !takesADegree(spot)) ||
-  (spot.next != null && FOLLOWS_MATTER_THE_NOUN.has(formOf(spot.next)));
-
-const followsAPointer = ({ previous }: Spot) =>
-  previous != null && POINTS_AT_A_CLAUSE.has(formOf(previous));
-
-const isCompoundSubject = (spot: Spot) =>
-  spot.next != null &&
-  !followsAPointer(spot) &&
-  (isHelper(spot.next) ||
-    (spot.previous != null &&
-      isCommonNoun(spot.previous) &&
-      spot.next.xpos === "VERB"));
-
-const isTheSubstance = ({ next }: Spot) => next?.xpos === "VERB";
-
-const isPlural = (token: ParsedToken) =>
-  PLURAL_POINTERS.has(formOf(token)) ||
-  (isCommonNoun(token) && token.feats.Number === "Plur");
-
-const opensAnInfinitive = ({ previous }: Spot) =>
-  previous != null && formOf(previous) === "to";
-
-const isTheObjectOfAVerb = ({ previous }: Spot) =>
-  previous?.xpos === "VERB" && !isHelper(previous);
-
-const hasAVerbalCue = (spot: Spot) =>
-  (spot.helped && !isTheObjectOfAVerb(spot)) ||
-  (spot.previous != null && isPlural(spot.previous));
-
-const closesAnObject = ({ governor, previous }: Spot) =>
-  previous != null &&
-  isCommonNoun(previous) &&
-  governor?.xpos === "VERB" &&
-  !isHelper(governor);
-
-const MATTER_AS_VERB = new Map<string, (spot: Spot) => boolean>([
-  ["mattered", () => true],
-  [
-    "matters",
-    (spot) =>
-      !headsANounPhrase(spot) &&
-      !isCompoundSubject(spot) &&
-      !closesAnObject(spot),
-  ],
-  [
-    "matter",
-    (spot) =>
-      opensAnInfinitive(spot) ||
-      (hasAVerbalCue(spot) && !headsANounPhrase(spot) && !isTheSubstance(spot)),
-  ],
-]);
-
-const DENIAL_REACH = 3;
-
-const isDenied = (words: ParsedToken[], at: number) =>
-  words.slice(Math.max(0, at - DENIAL_REACH), at).some(isNegator);
-
-const spotOf = (
-  tokens: ParsedToken[],
-  words: ParsedToken[],
-  at: number,
-): Spot => {
-  const next = tokens[words[at].id + 1] as ParsedToken | undefined;
-  const [previous, governor] = words
-    .slice(0, at)
-    .reverse()
-    .filter((word) => !isAdverb(word)) as (ParsedToken | undefined)[];
-  return {
-    governor,
-    previous,
-    next: next != null && isWord(next) ? next : undefined,
-    helped: followsAHelper(words, at),
-  };
-};
-
-const claimsToMatter = (
-  tokens: ParsedToken[],
-  words: ParsedToken[],
-  at: number,
-) => {
-  const readsAsVerb = MATTER_AS_VERB.get(formOf(words[at]));
-  return (
-    readsAsVerb != null &&
-    isMissedByTheParser(words[at]) &&
-    !isDenied(words, at) &&
-    readsAsVerb(spotOf(tokens, words, at))
-  );
-};
-
-const mattersClaims = (tokens: ParsedToken[]): Tell[] => {
-  const words = tokens.filter(isWord);
-  return words
-    .filter((_, at) => claimsToMatter(tokens, words, at))
-    .map((word) => single("matters-claim", word));
-};
-
 type Ability = {
   can: ParsedToken;
   refused: boolean;
@@ -618,139 +409,11 @@ const pairedAbilities = (
 const isBe = (token: ParsedToken) =>
   token.xpos === "VERB" && wordOf(token) === "be";
 
-const childrenOf = (
-  tokens: ParsedToken[],
-  { misc: { children } }: ParsedToken,
-) => children.map((child) => tokens[child]);
-
-const PLACEHOLDER_SUBJECTS = new Set(["there", "here"]);
-
-const isFullNoun = (token: ParsedToken) =>
-  isCommonNoun(token) && !PLACEHOLDER_SUBJECTS.has(formOf(token));
-
-const helpsAnotherVerb = (tokens: ParsedToken[], be: ParsedToken) =>
-  childrenOf(tokens, be).some(
-    (child) =>
-      child.id > be.id && child.xpos === "VERB" && !opensAClause(child),
-  ) &&
-  !childrenOf(tokens, be).some(
-    (child) => child.id > be.id && isFullNoun(child),
-  );
-
-const isPronounWord = ({ xpos, feats: { PronType } }: ParsedToken) =>
-  xpos === "NOUN" && PronType != null;
-
-const equatedPair = (tokens: ParsedToken[], be: ParsedToken) => {
-  const children = childrenOf(tokens, be);
-  const subject = [...children]
-    .reverse()
-    .find((child) => child.id < be.id && child.xpos === "NOUN");
-  const predicate = children.find(
-    (child) =>
-      child.id > be.id &&
-      child.xpos !== "PUNCT" &&
-      !isAdverb(child) &&
-      !isPronounWord(child),
-  );
-  return subject != null &&
-    predicate != null &&
-    isFullNoun(subject) &&
-    isFullNoun(predicate) &&
-    !isFigure(predicate)
-    ? { subject, predicate }
-    : undefined;
-};
-
-const startOfPhrase = (tokens: ParsedToken[], head: ParsedToken) =>
-  tokens[Math.min(...parseToSubtree(tokens, head.id), head.id)];
-
-const isAsked = (tokens: ParsedToken[]) =>
-  punctuationOf(tokens).includes("Qest");
-
-const equations = (tokens: ParsedToken[]): Tell[] =>
-  isAsked(tokens)
-    ? []
-    : tokens
-        .filter((token) => isBe(token) && !helpsAnotherVerb(tokens, token))
-        .flatMap((be) => {
-          const pair = equatedPair(tokens, be);
-          return pair == null
-            ? []
-            : [
-                spanOf(
-                  "equation",
-                  startOfPhrase(tokens, pair.subject),
-                  pair.predicate,
-                ),
-              ];
-        });
-
-const isComma = ({ feats: { PunctType } }: ParsedToken) => PunctType === "Comm";
-
 const isPresentParticiple = ({ feats: { VerbForm, Tense } }: ParsedToken) =>
   VerbForm === "Part" && Tense === "Pres";
 
 const isFinite = (token: ParsedToken) =>
   token.xpos === "VERB" && !isPresentParticiple(token);
-
-const firstVerbAfter = (tokens: ParsedToken[], and: ParsedToken) => {
-  const rest = tokens.slice(and.id + 1);
-  const stop = rest.findIndex(isComma);
-  return (stop === -1 ? rest : rest.slice(0, stop)).find(
-    ({ xpos }) => xpos === "VERB",
-  );
-};
-
-const isSubjectOf = (
-  subject: ParsedToken,
-  verb: ParsedToken,
-  and: ParsedToken,
-) =>
-  subject.xpos === "NOUN" &&
-  (subject.head === verb.id ||
-    verb.head === subject.id ||
-    subject.head === and.id);
-
-const opensAnInfinitiveAt = (tokens: ParsedToken[], verb: ParsedToken) =>
-  formOf(tokens[verb.id - 1]) === "to";
-
-const isNounWord = ({ xpos }: ParsedToken) => xpos === "NOUN";
-
-const isRelativized = (
-  tokens: ParsedToken[],
-  and: ParsedToken,
-  verb: ParsedToken,
-) =>
-  tokens
-    .slice(and.id + 1, verb.id)
-    .some((token) => RELATIVIZERS.has(formOf(token))) ||
-  (isPersonalPronoun(tokens[verb.id - 1]) &&
-    tokens.slice(and.id + 1, verb.id - 1).some(isNounWord));
-
-const joinsAClause = (tokens: ParsedToken[], and: ParsedToken) => {
-  const verb = firstVerbAfter(tokens, and);
-  return (
-    verb != null &&
-    isFinite(verb) &&
-    !opensAnInfinitiveAt(tokens, verb) &&
-    !isRelativized(tokens, and, verb) &&
-    tokens.slice(0, and.id).some(isFinite) &&
-    tokens
-      .slice(and.id + 1, verb.id)
-      .some((token) => isSubjectOf(token, verb, and))
-  );
-};
-
-const commaAnds = (tokens: ParsedToken[]): Tell[] =>
-  tokens
-    .filter(
-      (token, at) =>
-        formOf(token) === "and" &&
-        at > 0 &&
-        isComma(tokens[at - 1]) &&
-        joinsAClause(tokens, token),
-    )
-    .map((and) => spanOf("comma-and", tokens[and.id - 1], and));
 
 const RESTRICTORS = new Set(["just", "only", "simply", "merely"]);
 
@@ -1095,17 +758,13 @@ const DETECTORS: ((
   tokens: ParsedToken[],
   next: ParsedToken[] | undefined,
 ) => Tell[])[] = [
-  nounFragment,
   teaser,
   announcement,
   whichTail,
   preciseFigures,
   beatComparisons,
-  mattersClaims,
   splitAbilities,
   pairedAbilities,
-  equations,
-  commaAnds,
   splitContrasts,
   reasonedEchoes,
   hindsightClosers,

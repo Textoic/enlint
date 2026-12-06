@@ -30,9 +30,45 @@ const followsDetachedNominal = (tokens: ParsedToken[], id: number) => {
   );
 };
 
+const isPersonalPronoun = ({ xpos, feats: { PronType } }: ParsedToken) =>
+  xpos === "NOUN" && PronType === "Prs";
+
+const objectOf = (tokens: ParsedToken[], like: ParsedToken) =>
+  like.misc.children.map((id) => tokens[id]).find(({ id }) => id > like.id);
+
+const isPluralNoun = ({ xpos, feats }: ParsedToken) =>
+  xpos === "NOUN" && feats.Number === "Plur" && feats.PronType == null;
+
+const isModified = (tokens: ParsedToken[], noun: ParsedToken) =>
+  noun.misc.children.some((id) => id < noun.id && tokens[id].xpos === "ADJ");
+
+const hasAnArticle = (tokens: ParsedToken[], token: ParsedToken) =>
+  token.misc.children.some((id) => tokens[id].feats.PronType === "Art");
+
+const introducesAnExample = (tokens: ParsedToken[], like: ParsedToken) => {
+  const before = tokens[like.id - 1] as ParsedToken | undefined;
+  const object = objectOf(tokens, like);
+  return (
+    before != null &&
+    isPluralNoun(before) &&
+    isModified(tokens, before) &&
+    object != null &&
+    !hasAnArticle(tokens, object)
+  );
+};
+
+const comparesLiterally = (tokens: ParsedToken[], like: ParsedToken) => {
+  const object = objectOf(tokens, like);
+  return (
+    (object != null && isPersonalPronoun(object)) ||
+    introducesAnExample(tokens, like)
+  );
+};
+
 const applyRule = (tokens: ParsedToken[]) =>
   tokens
     .filter(({ lemma, xpos }) => lemma === "like" && xpos === "MARK")
+    .filter((like) => !comparesLiterally(tokens, like))
     .reduce((similes: LintError[], { head, id, misc: { at } }) => {
       if (head < 0) {
         return similes;

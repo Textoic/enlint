@@ -1,71 +1,76 @@
 # No Unmarked Relatives
 
-A relative clause can follow its noun with nothing to mark where it starts:
+Some sentences are only a noun with a relative clause hung on it, and no main
+verb:
 
-> You get art by working inside rules another person can check.
+> The open-source pieces every product shares.
+>
+> Or a first name he'd never hear anyone use.
 
-"another person can check" describes "rules", and "that" is missing between
-them. The reader takes "rules another person" for one phrase until "can"
-arrives. The rule reports the noun and the clause, and offers "that":
+"every product shares" describes "pieces", and nothing marks where the clause
+starts. The clause has a subject and a verb, but the noun never gets a verb of
+its own, so the reader waits for one that never comes. It reads like a
+tagline. The rule reports the noun and its clause. It offers no automatic fix:
+adding "that" would still leave a fragment. Give the noun a verb ("Every
+product shares these open-source pieces"), or attach the phrase to a full
+sentence.
 
-> You get art by working inside rules that another person can check.
+A relative clause inside a full sentence is ordinary English, and the rule
+leaves it alone:
+
+> Ironically, that was precisely the feeling she had tried to erase from the
+> human heart.
+
+Until 2026-12-06 the rule reported those too. The owner found it noisy, so it
+now reports fragments only. The tagline pattern that `no-bad-sentence-structures`
+used to report ("The open-source pieces every product shares.") is this rule
+now.
 
 ## What is reported
 
-A verb that hangs on a noun in front of it, with a subject of its own between
-the two, and that subject's phrase starting directly after the noun. Then the
-clause must be one a relative clause can be:
+An unmarked relative clause (see below) whose noun has no verb above it in the
+parse: the noun is the root of the sentence, or hangs only on words that are
+not verbs, such as a leading "Or". The noun must be a common noun, not a
+pronoun or a quantifier ("Some I found interesting" is an object set in front
+of its clause).
+
+An unmarked relative clause is a verb that hangs on a noun in front of it, with
+a subject of its own between the two, and that subject's phrase starting
+directly after the noun. The clause must be one a relative clause can be:
 
 - It has a gap for the noun. The last verb of the clause has no object after
-  it ("letters he wrote"), or the clause holds a preposition with no object
-  ("a floor somebody made a mess on"). A noun of time after the verb is no
-  object ("the paragraph they type the next morning").
+  it ("letters he wrote", "a name he'd never hear anyone use"), or the clause
+  holds a preposition with no object ("a floor somebody made a mess on").
 - Or the noun is one that takes any clause: "way", "time", "reason",
-  "moment", "day", "year", "place" ("the way I want to", "every time he
-  comes through a door").
+  "moment", "day", "year", "place".
 
-These are left alone, because the parser hangs them the same way and they are
-no relative clauses:
+The span runs from the noun to the last word of the clause.
 
-- A main clause after a fronted phrase: "Thanks to the ironies of life I
-  found the answer", "As a teacher she works hard", "Last year we moved",
-  "For a while he stayed home". No verb stands above the noun, and the noun
-  is bare, or names a time, or the sentence opens on a preposition.
-- An object set in front of its clause: "Some I found interesting."
-- An indirect question: "which noun we are referring to".
-- A clause that starts with a relative word: "A writer copies what he reads."
-- A clause told to the noun: "I told the boy he needs books."
-- A noun that is a personal pronoun, a relative pronoun or a connective.
+## What decides it
 
-The span runs from the noun to the last verb of the clause's verb group. The
-suggestion inserts "that " in front of the clause's subject.
+The rule trusts artisan's parse to say whether the sentence has a main verb.
+Three parse fixes made on 2026-12-06 matter here:
 
-## How often
-
-Counted through the lab's profiler, per 1,000 words: 1.8 in the author's 13
-essays (10 reports in 5,632 words) and 5.0 in 60 model-written essays (141
-reports in 28,170 words). Read by hand in an earlier count, about one report
-in ten on the model essays was wrong and four of eleven on the author's.
+- "Or a first name he'd never hear anyone use" used to have "use" as its root,
+  so the noun looked like the subject of a full sentence. artisan now hangs a
+  bare infinitive on a perception or causative verb ("hear anyone use",
+  "watched the giant devour").
+- "Last year we moved" used to have "year" as its root. artisan now reads a
+  time phrase with no article as a fronted adverbial.
+- "For weeks they had to kill…" and "but in time they would learn…" used to
+  hang the clause on the time noun. artisan now reads a pronoun clause after a
+  fronted preposition as the main clause.
 
 ## What it gets wrong
 
-- A second object: "a compliment they pay a pile of clutter" has an object
-  after the verb and is missed.
-- A clause the parser hangs on the wrong noun: "Instagram, Twitter and
-  Facebook all process the posts" reports "Facebook all process", and "And in
-  poetry we have ..." reports "poetry we have".
-- "How common a word is decides ..." reports "common a word is", because
-  "common" is tagged a noun.
-- A numeral subject: "Chapter one starts".
-- A fronted phrase the guards do not cover: "In only a few years she had
-  claimed all the land she could, but still she craved more" reports "still
-  she craved", and "The more he reads the less he knows" reports twice.
-- Sentences artisan parses wrongly, none of them fixed yet: "The house Jack
-  built fell down" ("built" becomes the root), "I like dogs you can train"
-  ("like" is a marker and "dogs" a verb), and "the letters the man she loved
-  wrote", where only the inner clause is found.
+- A fragment with a marked relative is not this rule's business: "The same
+  rules where you already write." is not reported.
+- Under the rules alone, without artisan's trained model, artisan hangs the
+  verb of "Some I found interesting" on "Some". The pronoun and quantifier
+  check keeps that quiet. It is a guard for a parse error, not a fix.
 
-The rule is off by default. The author's own essays use the unmarked form
-("the exact picture you have in mind"), and it is ordinary English. The rule
-is for a text that has to stay easy for a second-language reader, and for
-measuring how often a writer drops the marker.
+## Default
+
+Off for human writing, `info` under AI editing. Fragments like these are a
+habit of model-written prose; in a person's own writing they are often a
+deliberate style.

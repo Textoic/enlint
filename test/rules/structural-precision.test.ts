@@ -50,11 +50,12 @@ const cases = [
       "Pick one industry vertical where you already have a few matches — say, e-commerce businesses doing $1-5M in revenue.",
       "Pick one industry vertical where you already have a few matches: say, e-commerce businesses doing $1-5M in revenue.",
       "Vagal afferents, microbial tryptophan metabolism (kynurenine pathway, indole derivatives activating AhR), short-chain fatty acids crossing the BBB — all real biology.",
+      "He typed a reply, his fingers trembling slightly",
+      "She waited, her hands shaking.",
     ],
     positives: [
-      "He typed a reply, his fingers trembling slightly",
       "His hands shaking, he opened the envelope.",
-      "She waited, her hands shaking.",
+      "Her voice cracking, she read the verdict.",
     ],
   },
 ];

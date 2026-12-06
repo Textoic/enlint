@@ -9,6 +9,7 @@ const config = {
   "no-negated-contrasts": false,
   "no-high-lexical-density": false,
   "no-bad-words": false,
+  "no-not-just-but": true,
 };
 
 const tests = [
@@ -21,14 +22,14 @@ const tests = [
         end: 73,
         message:
           "Instead of 'not just X but Y', rewrite this section to say 'X and Y'.",
-        id: "no-bad-sentence-structures",
+        id: "no-not-just-but",
       },
     ],
     "not just in X but in Y",
   ],
 ] as [text: string, errors: LintError[], name: string][];
 
-describe("no-bad-sentence-structures", () => {
+describe("no-not-just-but", () => {
   tests.forEach(([text, expected, name]) => {
     it(name, () => {
       const actual = lint(nlp(text), config);

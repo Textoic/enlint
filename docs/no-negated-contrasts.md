@@ -45,5 +45,5 @@ semicolon or dash stands in the way; otherwise it stops at the end of the
 negated chunk. That matters on text a parser reads as one long sentence, such as
 a markdown table.
 
-`no-bad-sentence-structures` finds the "not just X but Y" shape as well, over a
+`no-not-just-but` finds the "not just X but Y" shape as well, over a
 shorter span, so with both rules on this one wins the overlap.

@@ -2355,16 +2355,6 @@
       "fixed": "We need to find what to improve before the launch."
     }
   ],
-  "imo / imho / personally": [
-    {
-      "text": "IMO, the new policy creates more problems than it solves.",
-      "fixed": "The new policy creates more problems than it solves."
-    },
-    {
-      "text": "She personally believes the project will fail without additional funding.",
-      "fixed": "She believes the project will fail without additional funding."
-    }
-  ],
   "implication": [
     {
       "text": "The model's output carries a strong implication of bias.",
@@ -3011,16 +3001,6 @@
       "fixed": "After her resignation, the company's culture shifted entirely."
     }
   ],
-  "matter (verb)": [
-    {
-      "text": "The year you start matters more than the sum.",
-      "fixed": "An early start adds more than a larger sum."
-    },
-    {
-      "text": "The first ten years matter most.",
-      "fixed": "The first ten years produce half of the total."
-    }
-  ],
   "may vary": [
     {
       "text": "Results may vary between machines.",
@@ -3545,16 +3525,6 @@
     {
       "text": "He had to re-derive the constant from the raw data.",
       "fixed": "He worked the constant out again from the raw data."
-    }
-  ],
-  "realm": [
-    {
-      "text": "This falls in the realm of guesswork.",
-      "fixed": "This falls in the area of guesswork."
-    },
-    {
-      "text": "He worked in the realm of public health.",
-      "fixed": "He worked in the area of public health."
     }
   ],
   "reflect broader": [
@@ -4467,14 +4437,10 @@
       "fixed": "The meeting ended with no agreed budget."
     }
   ],
-  "land (place)": [
+  "imo / imho": [
     {
-      "text": "The joke lands in the middle of the scene.",
-      "fixed": "The joke interrupts the scene."
-    },
-    {
-      "text": "You can hear where the line lands.",
-      "fixed": "You can hear where the line ends."
+      "text": "IMO, the new policy creates more problems than it solves.",
+      "fixed": "The new policy creates more problems than it solves."
     }
   ]
 }

@@ -30,7 +30,7 @@ const retained = [
     "The implementation of the new policy framework required extensive consultation with regional stakeholder groups and a comprehensive assessment methodology drawn from prior work.",
   ],
   ["no-absolute-phrases", "His sword drawn, he waited."],
-  ["no-absolute-phrases", "He typed a reply, his fingers trembling slightly"],
+  ["no-absolute-phrases", "Her voice cracking, she read the verdict."],
   [
     "no-nested-clauses",
     "The report that the analyst who the board hired drafted was lost",

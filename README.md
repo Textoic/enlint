@@ -45,33 +45,74 @@ hides the word-level fixes inside it. A problem that only describes what is
 wrong supersedes only shorter problems from its own rule, so the sentence-wide
 `no-high-lexical-density` leaves every fix from other rules in place.
 
-| Rule                                                             | Default | What it finds                                                   |
-| ---------------------------------------------------------------- | ------- | --------------------------------------------------------------- |
-| [`no-bad-words`](docs/no-bad-words.md)                           | on      | Every flagged word and expression, all 451 of them              |
-| `no-absolute-phrases`                                            | on      | "We scrambled along the shore, the waves splashing at our feet" |
-| `no-bad-sentence-structures`                                     | on      | 22 stock sentence shapes: "not just X but Y", staged examples, self-answered questions, triads and more |
-| [`no-convoluted-sentences`](docs/no-convoluted-sentences.md)     | on      | More than three clauses joined by "and", "so", "because", "who" |
-| [`no-explained-antonyms`](docs/no-explained-antonyms.md)         | on      | "not harmful" for "harmless"                                    |
-| [`no-explained-intensifiers`](docs/no-explained-intensifiers.md) | on      | "very bad" for "awful"                                          |
-| [`no-high-lexical-density`](docs/no-high-lexical-density.md)     | on      | Sentences that are mostly nouns and adjectives                  |
-| [`no-negated-contrasts`](docs/no-negated-contrasts.md)           | on      | "the span is the phrase, not a stray overlap"                   |
-| [`no-nested-clauses`](docs/no-nested-clauses.md)                 | on      | "The report that the analyst who the board hired drafted"       |
-| [`no-passive-sentences`](docs/no-passives.md)                    | on      | Full passives, with an active rewrite                           |
-| `no-similes`                                                     | on      | "targeted like a missile"                                       |
-| [`no-mixed-dialects`](docs/no-mixed-dialects.md)                 | off     | "colour" in American English, and the reverse                   |
-| [`no-noun-clusters`](docs/no-noun-clusters.md)                   | off     | "stainless steel protection strips"                             |
-| `no-special-punctuation`                                         | off     | Em dashes between two words                                     |
-| [`no-unmarked-relatives`](docs/no-unmarked-relatives.md)         | off     | "rules another person can check", with "that" left out          |
+Every rule belongs to one of two groups. **Structure** rules read the shape of
+a sentence or a paragraph. **Words** rules read words and phrases. Each rule
+has a severity in two presets: **human**, the default, for a person's own
+writing, and **AI editing**, which adds the rules aimed at the mannerisms of
+model-written text. `off` means the preset does not run the rule.
+
+| Rule                                                             | Group     | Human | AI editing | What it finds                                                   |
+| ---------------------------------------------------------------- | --------- | ----- | ---------- | --------------------------------------------------------------- |
+| [`no-absolute-phrases`](docs/no-absolute-phrases.md)             | structure | off   | warn       | "His hands shaking, he opened the envelope."                    |
+| [`no-convoluted-sentences`](docs/no-convoluted-sentences.md)     | structure | info  | info       | More than three clauses joined by "and", "so", "because", "who" |
+| [`no-high-lexical-density`](docs/no-high-lexical-density.md)     | structure | info  | info       | Sentences that are mostly nouns and adjectives                  |
+| [`no-negated-contrasts`](docs/no-negated-contrasts.md)           | structure | off   | warn       | "the span is the phrase, not a stray overlap"                   |
+| [`no-nested-clauses`](docs/no-nested-clauses.md)                 | structure | info  | info       | "The report that the analyst who the board hired drafted"       |
+| [`no-noun-clusters`](docs/no-noun-clusters.md)                   | structure | info  | info       | "stainless steel protection strips"                             |
+| [`no-passive-sentences`](docs/no-passives.md)                    | structure | warn  | warn       | Full passives, with an active rewrite                           |
+| [`no-unmarked-relatives`](docs/no-unmarked-relatives.md)         | structure | off   | info       | "The open-source pieces every product shares."                  |
+| `no-not-just-but`                                                | structure | off   | warn       | "It is not just a tool, but a way of life."                     |
+| `no-teasers`                                                     | structure | off   | warn       | "There's one more effect, and it's the one I like best."        |
+| `no-announcements`                                               | structure | off   | warn       | "Here's the whole job, and it fits in an afternoon:"            |
+| `no-which-tails`                                                 | structure | off   | warn       | "Prices doubled, which is the bit a page buries in a chart."    |
+| `no-can-cannot`                                                  | structure | off   | warn       | "The amount can be fixed later. The start date can't."          |
+| `no-split-contrasts`                                             | structure | off   | warn       | "It doesn't challenge anything. It just costs money."           |
+| `no-reasoned-echoes`                                             | structure | off   | warn       | "You felt nothing because there was nothing there to feel."     |
+| `no-staccato-runs`                                               | structure | off   | warn       | "I looked at the blue. It was blue. I walked away."             |
+| `no-parallel-pairs`                                              | structure | off   | warn       | "A painter learns paint. A sculptor learns stone."              |
+| `no-verdict-closers`                                             | structure | off   | warn       | A paragraph that ends on "That's the whole game."               |
+| `no-hindsight-closers`                                           | structure | off   | warn       | "…because she never had one to begin with."                     |
+| `no-past-clefts`                                                 | structure | off   | warn       | "The boring word is the one most people used."                  |
+| `no-answered-questions`                                          | structure | off   | warn       | "The result? Chaos."                                            |
+| `no-staged-examples`                                             | structure | off   | warn       | "Consider the humble spreadsheet."                              |
+| `no-repeated-openers`                                            | structure | off   | warn       | "Ask it for a plan. Ask it for a list. Ask it for a joke."      |
+| `no-triads`                                                      | structure | off   | warn       | "clear, concise, and compelling"                                |
+| [`no-bad-words`](docs/no-bad-words.md)                           | words     | warn  | warn       | Every flagged word and expression                               |
+| [`no-explained-antonyms`](docs/no-explained-antonyms.md)         | words     | warn  | warn       | "not harmful" for "harmless"                                    |
+| [`no-explained-intensifiers`](docs/no-explained-intensifiers.md) | words     | warn  | warn       | "very bad" for "awful"                                          |
+| [`no-mixed-dialects`](docs/no-mixed-dialects.md)                 | words     | warn  | warn       | "colour" in American English, and the reverse                   |
+| `no-similes`                                                     | words     | off   | info       | "targeted like a missile"                                       |
+| `no-special-punctuation`                                         | words     | info  | info       | Em dashes between two words                                     |
+| `no-precise-figures`                                             | words     | off   | warn       | "3.869 times 1.967, near 7.61"                                  |
+| `no-vague-actors`                                                | words     | off   | warn       | "Somebody decided the old rules were fine."                     |
+| `no-named-feelings`                                              | words     | off   | warn       | "A wave of relief washed over her."                             |
+
+`presetSeverities(preset)` and `presetSeverity(preset, id)` give these
+severities, `ruleDefaults` gives the group, and `configForPreset(preset)` turns
+a preset into a config. `defaults` is `configForPreset("human")`.
+
+Until 2026-12-06 the pattern rules from `no-not-just-but` to `no-triads`, plus
+`no-precise-figures`, `no-vague-actors` and `no-named-feelings`, were one rule,
+`no-bad-sentence-structures`. `replacedRuleIds` maps that old id to the rules
+that replaced it, so a product can still read an old config. Two of its
+patterns were dropped as noise rather than split: ", and" hanging a second
+clause, and "X is Y". Its tagline pattern became `no-unmarked-relatives`.
 
 Two rules were removed on 2026-09-10: `no-complex-noun-phrases` and
 `no-complex-verb-tenses`. Both reported ordinary prose far more often than bad
 prose; [docs/architecture.md](docs/architecture.md) records why.
 
 ```js
-import lint, { defaults } from "@textoic/enlint";
+import lint, { configForPreset, preferredDialect } from "@textoic/enlint";
 
-lint(parsed, { ...defaults, "no-mixed-dialects": true, locale: "en-GB" });
+lint(parsed, { ...configForPreset("ai"), locale: preferredDialect(parsed) });
 ```
+
+`no-mixed-dialects` follows `locale`: `en-US` (the default), `en-GB`, `en-CA`
+or `en-AU`. `preferredDialect(sentences)` picks the one that reports the fewest
+mixed-dialect problems in the text, preferring them in that order on a tie,
+and `dialectErrorCounts(sentences)` gives the counts it chose from. A product
+can use it to pick a locale when the writer has not set one, and say so.
 
 A config replaces the defaults rather than merging with them, so `lint(parsed, {})` runs nothing at all.
 
@@ -100,20 +141,20 @@ no `case`, so the only way to silence them is to switch the rule off.
 ### The rule catalog
 
 `@textoic/enlint/catalog` describes the rules for a settings screen:
-`ruleCatalog` gives each rule's name, summary, description, default and
-examples, `casesOf(id)` lists the cases of a case-based rule with a label
-and the replacements it offers, and `patternsOf(id)` lists the sentence shapes
-`no-bad-sentence-structures` looks for, each with a flagged example. The pages
-at [textoic.com/rules](https://textoic.com/rules) are built from it.
+`ruleCatalog` gives each rule's name, summary, description, group
+(`category`: `structure` or `words`), severity in each preset and examples, and
+`casesOf(id)` lists the cases of a case-based rule with a label and the
+replacements it offers. The pages at
+[textoic.com/rules](https://textoic.com/rules) are built from it.
 
 ```js
-import { casesOf, patternsOf, ruleCatalog } from "@textoic/enlint/catalog";
+import { casesOf, ruleCatalog } from "@textoic/enlint/catalog";
 ```
 
 `no-negated-contrasts` reports the same "not just X but Y" shape as
-`no-bad-sentence-structures`, over a longer span, so with both on the newer rule
-always wins the overlap and the older one is never heard. Decide which you want
-and switch the other off.
+`no-not-just-but`, over a longer span, so with both on the newer rule always
+wins the overlap and the older one is never heard. Decide which you want and
+switch the other off.
 
 One rule takes settings instead of `true`, and an object turns it on:
 

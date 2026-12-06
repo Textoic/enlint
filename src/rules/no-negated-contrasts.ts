@@ -16,6 +16,15 @@ const reportingPredicates = new Set([
   "guess",
 ]);
 
+const stanceVerbs = new Set([
+  "care",
+  "know",
+  "matter",
+  "mind",
+  "remember",
+  "understand",
+]);
+
 const messages = {
   trailing: `Cut the negated tail and keep what is true: "the reported span is the phrase, not a stray overlap elsewhere in the sentence" becomes "the reported span is the phrase".`,
   minimized: `Instead of "not just X, but also Y", write "X and Y": "He is not just a teacher, but also a coach" becomes "He is a teacher and a coach".`,
@@ -515,7 +524,14 @@ type Negation = {
   next: ParsedToken[] | undefined;
 };
 
+const statesAStance = (negated: ParsedToken) =>
+  negated.xpos === "VERB" && stanceVerbs.has(wordOf(negated));
+
 const restated = ({ tokens, negation, negated, next }: Negation) => {
+  if (statesAStance(negated)) {
+    return undefined;
+  }
+
   const clause = restatingClause(tokens, negation, negated);
   const ownEnd = clause && lastContentToken(tokens);
   if (ownEnd) {
@@ -526,6 +542,56 @@ const restated = ({ tokens, negation, negated, next }: Negation) => {
   const last = sentence && lastContentToken(sentence);
   return last
     ? spanning(tokens, negation, endOf(last), messages.restated)
+    : undefined;
+};
+
+const isAsked = (tokens: ParsedToken[]) =>
+  tokens.some(({ feats: { PunctType } }) => PunctType === "Qest");
+
+const isPossessive = ({ xpos, feats }: ParsedToken) =>
+  xpos === "ADJ" && feats.PronType === "Prs";
+
+const isDemonstrative = ({ feats: { PronType } }: ParsedToken) =>
+  PronType === "Dem" || PronType === "Rel";
+
+const isName = ({ form, xpos }: ParsedToken) =>
+  xpos === "NOUN" && /^\p{Lu}/u.test(form);
+
+const pointsAtSomethingKnown = (token: ParsedToken) =>
+  isPossessive(token) || isDemonstrative(token) || isName(token);
+
+const namesAKnownReferent = (tokens: ParsedToken[], negation: ParsedToken) => {
+  const [first] = tailWords(tokens, negation);
+  return first != null && pointsAtSomethingKnown(first);
+};
+
+const definesByATail = (
+  tokens: ParsedToken[],
+  negation: ParsedToken,
+  opening: ParsedToken | undefined,
+): opening is ParsedToken =>
+  opening != null &&
+  isComma(opening) &&
+  !isAsked(tokens) &&
+  !namesAKnownReferent(tokens, negation);
+
+const tailError = (
+  tokens: ParsedToken[],
+  negation: ParsedToken,
+  negated: ParsedToken,
+) => {
+  const opening = tokens[negation.id - 1] as ParsedToken | undefined;
+  if (!definesByATail(tokens, negation, opening)) {
+    return undefined;
+  }
+
+  const tail = negatedTail(tokens, negation, negated);
+  if (tail) {
+    return trailingError(tokens, tail, opening);
+  }
+
+  return isBareTail(tokens, negation)
+    ? bareTailError(tokens, negation, opening)
     : undefined;
 };
 
@@ -553,19 +619,7 @@ const classify = ({
     return restatement;
   }
 
-  const opening = tokens[negation.id - 1];
-  if (!opening || !isComma(opening)) {
-    return undefined;
-  }
-
-  const tail = negatedTail(tokens, negation, negated);
-  if (tail) {
-    return trailingError(tokens, tail, opening);
-  }
-
-  return isBareTail(tokens, negation)
-    ? bareTailError(tokens, negation, opening)
-    : undefined;
+  return tailError(tokens, negation, negated);
 };
 
 const applyRule = (tokens: ParsedToken[], next: ParsedToken[] | undefined) =>

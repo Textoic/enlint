@@ -39,6 +39,18 @@ const hasAdverbOtherThan = (
     (child) => child !== negation && entities[child].xpos === "ADV",
   );
 
+const DEGREE_WORDS = new Set(["that", "this", "so", "too", "all"]);
+
+const isGradedByTheWordBefore = (entities: ParsedToken[], token: ParsedToken) =>
+  token.id > 0 && DEGREE_WORDS.has(entities[token.id - 1].form.toLowerCase());
+
+const isAbleToDoSomething = (entities: ParsedToken[], token: ParsedToken) =>
+  token.lemma === "able" && entities[token.id + 1]?.form.toLowerCase() === "to";
+
+const keepsItsNegation = (entities: ParsedToken[], token: ParsedToken) =>
+  isGradedByTheWordBefore(entities, token) ||
+  isAbleToDoSomething(entities, token);
+
 const predicateSiblingAfter = (
   entities: ParsedToken[],
   head: number,
@@ -49,6 +61,7 @@ const predicateSiblingAfter = (
       sibling > head &&
       isPredicate(entities[sibling]) &&
       antonymOf(entities[sibling]) &&
+      !keepsItsNegation(entities, entities[sibling]) &&
       !hasAdverbOtherThan(entities, entities[sibling], -1),
   );
 
@@ -219,7 +232,11 @@ const directError = (
 ): LintError[] => {
   const headToken = entities[negation.head];
   const antonym = antonymOf(headToken);
-  if (!antonym || !negatesItsHeadAlone(entities, negation)) {
+  if (
+    !antonym ||
+    keepsItsNegation(entities, headToken) ||
+    !negatesItsHeadAlone(entities, negation)
+  ) {
     return [];
   }
 

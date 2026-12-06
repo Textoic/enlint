@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import lint from "../../src/index.js";
 import fallback from "../rules-alone-nlp.js";
 import trained from "../nlp.js";
+import { unmarkedRelatives } from "../../src/clauses.js";
 import type { Config } from "../../src/types/index.js";
 
 const config: Config = { "no-unmarked-relatives": true };
@@ -14,11 +15,29 @@ const providers: [string, Parse][] = [
   ["the trained tagger", trained],
 ];
 
-const rewritten = (parse: Parse, text: string) => {
-  const [error] = lint(parse(text), config);
-  const [{ range, text: inserted }] = error.suggestions ?? [];
-  return `${text.slice(0, range[0])}${inserted}${text.slice(range[1])}`;
-};
+const antecedentsIn = (parse: Parse, text: string) =>
+  parse(text).flatMap((tokens) =>
+    unmarkedRelatives(tokens).map(({ antecedent }) => antecedent.form),
+  );
+
+const fragments = [
+  [
+    "The open-source pieces every product shares.",
+    "pieces every product shares",
+  ],
+  [
+    "Or a first name he'd never hear anyone use.",
+    "name he'd never hear anyone use",
+  ],
+] as const;
+
+const inFullSentences = [
+  "Ironically, that was precisely the feeling she had tried to erase from the human heart.",
+  "For weeks they walked across mountains and forests, for weeks they had to kill and bury their wannabe assassins.",
+  "We set out to make a brighter future, and so far all we've found is death and despair.",
+  "Both sides believed they had the better end of the deal, but in time they would learn how wrong they were.",
+  "The paper she took down is gone.",
+];
 
 const reported = [
   [
@@ -191,14 +210,25 @@ const quiet = [
 
 providers.forEach(([provider, parse]) => {
   describe(`no-unmarked-relatives with ${provider}`, () => {
-    reported.forEach(([text, span, fixed]) => {
-      it(`reports "${span}"`, () => {
+    reported.forEach(([text, span]) => {
+      it(`finds the clause on "${span.split(" ")[0]}" in "${text}"`, () => {
+        assert.ok(antecedentsIn(parse, text).includes(span.split(" ")[0]));
+      });
+    });
+
+    fragments.forEach(([text, span]) => {
+      it(`reports the fragment "${span}"`, () => {
         const errors = lint(parse(text), config);
         assert.deepEqual(
           errors.map(({ id, start, end }) => [id, text.slice(start, end)]),
           [["no-unmarked-relatives", span]],
         );
-        assert.equal(rewritten(parse, text), fixed);
+      });
+    });
+
+    inFullSentences.forEach((text) => {
+      it(`stays quiet on a relative inside a full sentence: "${text}"`, () => {
+        assert.deepEqual(lint(parse(text), config), []);
       });
     });
 
@@ -209,7 +239,7 @@ providers.forEach(([provider, parse]) => {
     });
 
     it("leaves the findings inside its span in place", () => {
-      const errors = lint(parse("She kept the letters he utilized."), {
+      const errors = lint(parse("The letters he utilized."), {
         ...config,
         "no-bad-words": true,
       });

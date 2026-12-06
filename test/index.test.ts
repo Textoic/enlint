@@ -10,7 +10,7 @@ const tests = [
   ["Chad writes good", [], "no errors"],
   ["How does it compare with other countries?", [], "no errors"],
   [
-    "The colour faded.",
+    "He fought like a lion.",
     [],
     "an opt-in rule stays silent under the default config",
   ],

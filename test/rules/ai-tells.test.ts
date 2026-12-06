@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import lint, { defaults } from "../../src/index.js";
+import lint, { configForPreset, defaults } from "../../src/index.js";
 import tells from "../../src/tells.js";
 import nlp from "../nlp.js";
 import rulesAlone from "../rules-alone-nlp.js";
@@ -11,43 +11,16 @@ const spansIn = (text: string) =>
   tells(nlp(text)).map(({ start, end }) => text.slice(start, end));
 
 const flagged = (text: string, id: string) =>
-  lint(nlp(text), defaults)
+  lint(nlp(text), configForPreset("ai"))
     .filter((error) => error.id === id)
     .map(({ start, end }) => text.slice(start, end));
-
-describe("tells: a noun with a clause hung on it", () => {
-  [
-    "The open-source pieces every product shares.",
-    "The same rules where you already write.",
-  ].forEach((text) => {
-    it(`finds "${text}"`, () => {
-      assert.deepEqual(kindsIn(text), ["noun-fragment"]);
-      assert.deepEqual(spansIn(text), [text.slice(0, -1)]);
-    });
-  });
-
-  [
-    "Every product shares these open-source pieces.",
-    "No.",
-    "A week under the sun.",
-    "The rules changed where you already write.",
-    "What are the rules you already know?",
-  ].forEach((text) => {
-    it(`leaves "${text}" alone`, () => {
-      assert.deepEqual(kindsIn(text), []);
-    });
-  });
-});
 
 describe("tells: an idea announced and praised", () => {
   (
     [
-      [
-        "There's one more effect, and it's the one I like best.",
-        ["teaser", "comma-and"],
-      ],
+      ["There's one more effect, and it's the one I like best.", ["teaser"]],
       ["And here's the thing nobody tells you.", ["teaser"]],
-      ["The best part is the price.", ["teaser", "equation"]],
+      ["The best part is the price.", ["teaser"]],
     ] as const
   ).forEach(([text, kinds]) => {
     it(`finds "${text}"`, () => {
@@ -66,7 +39,7 @@ describe("tells: here is, then a colon", () => {
       kindsIn(
         "Here's the whole job, and it fits in a Saturday afternoon plus some waiting:",
       ),
-      ["announcement", "comma-and"],
+      ["announcement"],
     );
   });
 
@@ -101,14 +74,14 @@ describe("tells: figures given too exactly", () => {
   });
 });
 
-describe("no-bad-sentence-structures reports the tells", () => {
+describe("no-unmarked-relatives reports the tagline", () => {
   it("flags the tagline", () => {
     assert.deepEqual(
       flagged(
         "The open-source pieces every product shares.",
-        "no-bad-sentence-structures",
+        "no-unmarked-relatives",
       ),
-      ["The open-source pieces every product shares"],
+      ["pieces every product shares"],
     );
   });
 });
@@ -136,13 +109,6 @@ describe("no-negated-contrasts: a bare tail", () => {
 });
 
 describe("no-bad-words: the new entries", () => {
-  it("flags a result that lands near a number", () => {
-    assert.deepEqual(
-      flagged("The total lands near 14.97 in the end.", "no-bad-words"),
-      ["lands near"],
-    );
-  });
-
   it("leaves a plane that lands alone", () => {
     assert.deepEqual(
       flagged("The plane lands at Heathrow tonight.", "no-bad-words"),
@@ -164,9 +130,8 @@ const providers = [
 ] as const;
 
 const BEAT = "beat (comparison)";
-const MATTER = "matter (verb)";
 
-const wordTells = new Set(["beat-comparison", "matters-claim", "can-cannot"]);
+const wordTells = new Set(["beat-comparison", "can-cannot"]);
 
 const found = (text: string, parse: typeof nlp) =>
   tells(parse(text))
@@ -178,19 +143,8 @@ const listed = (text: string, parse: typeof nlp, phrase: string) =>
     .filter((error) => error.id === "no-bad-words" && error.case === phrase)
     .map(({ start, end }) => text.slice(start, end));
 
-const fallbacks = (text: string, parse: typeof nlp, kind: string) =>
-  found(text, parse)
-    .filter(([one]) => one === kind)
-    .map(([, words]) => words);
-
-const reported = (text: string, parse: typeof nlp, phrase: string) => [
-  ...listed(text, parse, phrase),
-  ...fallbacks(
-    text,
-    parse,
-    phrase === BEAT ? "beat-comparison" : "matters-claim",
-  ),
-];
+const reported = (text: string, parse: typeof nlp, phrase: string) =>
+  listed(text, parse, phrase);
 
 providers.forEach(([provider, parse]) => {
   describe(`no-bad-words: "beats" for a comparison, under ${provider}`, () => {
@@ -239,63 +193,6 @@ providers.forEach(([provider, parse]) => {
     ].forEach((text) => {
       it(`leaves "${text}" alone`, () => {
         assert.deepEqual(reported(text, parse, BEAT), []);
-      });
-    });
-  });
-
-  describe(`no-bad-words: a claim that something matters, under ${provider}`, () => {
-    (
-      [
-        ["That’s why the year you start matters so much.", ["matters"]],
-        [
-          "Does saving $20 now matter if you can save $200 later? It matters.",
-          ["matter", "matters"],
-        ],
-        ["Now here is the part that actually matters.", ["matters"]],
-        ["What matters is the year you begin.", ["matters"]],
-        ["The first ten years matter most.", ["matter"]],
-        ["It mattered to her.", ["mattered"]],
-        ["Every choice you make matters.", ["matters"]],
-        ["Only the total matters.", ["matters"]],
-        ["Why does this matter?", ["matter"]],
-      ] as const
-    ).forEach(([text, words]) => {
-      it(`lists "${text}"`, () => {
-        assert.deepEqual(listed(text, parse, MATTER), words);
-        assert.deepEqual(found(text, parse), []);
-      });
-    });
-
-    it("reports a claim the parser reads as a noun, once", () => {
-      assert.deepEqual(
-        reported(
-          "Being consistent matters more than being clever.",
-          parse,
-          MATTER,
-        ),
-        ["matters"],
-      );
-    });
-
-    [
-      "It doesn't matter which one you pick.",
-      "That never mattered.",
-      "It no longer matters.",
-      "Nothing else matters.",
-      "No matter what you do, the tax applies.",
-      "As a matter of fact, he left early.",
-      "It is only a matter of time.",
-      "These matters are private.",
-      "To make matters worse, it rained.",
-      "Family matters are private.",
-      "She is an expert in matters of state.",
-      "The course will cover subject matter from three fields.",
-      "Scientists can explain why matter exists.",
-      "The universe is mostly dark matter.",
-      "We can convert matter into energy.",
-    ].forEach((text) => {
-      it(`leaves "${text}" alone`, () => {
-        assert.deepEqual(reported(text, parse, MATTER), []);
       });
     });
   });
@@ -361,11 +258,11 @@ describe("tells: two in one passage", () => {
 });
 
 describe("the three reports together", () => {
-  it("lists the comparison and the claim, and flags the pair", () => {
+  it("lists the comparison and flags the run", () => {
     const text =
       "That is why the year beats the amount. It matters. The amount can be fixed later. The start date can't.";
-    assert.deepEqual(flagged(text, "no-bad-words"), ["beats", "matters"]);
-    assert.deepEqual(flagged(text, "no-bad-sentence-structures"), [
+    assert.deepEqual(flagged(text, "no-bad-words"), ["beats"]);
+    assert.deepEqual(flagged(text, "no-staccato-runs"), [
       "That is why the year beats the amount. It matters. The amount can be fixed later. The start date can't",
     ]);
     assert.deepEqual(kindsIn(text), ["can-cannot", "staccato-run"]);
@@ -634,92 +531,7 @@ describe("no-bad-words: carry weight", () => {
   });
 });
 
-const structures = (text: string, parse: typeof nlp, kind: string) =>
-  tells(parse(text))
-    .filter((tell) => tell.kind === kind)
-    .map(({ start, end }) => text.slice(start, end));
-
 providers.forEach(([provider, parse]) => {
-  describe(`tells: one noun set equal to another, under ${provider}`, () => {
-    (
-      [
-        [
-          "An apostrophe in the middle of a fight is the writer making you stop for a pronunciation exercise.",
-          "An apostrophe in the middle of a fight is the writer",
-        ],
-        [
-          "That flip is time you do not get back, and it lands in the middle of the bit you were actually reading.",
-          "That flip is time",
-        ],
-        [
-          "A puzzle you did not ask for is just an interruption.",
-          "A puzzle you did not ask for is just an interruption",
-        ],
-        [
-          "A village in Dumas was somebody else's street the whole time.",
-          "A village in Dumas was somebody else's street",
-        ],
-        [
-          "Art is the thing you are left with when somebody has worked inside rules.",
-          "Art is the thing",
-        ],
-        ["Because the rules were the work.", "the rules were the work"],
-      ] as const
-    ).forEach(([text, span]) => {
-      it(`finds "${text}"`, () => {
-        assert.deepEqual(structures(text, parse, "equation"), [span]);
-      });
-    });
-
-    [
-      "The house is in the valley.",
-      "The plan is to leave early.",
-      "It was a mistake.",
-      "This is a test.",
-      "There is a problem.",
-      "Is the answer a number?",
-      "The book was written in 1920.",
-      "The report is long.",
-      "The writer is making you stop.",
-      "Thirty years is 3.869 times 1.967.",
-    ].forEach((text) => {
-      it(`leaves "${text}" alone`, () => {
-        assert.deepEqual(structures(text, parse, "equation"), []);
-      });
-    });
-  });
-
-  describe(`tells: a second clause hung on ", and", under ${provider}`, () => {
-    [
-      'People will tell you "But it made the world feel lived in" and sometimes a small detail does that, and a lot of the time the world was already clear.',
-      'They looked, the picture did not answer, and a staff member with a laptop called that "a failure of attention".',
-      "The fog came in, and the boats stayed out.",
-      "The rules are old, and nobody reads them.",
-      "People stand there and feel nothing, and then they decide they have failed some test.",
-    ].forEach((text) => {
-      it(`finds "${text}"`, () => {
-        assert.deepEqual(structures(text, parse, "comma-and"), [", and"]);
-      });
-    });
-
-    [
-      "I bought bread, milk, and eggs.",
-      "She came home, and went to bed.",
-      "He was tired, hungry, and cold.",
-      "We tried the door, the window, and the cellar hatch.",
-      "She wrote the book and he sold it.",
-      "After lunch, and before the meeting, he slept.",
-      "Tom, Ann, and the dog went out.",
-      "I bought bread, milk, and eggs that looked fresh.",
-      "We visited Paris, Rome, and the town where she was born.",
-      "He packed a tent, a stove, and everything he needed.",
-    ].forEach((text) => {
-      it(`leaves "${text}" alone`, () => {
-        assert.deepEqual(structures(text, parse, "comma-and"), []);
-      });
-    });
-  });
-
   describe(`no-bad-words: "strip away" and "shared understanding", under ${provider}`, () => {
     (
       [

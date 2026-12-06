@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import lint, { defaults } from "../../src/index.js";
+import lint, { configForPreset } from "../../src/index.js";
 import stagingTells from "../../src/staging-tells.js";
 import nlp from "../nlp.js";
 
@@ -141,10 +141,10 @@ Object.entries(cases).forEach(([kind, { finds, leaves }]) => {
 });
 
 describe("staging tells reach the linter", () => {
-  it("reports them as bad sentence structures", () => {
+  it("reports each kind under its own rule", () => {
     const text = "Consider the humble spreadsheet.";
-    const errors = lint(nlp(text), defaults).filter(
-      ({ id }) => id === "no-bad-sentence-structures",
+    const errors = lint(nlp(text), configForPreset("ai")).filter(
+      ({ id }) => id === "no-staged-examples",
     );
     assert.equal(errors.length, 1);
     assert.match(errors[0].message, /stages an example/u);

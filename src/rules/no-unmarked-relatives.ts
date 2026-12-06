@@ -1,31 +1,29 @@
-import {
-  lastVerbOfGroup,
-  unmarkedRelatives,
-  type UnmarkedRelative,
-} from "../clauses.js";
+import { fragmentRelatives, type UnmarkedRelative } from "../clauses.js";
+import parseToSubtree from "../parse-to-subtree.js";
 import { ErrorId, type LintError, type ParsedToken } from "../types/index.js";
 
 const endOf = ({ form, misc: { at } }: ParsedToken) => at + form.length;
 
+const lastWordOfClause = (tokens: ParsedToken[], verb: ParsedToken) =>
+  tokens[
+    Math.max(
+      ...parseToSubtree(tokens, verb.id).filter(
+        (id) => tokens[id].xpos !== "PUNCT",
+      ),
+    )
+  ];
+
 const buildError = (
   tokens: ParsedToken[],
-  { antecedent, opening, verb }: UnmarkedRelative,
-): LintError => {
-  const closing = lastVerbOfGroup(tokens, verb);
-  const clause = tokens
-    .slice(opening.id, closing.id + 1)
-    .map(({ form }) => form)
-    .join(" ");
-  return {
-    start: antecedent.misc.at,
-    end: endOf(closing),
-    message: `"${clause}" is a relative clause about "${antecedent.form}" with nothing to mark where it starts. Write "${antecedent.form} that ${clause}".`,
-    id: ErrorId.NO_UNMARKED_RELATIVES,
-    suggestions: [{ range: [opening.misc.at, opening.misc.at], text: "that " }],
-  };
-};
+  { antecedent, verb }: UnmarkedRelative,
+): LintError => ({
+  start: antecedent.misc.at,
+  end: endOf(lastWordOfClause(tokens, verb)),
+  message: `This is a noun with a relative clause and no main verb, so the reader waits for a verb that never comes: "The open-source pieces every product shares." Give the noun a verb of its own ("Every product shares these open-source pieces"), or mark the clause with "that" and attach it to a full sentence.`,
+  id: ErrorId.NO_UNMARKED_RELATIVES,
+});
 
 export default (sentences: ParsedToken[][]) =>
   sentences.flatMap((tokens) =>
-    unmarkedRelatives(tokens).map((relative) => buildError(tokens, relative)),
+    fragmentRelatives(tokens).map((relative) => buildError(tokens, relative)),
   );
