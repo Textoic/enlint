@@ -45,7 +45,7 @@ These do not count:
 
 ## The cap
 
-Three joins pass and four are reported. Counted through the lab's profiler,
+Three joins pass and four are reported. Counted with a profiler,
 the author's 13 essays hold 375 sentences and six of them are reported
 (1.6%). 60 model-written essays hold 1,414 sentences and 184 are reported
 (13.0%). A cap of two was not adopted: in a first count it reported about

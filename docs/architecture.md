@@ -190,11 +190,11 @@ the site load the trained weights. textoic-skill's `src/nlp.ts` makes the same
 mistake as `scripts/nlp.ts`, so the skill lints with the rules alone in
 production.
 
-### 2026-12-03, six staging tells from the humanizer-lab judge reasons
+### 2026-12-03, six staging tells that LLM judges and the owner named
 
-`src/staging-tells.ts` adds six kinds to `no-bad-sentence-structures`, taken from what LLM judges and the owner named in humanizer-lab (s14 reasons, the 2026-11-14 owner review, s34 reasons): `vague-actor` (somebody, someone as a subject), `named-feeling` (a wave of relief, relief washed over, felt guilt), `answered-question` (The result? Chaos.), `staged-example` (Consider the..., Imagine..., Take X, for example), `repeated-opener` (three sentences in a row with the same first two words, or the same "No", "Not", "Never", "Every", "Each") and `triad` (three describing words in a list).
+`src/staging-tells.ts` adds six kinds to `no-bad-sentence-structures`, taken from what LLM judges and the owner named when they compared model-written essays with the owner's: `vague-actor` (somebody, someone as a subject), `named-feeling` (a wave of relief, relief washed over, felt guilt), `answered-question` (The result? Chaos.), `staged-example` (Consider the..., Imagine..., Take X, for example), `repeated-opener` (three sentences in a row with the same first two words, or the same "No", "Not", "Never", "Every", "Each") and `triad` (three describing words in a list).
 
-Per 1,000 words, measured with the development loader over paragraphs: owner essays (6,703 words) 0 for every kind except one triad (0.15); owner novels 0.18 vague-actor, 0.10 answered-question, 0.07 repeated-opener, 0.05 triad, the rest near 0; hape2 human 0.00 to 0.04; Opus 5/Sonnet 5 corpus 0.00 to 0.04; GPT-5 mini 0.12 triad, else 0.01 or less; Haiku 4.5 0.00 to 0.03. The general AI corpora do not show these shapes often; the lab saw them in essays written to the owner's briefs (somebody/someone 3.6 per 1,000 words in Opus drafts against 0.3 in owner essays). In the owner's novels most hits sit in dialogue that has no quotation marks, which no rule can tell from narration.
+Per 1,000 words, measured with the development loader over paragraphs: owner essays (6,703 words) 0 for every kind except one triad (0.15); owner novels 0.18 vague-actor, 0.10 answered-question, 0.07 repeated-opener, 0.05 triad, the rest near 0; hape2 human 0.00 to 0.04; Opus 5/Sonnet 5 corpus 0.00 to 0.04; GPT-5 mini 0.12 triad, else 0.01 or less; Haiku 4.5 0.00 to 0.03. The general AI corpora do not show these shapes often; they showed up in essays models wrote to the owner's briefs (somebody/someone 3.6 per 1,000 words in Opus drafts against 0.3 in owner essays). In the owner's novels most hits sit in dialogue that has no quotation marks, which no rule can tell from narration.
 
 What was tried and dropped: "nobody" as a vague actor (it broke four existing tests whose sentences are plainly human, such as "nobody complains"); any short reply as an answer (it flagged "Was it blue? I walked away."; an answer must now be verbless or open with "Because"); "Picture" as a staging verb (artisan tags "Picture quality matters" as a verb; fix that in artisan before adding it back).
 
@@ -256,15 +256,15 @@ The user edited a novel in textoic-desktop and reported these.
 
 ### 2026-11-14, typed dashes, hindsight closers and past clefts
 
-The user read lab drafts beside their own essays and named three tells.
+The user read model-written drafts beside their own essays and named three tells.
 
 - `no-special-punctuation` treats "--" and "---" as an em dash, and
   `no-absolute-phrases` and `no-similes` treat them as a clause break, when
   artisan tags them PUNCT. That needed artisan to stop reading "--" as an
   emoticon first (artisan `docs/architecture.md`, 2026-11-14). artisan
   leaves "--force", "10--12" and a "---" line as INTJ, so they stay quiet.
-  In the lab's 382 final drafts Opus and DeepSeek typed "--" where they had
-  been told to avoid "—"; card 8d of the lab even asked for it.
+  In 382 model-written drafts Opus and DeepSeek typed "--" where they had
+  been told to avoid "—".
 - `hindsight-closer`: a sentence outside quotes with a past form in it that
   ends on "to begin with", "to start with" or "in the first place". The
   user's example was "There was no rule that she could have broken,
@@ -365,9 +365,7 @@ relative markers; genuine relatives and noun uses remain covered.
 
 All 118 focused tests pass. The full suite passes 1,498/1,514 and retains the
 same sixteen pre-existing vocabulary failures. Lint and typecheck pass.
-Independent review finds no actionable issue. The lab preserves the completed
-experiment unchanged and stores post-run evidence in
-`data/style-ab/2026-11-06-post-replay-repairs/`. The conditional false-relative
+Independent review finds no actionable issue. The conditional false-relative
 case remains open; this change does not certify broader grammar coverage.
 
 ### 2026-11-06, decline a malformed participial subject opening
@@ -387,8 +385,7 @@ zero findings under all rules for the two corrected cases. Lint and typecheck
 pass; the full suite passes 1,478/1,494 with the same sixteen vocabulary
 failures. Independent review finds no actionable issue. It also finds no
 detector difference in 960 additional synthetic gerund-relative controls.
-Existing gerund-subject parser misses remain outside this guard. The lab
-preserves evidence in `data/style-ab/2026-11-06-repair-completion/`.
+Existing gerund-subject parser misses remain outside this guard.
 
 ### 2026-11-06, precautionary "in case" is not an unmarked relative
 
@@ -405,13 +402,12 @@ pass, as do lint and typecheck.
 The paired audit covers eight originals and sixteen raw/final pairs. It holds
 tokens fixed while comparing the frozen pre-patch detector with the new one.
 It removes exactly the retained false finding, taking 50 findings to 49. It
-changes no original and adds no finding. The lab preserves this audit in
-`data/style-ab/2026-11-06-repair-prerequisites/clause-audit.json`. Frozen
+changes no original and adds no finding. Frozen
 benchmark texts and scores remain unchanged. Existing parser misses remain for
 "She testified in the case we discussed" and the inner relative of "Take notes
 in case the editor I hired calls"; neither arose from this patch.
 
-### 2026-11-05 — five humanizer grammar failures came from tags and clause context
+### 2026-11-05 — five grammar failures in model drafts came from tags and clause context
 
 The frontier screen retained false relative-clause suggestions after "how far",
 "at least" and "the ordinary one". artisan now fixes those tags. Four new
@@ -436,12 +432,10 @@ On all eight owner essays and twenty retained raw drafts, with current parser
 tokens held fixed, the clause changes remove three false findings and add none
 in either mode. They affect only model drafts: "how many unusual words the
 writer knows", "how much attention I am supposed to pay" and the fronted time
-phrase. The eight owner essays keep the same relative findings. The lab retains
-the sentences and hashes in `clause-corpus-audit.json`.
+phrase. The eight owner essays keep the same relative findings. 
 
 The full suite has sixteen vocabulary failures. The same failures
-also occur with the frozen parser from before this patch. The lab retains both
-logs in its all-essay goal directory. Lint and typecheck pass.
+also occur with the frozen parser from before this patch. Lint and typecheck pass.
 
 ### 2026-10-11 — the judges catch polish: a wider split contrast, paired slogans, a verdict that closes a paragraph, and a dash that ends the sentence
 
@@ -452,7 +446,7 @@ judge writes "idiosyncratic", "awkward" and "uneven". The passages it quotes
 are short verdicts and matched pairs, and the tells of 2026-10-07 missed most
 of them. Counts below are in 1,000 words: the author's 11 essays, then about
 130,000 words of the author's two novels, then 40 essays from the plain
-prompt the lab calls `voice`.
+prompt.
 
 - `split-contrast` now also takes a denial with "do" about a thing,
   answered by "it", "they", "that", "this", "these" or "those" and a full
@@ -496,8 +490,8 @@ prompt the lab calls `voice`.
 - This is one of the owner's three gaps in part. "A pair of clipped
   sentences" as such is not reported: the author's essays hold such pairs.
   `parallel-pair` covers the pairs the judges quoted.
-- `no-special-punctuation` offered a comma for every em dash, and the lab
-  applies that swap without a model. Where a statement stood on each side
+- `no-special-punctuation` offered a comma for every em dash, and a fixer
+  can apply that swap without a model. Where a statement stood on each side
   the result was a comma splice. The swap is now a full stop and a capital
   when the sentence holds one dash, no bracket and no question mark, a
   finite verb comes before the dash, and the words after it are
@@ -516,7 +510,7 @@ prompt the lab calls `voice`.
 
 ### 2026-10-07 — three more tells: a denial split in two, a reason that repeats its claim, and a run of clipped sentences
 
-The lab's essays answered the cap on clause joins with new shapes, and the
+Model-written essays answered the cap on clause joins with new shapes, and the
 user named them. `src/tells.ts` finds three more, and
 `no-bad-sentence-structures` reports them:
 
@@ -545,9 +539,9 @@ user named them. `src/tells.ts` finds three more, and
   not by a detector of one sentence, since it needs more than the next one.
 
 The author writes the first of these: "People don't do that. People put off
-reading classics because they are so long." The lab's target holds 1.2
-`split-contrast` and 0.2 `reasoned-echo` per 1,000 words for the author and
-no `staccato-run`, so the lab counts the excess only.
+reading classics because they are so long." The author's essays hold 1.2
+`split-contrast` and 0.2 `reasoned-echo` per 1,000 words and no
+`staccato-run`, so only the excess over that is a sign of a model.
 
 `reasoned-echo` catches three of the five sentences the user quoted, all
 three by the words of absence: artisan tags "breaking" in "the breaking
@@ -568,7 +562,7 @@ comparison and the claim" records it. `tells()` itself returns both.
 
 ### 2026-10-07 — a sentence is capped by its clause joins, and a relative clause with no marker is a rule of its own
 
-Two rules came from the lab's model-written essays: `no-convoluted-sentences`
+Two rules came from model-written essays: `no-convoluted-sentences`
 and `no-unmarked-relatives`. Both read `src/clauses.ts`. artisan was fixed
 first for the two prompting sentences (its `docs/architecture.md`,
 2026-10-07). What each rule reports, the counts and the known misses are in
@@ -576,15 +570,14 @@ first for the two prompting sentences (its `docs/architecture.md`,
 
 The measure of a convoluted sentence is the number of joins and not the
 number of clauses. Counted on the author's 13 essays against 60 model-written
-ones (lab runs `2026-10-06T06-41-09-human-grok-6` and
-`2026-10-06T17-22-38-human-grok-7`), share of sentences:
+ones from Grok, share of sentences:
 
 | measure                   | the author | the model essays |
 | ------------------------- | ---------- | ---------------- |
 | five tensed verbs or more | 7%         | 20%              |
 | four joins or more        | 1.6%       | 13.0%            |
 
-The joins row is the rule as it stands, counted through the lab's profiler
+The joins row is the rule as it stands, counted with a profiler
 (6 of 375 sentences, 184 of 1,414). The verb row comes from a first draft
 on unmasked text and was not taken again, so the two rows are a rough
 comparison: verbs separated the texts by about three and joins by about
@@ -622,14 +615,14 @@ Both rules are tested under the rules-alone loader (`test/nlp.ts`) and the
 trained one (`test/trained-nlp.ts`), because the two tag differently:
 "keeps" in the prompting sentence is a verb under the first and a noun under
 the second. `scripts/nlp.ts` passes the whole of `weights.json`, wrapper
-included, so it runs the rules alone. The lab's loader does the same.
+included, so it runs the rules alone.
 
 Sixteen tests failed before this work and fail after it, all in the
 `no-bad-words` example and triage suites.
 
 ### 2026-10-06 — "X is Y", ", and", "sit" and "land": two tells, four entries, and a wider contrast
 
-The request came from model-written essays in enlint-lab. artisan mistagged
+The request came from model-written essays. artisan mistagged
 most of the prompting sentences, and it was fixed first (its
 `docs/architecture.md`, 2026-10-06). Everything here reads the corrected
 parse. This checkout still runs against the sibling `../artisan`, and
@@ -658,11 +651,11 @@ Measured with the trained loader, per 1,000 words:
 | ------------------------------------------------------ | ------ | ---------- | ----------- |
 | the author's literature essays                         | 2,661  | 3.4        | 0.8         |
 | the author's NLP essays                                | 3,744  | 5.3        | 1.6         |
-| 40 Grok essays, run `2026-10-06T06-41-09-human-grok-6` | 19,855 | 7.6        | 17.2        |
+| 40 Grok essays                                         | 19,855 | 7.6        | 17.2        |
 
 `comma-and` separates the two by a factor of ten or more. `equation` does
 not: the author writes "Filler is any part of a story that..." and "Art is
-rules." The lab counts only the excess over the author. Reported as a lint it
+rules." Only the excess over the author is a sign of a model. Reported as a lint it
 fires three to five times per 1,000 words on the author's own essays, and
 that is a decision for the person who owns the default configuration.
 
@@ -821,7 +814,7 @@ main verb ("The open-source pieces every product shares."), an idea announced or
 praised before it is given ("one more effect, and it's the one I like best"),
 "Here's X:", a tail that comments on its own sentence (", which is the bit..."),
 and a figure given with its arithmetic or to three decimals. `tells` is exported
-on its own (`@textoic/enlint/tells`) so enlint-lab can count each kind.
+on its own (`@textoic/enlint/tells`) so a script can count each kind.
 
 Four of the five read token forms and punctuation in order and never ask the
 tree. The examples that prompted them parse wrongly: "centre" comes out a verb
@@ -848,8 +841,7 @@ Heathrow" clean.
 
 A sentence that sets up a colon ("So adopt my rule: ...") is not reported here.
 The essays this style is modelled on do it in one sentence in ten, and a rule
-that fires that often on human prose is not a rule. enlint-lab counts it and
-charges only for the excess.
+that fires that often on human prose is not a rule.
 
 ### 2026-09-29 — noun percentages do not measure difficulty in narrative prose
 
