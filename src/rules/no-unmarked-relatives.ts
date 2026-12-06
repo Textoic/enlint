@@ -19,7 +19,7 @@ const buildError = (
 ): LintError => ({
   start: antecedent.misc.at,
   end: endOf(lastWordOfClause(tokens, verb)),
-  message: `This is a noun with a relative clause and no main verb, so the reader waits for a verb that never comes: "The open-source pieces every product shares." Give the noun a verb of its own ("Every product shares these open-source pieces"), or mark the clause with "that" and attach it to a full sentence.`,
+  message: `A relative clause without 'that', eg "The open-source pieces every product shares." Give the noun a verb of its own ("Every product shares these open-source pieces"), or mark the clause with "that" and attach it to a full sentence.`,
   id: ErrorId.NO_UNMARKED_RELATIVES,
 });
 

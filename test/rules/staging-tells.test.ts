@@ -11,33 +11,6 @@ const found = (text: string) =>
 
 const cases: Record<string, { finds: [string, string[]][]; leaves: string[] }> =
   {
-    "vague-actor": {
-      finds: [
-        ["Somebody decided the rules were fine.", ["vague-actor: Somebody"]],
-        ["Someone always pays for it.", ["vague-actor: Someone"]],
-      ],
-      leaves: [
-        "Nobody complains about it.",
-        "I gave it to someone.",
-        '"Someone took it," she said.',
-      ],
-    },
-    "named-feeling": {
-      finds: [
-        [
-          "A wave of relief washed over her.",
-          ["named-feeling: wave of relief"],
-        ],
-        ["Relief washed over her.", ["named-feeling: Relief washed"]],
-        ["She felt a deep guilt.", ["named-feeling: felt a deep guilt"]],
-        ["He felt a pang of fear.", ["named-feeling: pang of fear"]],
-      ],
-      leaves: [
-        "She felt guilty.",
-        "A wave of water hit the boat.",
-        "The relief fund paid out.",
-      ],
-    },
     "answered-question": {
       finds: [
         ["The result? Chaos.", ["answered-question: The result? Chaos"]],

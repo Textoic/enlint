@@ -33,21 +33,6 @@ describe("tells: an idea announced and praised", () => {
   });
 });
 
-describe("tells: here is, then a colon", () => {
-  it("finds the announcement", () => {
-    assert.deepEqual(
-      kindsIn(
-        "Here's the whole job, and it fits in a Saturday afternoon plus some waiting:",
-      ),
-      ["announcement"],
-    );
-  });
-
-  it("leaves here without a colon alone", () => {
-    assert.deepEqual(kindsIn("Here is the report you asked for."), []);
-  });
-});
-
 describe("tells: a tail that comments on its own sentence", () => {
   it("finds it and reports the tail only", () => {
     const text =
@@ -257,81 +242,12 @@ describe("tells: two in one passage", () => {
   });
 });
 
-describe("the three reports together", () => {
-  it("lists the comparison and flags the run", () => {
+describe("the two reports together", () => {
+  it("lists the comparison and flags the can and can't", () => {
     const text =
       "That is why the year beats the amount. It matters. The amount can be fixed later. The start date can't.";
     assert.deepEqual(flagged(text, "no-bad-words"), ["beats"]);
-    assert.deepEqual(flagged(text, "no-staccato-runs"), [
-      "That is why the year beats the amount. It matters. The amount can be fixed later. The start date can't",
-    ]);
-    assert.deepEqual(kindsIn(text), ["can-cannot", "staccato-run"]);
-  });
-});
-
-describe("tells: a denial and its answer in two sentences", () => {
-  [
-    "It doesn't challenge anything. It just costs money.",
-    "You are missing nothing. You are just looking at a canvas.",
-    "It doesn't rhyme. It's just prose.",
-    "It doesn't challenge anything. It just costs money and nothing else.",
-    "This isn't a lack of patience. It is a rational decision made by every reader.",
-    "Not because the prose was bad. Because I did not care about the glass.",
-  ].forEach((text) => {
-    it(`finds "${text}"`, () => {
-      assert.deepEqual(kindsIn(text), ["split-contrast"]);
-      assert.deepEqual(spansIn(text), [text.slice(0, -1)]);
-    });
-  });
-
-  [
-    "I did not go. The rain came down hard all night and the road was closed by morning.",
-    "It costs money. It just sits there.",
-    "He did not call. He did not write.",
-    "I did not see him. He was at the back of the hall with the others.",
-    "She never wrote. It was a long winter.",
-    "The shop was not open. The rain had started.",
-    "The door was not locked. The key was under the mat.",
-    "Not all books are long. Some of them run to forty pages and nobody complains.",
-    "Not everyone agrees. He did not write.",
-    "No. I just think the book is bad.",
-    'He did not call. "It just slipped my mind," he said.',
-  ].forEach((text) => {
-    it(`leaves "${text}" alone`, () => {
-      assert.deepEqual(kindsIn(text), []);
-    });
-  });
-});
-
-describe("tells: a denial answered by what the thing does", () => {
-  [
-    "The names didn't help you. They cost you attention and gave nothing back.",
-    "Postmodernism does not even attempt the thing. It comments on the attempt.",
-    "The dread doesn't come from the voice. It comes from what happens.",
-    "Nobody remembers the lawsuit in that long book. People remember the fog.",
-  ].forEach((text) => {
-    it(`finds "${text}"`, () => {
-      assert.deepEqual(kindsIn(text), ["split-contrast"]);
-      assert.deepEqual(spansIn(text), [text.slice(0, -1)]);
-    });
-  });
-
-  [
-    "The plan did not work. It rained all week and the river rose over the road by the mill.",
-    "She did not write. It was a long winter.",
-    "The engine did not start. It has not started since.",
-    "You remember that Gatsby threw parties for a woman he couldn't have. Anna threw herself under a train.",
-    "No one came. The band played to an empty hall.",
-    "Nobody talks like that. Nobody thinks like that.",
-    "I didn't go to the shop. It rained all day.",
-    "He did not answer the letter. They buried him in March.",
-    "She did not call on Sunday. That hurt more than I expected.",
-    "We didn't ship on Friday. It took two more weeks.",
-    "Nobody answered the phone. I just left a message.",
-  ].forEach((text) => {
-    it(`leaves "${text}" alone`, () => {
-      assert.deepEqual(kindsIn(text), []);
-    });
+    assert.deepEqual(kindsIn(text), ["can-cannot"]);
   });
 });
 
@@ -364,84 +280,6 @@ describe("tells: two short sentences on one mould", () => {
   });
 });
 
-describe("tells: a paragraph that ends on a short verdict", () => {
-  const body =
-    "The publisher wanted ninety thousand words from a story of thirty thousand. The writer added a romance and two fights to reach the count.";
-
-  [
-    "That's the whole game.",
-    "Everything else is furniture.",
-    "That is the worst trade available.",
-    "It's a bad trade.",
-  ].forEach((verdict) => {
-    it(`finds "${verdict}" at the end of a paragraph`, () => {
-      const text = `${body} ${verdict}`;
-      assert.deepEqual(kindsIn(text), ["verdict-closer"]);
-      assert.deepEqual(spansIn(text), [verdict.slice(0, -1)]);
-    });
-  });
-
-  it("leaves a verdict alone in the middle of a paragraph", () => {
-    assert.deepEqual(kindsIn(`That's the whole game. ${body}`), []);
-  });
-
-  it("leaves a short paragraph alone", () => {
-    assert.deepEqual(
-      kindsIn("The writer added a romance. That's the whole game."),
-      [],
-    );
-  });
-
-  [
-    "It was his turn.",
-    "The deadline is Friday.",
-    "There are three chapters left.",
-    "My name is Luis.",
-    "The results are in the table below.",
-    "The writer's editor never asked why.",
-    "You are just looking at a canvas.",
-    "Nobody stopped them from doing it at any point along the way.",
-    "Is that the whole game?",
-  ].forEach((ending) => {
-    it(`leaves "${ending}" alone at the end of a paragraph`, () => {
-      assert.ok(!kindsIn(`${body} ${ending}`).includes("verdict-closer"));
-    });
-  });
-
-  it("reads each paragraph on its own", () => {
-    const text = `${body}
-
-That's the whole game.`;
-    assert.deepEqual(kindsIn(text), []);
-  });
-});
-
-describe("tells: a reason that repeats its claim", () => {
-  [
-    "You felt nothing because there was nothing there to feel.",
-    "None of it can be done badly, because none of it has rules to be measured against.",
-    "Once you remove every rule, the breaking stops meaning anything, because there is nothing to break against.",
-    "The bridge fails because it was built to fail.",
-  ].forEach((text) => {
-    it(`finds "${text}"`, () => {
-      assert.deepEqual(kindsIn(text), ["reasoned-echo"]);
-    });
-  });
-
-  [
-    "She left because he was late.",
-    "Because the rules were hard, the rules were kept.",
-    "A poem is interesting because, at the very least, it rhymes.",
-    "I stopped reading the novel because the novel had four hundred pages of weather.",
-    "I never go because there is no time.",
-    "I have no car because I never learned to drive.",
-  ].forEach((text) => {
-    it(`leaves "${text}" alone`, () => {
-      assert.deepEqual(kindsIn(text), []);
-    });
-  });
-});
-
 describe("tells: a reason tagged with hindsight", () => {
   [
     "There was no rule that she could have broken, because she never had one to begin with.",
@@ -461,62 +299,6 @@ describe("tells: a reason tagged with hindsight", () => {
   ].forEach((text) => {
     it(`leaves "${text}" alone`, () => {
       assert.ok(!kindsIn(text).includes("hindsight-closer"));
-    });
-  });
-});
-
-describe("tells: a point framed as the one that was", () => {
-  [
-    "The boring word is the one that the most people used.",
-    "The rules were what made it art.",
-    "The money was the thing he had wanted.",
-    "There was no rule that she could have broken.",
-    "That was the only one people used.",
-  ].forEach((text) => {
-    it(`finds "${text}"`, () => {
-      assert.ok(kindsIn(text).includes("past-cleft"));
-    });
-  });
-
-  [
-    "She knew the strongest proof is the one that's paid in blood.",
-    "That's the part that really gets me.",
-    "What I wanted was a plain answer.",
-    "The cat is the one in the box.",
-    'He said "that\'s what I thought."',
-    "The cat is the one in the box, and I loved it.",
-    "This is what I think, but I asked him first.",
-    "There was no time to waste.",
-  ].forEach((text) => {
-    it(`leaves "${text}" alone`, () => {
-      assert.ok(!kindsIn(text).includes("past-cleft"));
-    });
-  });
-});
-
-describe("tells: a run of clipped sentences", () => {
-  it("finds a longer run of short sentences with one of middling length in it", () => {
-    const text =
-      "They hide behind language. They make you feel small. They make you feel like you are missing something important. You are missing nothing. You are just looking at a canvas.";
-    assert.deepEqual(kindsIn(text), ["split-contrast", "staccato-run"]);
-  });
-
-  it("finds three in a row and reports the run once", () => {
-    const text =
-      "I looked at the blue. It was blue. I looked at the price. I walked away.";
-    assert.deepEqual(kindsIn(text), ["staccato-run"]);
-    assert.deepEqual(spansIn(text), [text.slice(0, -1)]);
-  });
-
-  [
-    "I looked at the blue. It was blue.",
-    "No. I agree. So why waste the time of a reader with these long descriptions?",
-    "I looked at it. Was it blue? I walked away. It rained.",
-    "1. Buy milk. 2. Buy eggs. 3. Go home.",
-    "I read the book last year. It took me four long months of evenings to finish. I liked it. The ending made me angry for a week afterwards.",
-  ].forEach((text) => {
-    it(`leaves "${text}" alone`, () => {
-      assert.deepEqual(kindsIn(text), []);
     });
   });
 });

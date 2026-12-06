@@ -16,6 +16,17 @@ Nor does routine history: git already records what changed and when.
 
 ## Log
 
+### 2026-12-06, eight patterns moved from rules to the rewrite style guide
+
+The owner moved eight patterns out of enlint: announcements ("Here's X:"),
+deny-then-assert pairs, circular reasons, clipped runs, verdict closers, reveal
+frames ("X is the one that..."), an unnamed "somebody" and named feelings.
+The owner decided they belong in the style guide that `@textoic/enlint-lsp`
+hands the rewrite model, not in the checker. Their detectors are deleted;
+git history keeps them if one comes back. `removedRuleIds` lists the old ids,
+and `replacedRuleIds` maps each to an empty list, so a saved config that names
+one loads without a problem report.
+
 ### 2026-12-06, "draft" is British English too
 
 `no-mixed-dialects` told en-GB writers to spell "draft" as "draught". British

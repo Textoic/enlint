@@ -1,12 +1,7 @@
 import type { ParsedToken } from "./types/index.js";
 
 export type StagingKind =
-  | "vague-actor"
-  | "named-feeling"
-  | "answered-question"
-  | "staged-example"
-  | "repeated-opener"
-  | "triad";
+  "answered-question" | "staged-example" | "repeated-opener" | "triad";
 
 export type StagingTell = { kind: StagingKind; start: number; end: number };
 
@@ -30,172 +25,6 @@ const marksOf = (tokens: ParsedToken[]) =>
   tokens.map(({ feats: { PunctType } }) => PunctType);
 
 const isQuoted = (tokens: ParsedToken[]) => marksOf(tokens).includes("Quot");
-
-const VAGUE_PEOPLE = new Set(["somebody", "someone"]);
-
-const isVaguePerson = (token: ParsedToken) =>
-  token.xpos === "NOUN" && VAGUE_PEOPLE.has(formOf(token));
-
-const nextWordAfter = (tokens: ParsedToken[], at: number) =>
-  tokens.slice(at + 1).find((token) => isWord(token) && token.xpos !== "ADV");
-
-const actsAsSubject = (tokens: ParsedToken[], at: number) =>
-  nextWordAfter(tokens, at)?.xpos === "VERB";
-
-const vagueActors = (tokens: ParsedToken[]): StagingTell[] =>
-  tokens
-    .filter(
-      (token, at) =>
-        isVaguePerson(token) && actsAsSubject(tokens, at) && !isQuoted(tokens),
-    )
-    .map((token) => spanOf("vague-actor", token, token));
-
-const EMOTIONS = new Set([
-  "admiration",
-  "affection",
-  "anger",
-  "anguish",
-  "annoyance",
-  "anxiety",
-  "apprehension",
-  "awe",
-  "betrayal",
-  "contentment",
-  "curiosity",
-  "defeat",
-  "despair",
-  "determination",
-  "disappointment",
-  "disgust",
-  "dread",
-  "elation",
-  "embarrassment",
-  "envy",
-  "euphoria",
-  "excitement",
-  "fear",
-  "frustration",
-  "fury",
-  "gratitude",
-  "grief",
-  "guilt",
-  "helplessness",
-  "hope",
-  "horror",
-  "humiliation",
-  "indignation",
-  "irritation",
-  "jealousy",
-  "joy",
-  "loneliness",
-  "longing",
-  "melancholy",
-  "nervousness",
-  "nostalgia",
-  "panic",
-  "pride",
-  "rage",
-  "regret",
-  "relief",
-  "resentment",
-  "resolve",
-  "sadness",
-  "satisfaction",
-  "shame",
-  "sorrow",
-  "tenderness",
-  "terror",
-  "triumph",
-  "unease",
-  "vindication",
-]);
-
-const SURGES = new Set([
-  "flicker",
-  "flood",
-  "jolt",
-  "knot",
-  "pang",
-  "ripple",
-  "rush",
-  "spark",
-  "stab",
-  "surge",
-  "swell",
-  "tide",
-  "twinge",
-  "wave",
-]);
-
-const SPREADING_VERBS = new Set([
-  "bloom",
-  "bubble",
-  "course",
-  "creep",
-  "curl",
-  "flood",
-  "prickle",
-  "rise",
-  "settle",
-  "spread",
-  "surge",
-  "tighten",
-  "twist",
-  "wash",
-  "well",
-]);
-
-const MODIFIERS = new Set(["ADJ", "ADV"]);
-
-const isEmotion = (token: ParsedToken | undefined) =>
-  token?.xpos === "NOUN" && EMOTIONS.has(wordOf(token));
-
-const emotionAfter = (words: ParsedToken[], at: number) =>
-  words.slice(at).find((token) => !MODIFIERS.has(token.xpos));
-
-const surgeOfFeeling = (words: ParsedToken[], at: number) => {
-  const surge = words[at];
-  const feeling = emotionAfter(words, at + 2);
-  return SURGES.has(wordOf(surge)) &&
-    formOf(words[at + 1] ?? surge) === "of" &&
-    isEmotion(feeling)
-    ? [spanOf("named-feeling", surge, feeling as ParsedToken)]
-    : [];
-};
-
-const spreadingFeeling = (words: ParsedToken[], at: number) => {
-  const feeling = words[at];
-  const verb = words[at + 1] as ParsedToken | undefined;
-  return isEmotion(feeling) &&
-    verb?.xpos === "VERB" &&
-    SPREADING_VERBS.has(wordOf(verb))
-    ? [spanOf("named-feeling", feeling, verb)]
-    : [];
-};
-
-const FELT_FILLERS = new Set(["ADJ", "ADV"]);
-
-const feltFeeling = (words: ParsedToken[], at: number) => {
-  const verb = words[at];
-  const feeling = words
-    .slice(at + 1)
-    .find((token) => !FELT_FILLERS.has(token.xpos));
-  return verb.xpos === "VERB" && wordOf(verb) === "feel" && isEmotion(feeling)
-    ? [spanOf("named-feeling", verb, feeling as ParsedToken)]
-    : [];
-};
-
-const FEELING_SHAPES = [surgeOfFeeling, spreadingFeeling, feltFeeling];
-
-const namedFeelings = (tokens: ParsedToken[]): StagingTell[] => {
-  const words = wordsOf(tokens);
-  const found = words.flatMap((_, at) =>
-    FEELING_SHAPES.flatMap((shape) => shape(words, at)),
-  );
-  return found.filter(
-    (tell, at) => !found.slice(0, at).some(({ end }) => end > tell.start),
-  );
-};
 
 const LONGEST_QUESTION = 6;
 
@@ -432,13 +261,7 @@ const triads = (tokens: ParsedToken[]): StagingTell[] =>
 const SENTENCE_DETECTORS: ((
   tokens: ParsedToken[],
   next: ParsedToken[] | undefined,
-) => StagingTell[])[] = [
-  vagueActors,
-  namedFeelings,
-  answeredQuestion,
-  stagedExample,
-  triads,
-];
+) => StagingTell[])[] = [answeredQuestion, stagedExample, triads];
 
 export default (sentences: ParsedToken[][]): StagingTell[] => [
   ...sentences.flatMap((tokens, at) =>

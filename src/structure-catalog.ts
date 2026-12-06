@@ -25,11 +25,6 @@ const tellTexts: Record<ReportedTell, TellText> = {
       { text: "There's one more effect, and it's the one I like best." },
     ],
   },
-  announcement: {
-    name: "Announcements",
-    summary: "“Here's X:” in place of the thing itself.",
-    examples: [{ text: "Here's the whole job, and it fits in an afternoon:" }],
-  },
   "which-tail": {
     name: "Commenting tails",
     summary: "A “, which…” tail that comments on its own sentence.",
@@ -60,28 +55,6 @@ const tellTexts: Record<ReportedTell, TellText> = {
       },
     ],
   },
-  "split-contrast": {
-    name: "Deny, then assert",
-    summary: "“Not X. It's Y” split over two sentences.",
-    examples: [
-      {
-        text: "It doesn't challenge anything. It just costs money.",
-        suggestion: "It costs money.",
-      },
-    ],
-  },
-  "reasoned-echo": {
-    name: "Circular reasons",
-    summary: "A reason that repeats the claim it supports.",
-    examples: [
-      { text: "You felt nothing because there was nothing there to feel." },
-    ],
-  },
-  "staccato-run": {
-    name: "Clipped runs",
-    summary: "Three or more clipped sentences in a row.",
-    examples: [{ text: "I looked at the blue. It was blue. I walked away." }],
-  },
   "parallel-pair": {
     name: "Slogan pairs",
     summary: "Two short sentences built on one mould.",
@@ -89,15 +62,6 @@ const tellTexts: Record<ReportedTell, TellText> = {
       {
         text: "A painter learns paint. A sculptor learns stone.",
         suggestion: "Painters and sculptors each learn a material.",
-      },
-    ],
-  },
-  "verdict-closer": {
-    name: "Verdict closers",
-    summary: "A paragraph that ends on a short, quotable verdict.",
-    examples: [
-      {
-        text: "You pick a number. You save it every month. You wait thirty years. That's the whole game.",
       },
     ],
   },
@@ -110,31 +74,6 @@ const tellTexts: Record<ReportedTell, TellText> = {
         suggestion: "She had no rules to break.",
       },
     ],
-  },
-  "past-cleft": {
-    name: "Reveal frames",
-    summary: "“X is the one that…” holding the point back for a reveal.",
-    examples: [
-      {
-        text: "The boring word is the one most people used.",
-        suggestion: "Most people used the boring word.",
-      },
-    ],
-  },
-  "vague-actor": {
-    name: "Unnamed somebody",
-    summary: "“Somebody” or “someone” in place of a named actor.",
-    examples: [
-      {
-        text: "Somebody decided the old rules were fine.",
-        suggestion: "The board decided the old rules were fine.",
-      },
-    ],
-  },
-  "named-feeling": {
-    name: "Named feelings",
-    summary: "Naming a feeling instead of showing it.",
-    examples: [{ text: "A wave of relief washed over her." }],
   },
   "answered-question": {
     name: "Self-answered questions",

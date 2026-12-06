@@ -63,16 +63,10 @@ model-written text. `off` means the preset does not run the rule.
 | [`no-unmarked-relatives`](docs/no-unmarked-relatives.md)         | structure | off   | info       | "The open-source pieces every product shares."                  |
 | `no-not-just-but`                                                | structure | off   | warn       | "It is not just a tool, but a way of life."                     |
 | `no-teasers`                                                     | structure | off   | warn       | "There's one more effect, and it's the one I like best."        |
-| `no-announcements`                                               | structure | off   | warn       | "Here's the whole job, and it fits in an afternoon:"            |
 | `no-which-tails`                                                 | structure | off   | warn       | "Prices doubled, which is the bit a page buries in a chart."    |
 | `no-can-cannot`                                                  | structure | off   | warn       | "The amount can be fixed later. The start date can't."          |
-| `no-split-contrasts`                                             | structure | off   | warn       | "It doesn't challenge anything. It just costs money."           |
-| `no-reasoned-echoes`                                             | structure | off   | warn       | "You felt nothing because there was nothing there to feel."     |
-| `no-staccato-runs`                                               | structure | off   | warn       | "I looked at the blue. It was blue. I walked away."             |
 | `no-parallel-pairs`                                              | structure | off   | warn       | "A painter learns paint. A sculptor learns stone."              |
-| `no-verdict-closers`                                             | structure | off   | warn       | A paragraph that ends on "That's the whole game."               |
 | `no-hindsight-closers`                                           | structure | off   | warn       | "…because she never had one to begin with."                     |
-| `no-past-clefts`                                                 | structure | off   | warn       | "The boring word is the one most people used."                  |
 | `no-answered-questions`                                          | structure | off   | warn       | "The result? Chaos."                                            |
 | `no-staged-examples`                                             | structure | off   | warn       | "Consider the humble spreadsheet."                              |
 | `no-repeated-openers`                                            | structure | off   | warn       | "Ask it for a plan. Ask it for a list. Ask it for a joke."      |
@@ -84,17 +78,20 @@ model-written text. `off` means the preset does not run the rule.
 | `no-similes`                                                     | words     | off   | info       | "targeted like a missile"                                       |
 | `no-special-punctuation`                                         | words     | info  | info       | Em dashes between two words                                     |
 | `no-precise-figures`                                             | words     | off   | warn       | "3.869 times 1.967, near 7.61"                                  |
-| `no-vague-actors`                                                | words     | off   | warn       | "Somebody decided the old rules were fine."                     |
-| `no-named-feelings`                                              | words     | off   | warn       | "A wave of relief washed over her."                             |
 
 `presetSeverities(preset)` and `presetSeverity(preset, id)` give these
 severities, `ruleDefaults` gives the group, and `configForPreset(preset)` turns
 a preset into a config. `defaults` is `configForPreset("human")`.
 
 Until 2026-12-06 the pattern rules from `no-not-just-but` to `no-triads`, plus
-`no-precise-figures`, `no-vague-actors` and `no-named-feelings`, were one rule,
-`no-bad-sentence-structures`. `replacedRuleIds` maps that old id to the rules
-that replaced it, so a product can still read an old config. Two of its
+`no-precise-figures`, were one rule, `no-bad-sentence-structures`.
+`replacedRuleIds` maps that old id to the rules that replaced it, so a product
+can still read an old config. Eight more patterns were rules for a day and now
+live only in the rewrite style guide of `@textoic/enlint-lsp`: announcements,
+deny-then-assert pairs, circular reasons, clipped runs, verdict closers, reveal
+frames, an unnamed "somebody" and named feelings. `removedRuleIds` lists their
+old ids, and `replacedRuleIds` maps each one to no rule, so a config that names
+one still loads. Two of its
 patterns were dropped as noise rather than split: ", and" hanging a second
 clause, and "X is Y". Its tagline pattern became `no-unmarked-relatives`.
 

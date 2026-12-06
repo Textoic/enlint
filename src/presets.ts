@@ -42,30 +42,34 @@ export const ruleDefaults: Record<ErrorId, Defaults> = {
   [ErrorId.NO_UNMARKED_RELATIVES]: forAiOnly("structure", "info"),
   [ErrorId.NO_NOT_JUST_BUT]: forAiOnly("structure", "warn"),
   [ErrorId.NO_TEASERS]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_ANNOUNCEMENTS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_WHICH_TAILS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_PRECISE_FIGURES]: forAiOnly("words", "warn"),
   [ErrorId.NO_CAN_CANNOT]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_SPLIT_CONTRASTS]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_REASONED_ECHOES]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_STACCATO_RUNS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_PARALLEL_PAIRS]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_VERDICT_CLOSERS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_HINDSIGHT_CLOSERS]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_PAST_CLEFTS]: forAiOnly("structure", "warn"),
-  [ErrorId.NO_VAGUE_ACTORS]: forAiOnly("words", "warn"),
-  [ErrorId.NO_NAMED_FEELINGS]: forAiOnly("words", "warn"),
   [ErrorId.NO_ANSWERED_QUESTIONS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_STAGED_EXAMPLES]: forAiOnly("structure", "warn"),
   [ErrorId.NO_REPEATED_OPENERS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_TRIADS]: forAiOnly("structure", "warn"),
 };
 
+export const removedRuleIds = [
+  "no-announcements",
+  "no-split-contrasts",
+  "no-reasoned-echoes",
+  "no-staccato-runs",
+  "no-verdict-closers",
+  "no-past-clefts",
+  "no-vague-actors",
+  "no-named-feelings",
+];
+
 export const replacedRuleIds: Record<string, ErrorId[]> = {
   "no-bad-sentence-structures": [
     ErrorId.NO_NOT_JUST_BUT,
     ...Object.values(tellRuleIds),
   ],
+  ...Object.fromEntries(removedRuleIds.map((id) => [id, []])),
 };
 
 export const presetSeverity = (preset: PresetName, id: ErrorId): Severity =>

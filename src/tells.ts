@@ -3,18 +3,12 @@ import type { ParsedToken } from "./types/index.js";
 
 export type TellKind =
   | "teaser"
-  | "announcement"
   | "which-tail"
   | "precise-figure"
   | "beat-comparison"
   | "can-cannot"
-  | "split-contrast"
-  | "reasoned-echo"
-  | "staccato-run"
   | "parallel-pair"
-  | "verdict-closer"
   | "hindsight-closer"
-  | "past-cleft"
   | StagingKind;
 
 export type Tell = { kind: TellKind; start: number; end: number };
@@ -42,9 +36,6 @@ const wholeSentence = (kind: TellKind, tokens: ParsedToken[]): Tell[] => {
 const punctuationOf = (tokens: ParsedToken[]) =>
   tokens.map(({ feats: { PunctType } }) => PunctType);
 
-const isCommonNoun = ({ xpos, feats }: ParsedToken) =>
-  xpos === "NOUN" && feats.PronType == null;
-
 const textOf = (tokens: ParsedToken[]) =>
   tokens
     .filter(isWord)
@@ -65,14 +56,6 @@ const teaser = (tokens: ParsedToken[]): Tell[] => {
     ? wholeSentence("teaser", tokens)
     : [];
 };
-
-const OPENS_ANNOUNCEMENT = /^here(?:['’]s| is| are)\b/u;
-
-const announcement = (tokens: ParsedToken[]): Tell[] =>
-  OPENS_ANNOUNCEMENT.test(textOf(tokens)) &&
-  punctuationOf(tokens).includes("Colo")
-    ? wholeSentence("announcement", tokens)
-    : [];
 
 const LINKS = new Set(["is", "was", "'s", "’s"]);
 
@@ -406,207 +389,13 @@ const pairedAbilities = (
   return isAnswered && first && last ? [spanOf("can-cannot", first, last)] : [];
 };
 
-const isBe = (token: ParsedToken) =>
-  token.xpos === "VERB" && wordOf(token) === "be";
-
-const isPresentParticiple = ({ feats: { VerbForm, Tense } }: ParsedToken) =>
-  VerbForm === "Part" && Tense === "Pres";
-
-const isFinite = (token: ParsedToken) =>
-  token.xpos === "VERB" && !isPresentParticiple(token);
-
-const RESTRICTORS = new Set(["just", "only", "simply", "merely"]);
-
-const RESTRICTOR_REACH = 4;
-
-const SHORT_ANSWER = 12;
-
-const SHORTEST_DENIAL = 3;
-
 const wordsOf = (tokens: ParsedToken[]) => tokens.filter(isWord);
 
 const isPointer = ({ xpos, feats: { PronType } }: ParsedToken) =>
   xpos === "NOUN" && (PronType === "Prs" || PronType === "Dem");
 
-const opensOnTheSameSubject = (tokens: ParsedToken[], next: ParsedToken[]) => {
-  const [first] = wordsOf(tokens);
-  const [second] = wordsOf(next);
-  return (
-    first.xpos === "NOUN" &&
-    formOf(first) === formOf(second) &&
-    wordsOf(next).length <= SHORT_ANSWER
-  );
-};
-
-const restrictsEarly = (next: ParsedToken[]) =>
-  wordsOf(next)
-    .slice(0, RESTRICTOR_REACH)
-    .some((token) => RESTRICTORS.has(formOf(token)));
-
-const NOBODIES = new Set(["nobody", "no-one", "noone"]);
-
-const isDenier = (token: ParsedToken) =>
-  isNegator(token) || NOBODIES.has(formOf(token));
-
-const affirms = (next: ParsedToken[]) => !next.some(isDenier);
-
-const restatesWithBe = (next: ParsedToken[]) => {
-  const [subject, verb] = wordsOf(next) as (ParsedToken | undefined)[];
-  return (
-    subject != null &&
-    verb != null &&
-    isPointer(subject) &&
-    wordOf(verb) === "be"
-  );
-};
-
-const deniesWithBe = (tokens: ParsedToken[]) =>
-  tokens.some(
-    (token) =>
-      token.lemma === "not" &&
-      token.id > 0 &&
-      wordOf(tokens[token.id - 1]) === "be",
-  );
-
-const repeatsAfterNot = (tokens: ParsedToken[], next: ParsedToken[]) => {
-  const [not, repeated] = wordsOf(tokens) as (ParsedToken | undefined)[];
-  const [answer] = wordsOf(next);
-  return (
-    not != null &&
-    repeated != null &&
-    formOf(not) === "not" &&
-    formOf(repeated) === formOf(answer)
-  );
-};
-
-const THINGS_POINTED_AT = new Set([
-  "it",
-  "they",
-  "that",
-  "this",
-  "these",
-  "those",
-]);
-
-const PERSONS = new Set(["i", "we", "you", "he", "she"]);
-
-const isAboutAThing = (tokens: ParsedToken[]) =>
-  !PERSONS.has(formOf(wordsOf(tokens)[0]));
-
-const deniesAnAction = (tokens: ParsedToken[]) =>
-  isAboutAThing(tokens) &&
-  tokens.some(
-    (token) =>
-      token.lemma === "not" &&
-      token.id > 0 &&
-      wordOf(tokens[token.id - 1]) === "do",
-  );
-
-const pointsBackAndActs = (next: ParsedToken[]) => {
-  const [subject, verb] = wordsOf(next) as (ParsedToken | undefined)[];
-  return (
-    subject != null &&
-    verb != null &&
-    THINGS_POINTED_AT.has(formOf(subject)) &&
-    isFinite(verb) &&
-    !isHelper(verb) &&
-    wordOf(verb) !== "be" &&
-    wordsOf(next).length <= SHORT_ANSWER &&
-    !next.some((token) => token.lemma === "not")
-  );
-};
-
-const EMPTY_VERBS = new Set(["be", "have", "do", "get", "make", "go"]);
-
-const SHORTEST_ECHO = 4;
-
-const isFullVerb = (token: ParsedToken) =>
-  token.xpos === "VERB" &&
-  token.feats.Mood == null &&
-  !EMPTY_VERBS.has(wordOf(token)) &&
-  wordOf(token).length >= SHORTEST_ECHO;
-
-const firstFullVerb = (tokens: ParsedToken[]) => tokens.find(isFullVerb);
-
-const deniedVerbOf = (tokens: ParsedToken[]) => {
-  const denial = tokens.findIndex(isDenier);
-  return denial < 0 ? undefined : firstFullVerb(tokens.slice(denial + 1));
-};
-
-const repeatsTheVerb = (tokens: ParsedToken[], next: ParsedToken[]) => {
-  const denied = deniedVerbOf(tokens);
-  const answered = firstFullVerb(next);
-  return (
-    denied != null &&
-    answered != null &&
-    wordOf(denied) === wordOf(answered) &&
-    wordsOf(next).length <= SHORT_ANSWER &&
-    !next.some(isDenier)
-  );
-};
-
-const answersPlainly = (tokens: ParsedToken[], next: ParsedToken[]) =>
-  repeatsTheVerb(tokens, next) ||
-  (deniesAnAction(tokens) && pointsBackAndActs(next)) ||
-  (affirms(next) &&
-    ((deniesWithBe(tokens) && restatesWithBe(next)) ||
-      opensOnTheSameSubject(tokens, next)));
-
-const answersADenial = (tokens: ParsedToken[], next: ParsedToken[]) =>
-  restrictsEarly(next) ||
-  repeatsAfterNot(tokens, next) ||
-  answersPlainly(tokens, next);
-
 const isUnspoken = (tokens: ParsedToken[], next: ParsedToken[]) =>
   runsOn(tokens, next) && !isSpoken(tokens) && !isSpoken(next);
-
-const answersSomeDenial = (tokens: ParsedToken[], next: ParsedToken[]) =>
-  (tokens.some(isNegator) && answersADenial(tokens, next)) ||
-  repeatsTheVerb(tokens, next);
-
-const deniesThenAsserts = (tokens: ParsedToken[], next: ParsedToken[]) =>
-  wordsOf(tokens).length >= SHORTEST_DENIAL &&
-  isUnspoken(tokens, next) &&
-  answersSomeDenial(tokens, next);
-
-const splitContrasts = (
-  tokens: ParsedToken[],
-  next: ParsedToken[] | undefined,
-): Tell[] => {
-  const first = tokens.find(isWord);
-  const last = next && lastWord(next);
-  return next && first && last && deniesThenAsserts(tokens, next)
-    ? [spanOf("split-contrast", first, last)]
-    : [];
-};
-
-const ABSENCES = new Set(["nothing", "anything", "none"]);
-
-const echoKeyOf = (token: ParsedToken) => {
-  if (ABSENCES.has(formOf(token))) {
-    return "nothing";
-  }
-
-  return isFullVerb(token) ? wordOf(token) : undefined;
-};
-
-const keysOf = (tokens: ParsedToken[]) =>
-  new Set(tokens.map(echoKeyOf).filter((key) => key != null));
-
-const reasonedEchoes = (tokens: ParsedToken[]): Tell[] => {
-  const because = tokens.find(
-    (token) => token.id > 0 && formOf(token) === "because",
-  );
-  if (because == null) {
-    return [];
-  }
-
-  const claimed = keysOf(tokens.slice(0, because.id));
-  const echoes = [...keysOf(tokens.slice(because.id + 1))].some((key) =>
-    claimed.has(key),
-  );
-  return echoes ? wholeSentence("reasoned-echo", tokens) : [];
-};
 
 const HINDSIGHT_CLOSER = /\b(?:to (?:begin|start) with|in the first place)$/u;
 
@@ -618,83 +407,6 @@ const hindsightClosers = (tokens: ParsedToken[]): Tell[] =>
   tokens.some(isPastForm) &&
   HINDSIGHT_CLOSER.test(textOf(tokens))
     ? wholeSentence("hindsight-closer", tokens)
-    : [];
-
-const CLEFT_NOUNS = new Set(["one", "ones", "thing", "things", "part", "bit"]);
-
-const CLEFT_PICKS = new Set(["only", "first", "last", "same", "real"]);
-
-const RELATIVE_OPENERS = new Set(["that", "which", "who"]);
-
-const CLAUSE_JOINERS = new Set([
-  "and",
-  "but",
-  "or",
-  "so",
-  "because",
-  "while",
-  "though",
-  "although",
-]);
-
-const endsTheClause = (token: ParsedToken) =>
-  token.xpos === "PUNCT" || CLAUSE_JOINERS.has(formOf(token));
-
-const clauseAfter = (tokens: ParsedToken[], at: number) => {
-  const rest = tokens.slice(at + 1);
-  const start = rest.findIndex((token) => !isAdverb(token));
-  const clause = start === -1 ? [] : rest.slice(start);
-  const stop = clause.findIndex(endsTheClause);
-  return stop === -1 ? clause : clause.slice(0, stop);
-};
-
-const pickedNounAt = (clause: ParsedToken[]) => {
-  const at = clause[1] != null && CLEFT_PICKS.has(formOf(clause[1])) ? 2 : 1;
-  return clause[at] != null && CLEFT_NOUNS.has(formOf(clause[at]))
-    ? at + 1
-    : -1;
-};
-
-const deniedNounAt = (clause: ParsedToken[]) =>
-  isCommonNoun(clause[1] ?? clause[0]) &&
-  RELATIVE_OPENERS.has(formOf(clause[2] ?? clause[0]))
-    ? 3
-    : -1;
-
-const cleftBodyAt = (clause: ParsedToken[], afterThere: boolean) => {
-  const opener = formOf(clause[0] ?? ({ form: "" } as ParsedToken));
-  if (opener === "what") {
-    return 1;
-  }
-
-  if (opener === "the") {
-    return pickedNounAt(clause);
-  }
-
-  return opener === "no" && afterThere ? deniedNounAt(clause) : -1;
-};
-
-const tellsAPastAct = (body: ParsedToken[]) =>
-  body.some(
-    (token, step) =>
-      isPastForm(token) &&
-      wordOf(token) !== "be" &&
-      (step === 0 || !isBe(body[step - 1])),
-  );
-
-const cleftAt = (tokens: ParsedToken[], at: number) => {
-  if (at === 0 || !isBe(tokens[at])) {
-    return false;
-  }
-
-  const clause = clauseAfter(tokens, at);
-  const body = cleftBodyAt(clause, formOf(tokens[at - 1]) === "there");
-  return body > 0 && tellsAPastAct(clause.slice(body));
-};
-
-const pastClefts = (tokens: ParsedToken[]): Tell[] =>
-  !isSpoken(tokens) && tokens.some((_, at) => cleftAt(tokens, at))
-    ? wholeSentence("past-cleft", tokens)
     : [];
 
 const SHORTEST_TWIN = 3;
@@ -759,155 +471,18 @@ const DETECTORS: ((
   next: ParsedToken[] | undefined,
 ) => Tell[])[] = [
   teaser,
-  announcement,
   whichTail,
   preciseFigures,
   beatComparisons,
   splitAbilities,
   pairedAbilities,
-  splitContrasts,
-  reasonedEchoes,
   hindsightClosers,
-  pastClefts,
   parallelPairs,
 ];
-
-const CLIPPED = 6;
-
-const STACCATO_RUN = 3;
-
-const SHORTISH = 11;
-
-const CHOPPY_RUN = 4;
-
-const CHOPPY_MEAN = 6.5;
-
-const isListed = (tokens: ParsedToken[]) => /^\d/u.test(tokens[0]?.form ?? "");
-
-const isUnder =
-  (limit: number) =>
-  (tokens: ParsedToken[]): boolean =>
-    wordsOf(tokens).length <= limit && !isSpoken(tokens) && !isListed(tokens);
-
-type Fits = (tokens: ParsedToken[]) => boolean;
-
-const runFrom = (sentences: ParsedToken[][], at: number, fits: Fits) => {
-  let length = 0;
-  while (
-    at + length < sentences.length &&
-    fits(sentences[at + length]) &&
-    (length === 0 || runsOn(sentences[at + length - 1], sentences[at + length]))
-  ) {
-    length += 1;
-  }
-
-  return sentences.slice(at, at + length);
-};
-
-const meanWords = (run: ParsedToken[][]) =>
-  run.reduce((total, tokens) => total + wordsOf(tokens).length, 0) /
-  Math.max(run.length, 1);
-
-const staccatoFrom = (sentences: ParsedToken[][], at: number) => {
-  const clipped = runFrom(sentences, at, isUnder(CLIPPED));
-  const choppy = runFrom(sentences, at, isUnder(SHORTISH));
-  const isChoppy =
-    choppy.length >= CHOPPY_RUN && meanWords(choppy) <= CHOPPY_MEAN;
-  if (isChoppy) {
-    return choppy;
-  }
-
-  return clipped.length >= STACCATO_RUN ? clipped : [];
-};
-
-const staccatoRuns = (sentences: ParsedToken[][]): Tell[] => {
-  const found: Tell[] = [];
-  let at = 0;
-  while (at < sentences.length) {
-    const run = staccatoFrom(sentences, at);
-    const first = run[0]?.find(isWord);
-    const last = lastWord(run[run.length - 1] ?? []);
-    if (first && last) {
-      found.push(spanOf("staccato-run", first, last));
-    }
-
-    at += Math.max(run.length, 1);
-  }
-
-  return found;
-};
-
-const paragraphsOf = (sentences: ParsedToken[][]) =>
-  sentences.reduce<ParsedToken[][][]>((paragraphs, tokens, at) => {
-    const current = paragraphs[paragraphs.length - 1] as
-      ParsedToken[][] | undefined;
-    if (current != null && at > 0 && runsOn(sentences[at - 1], tokens)) {
-      current.push(tokens);
-      return paragraphs;
-    }
-
-    return [...paragraphs, [tokens]];
-  }, []);
-
-const SHORTEST_BUILD_UP = 3;
-
-const LONGEST_VERDICT = 8;
-
-const SHORTEST_VERDICT = 2;
-
-const PRESENT_BE = new Set([
-  "is",
-  "are",
-  "'s",
-  "'re",
-  "’s",
-  "’re",
-  "isn",
-  "aren",
-]);
-
-const isPresentBe = (token: ParsedToken) =>
-  token.xpos === "VERB" &&
-  wordOf(token) === "be" &&
-  PRESENT_BE.has(formOf(token));
-
-const isNoOtherVerb = (token: ParsedToken) =>
-  token.xpos !== "VERB" || wordOf(token) === "be";
-
-const SUMMING_SUBJECTS = new Set([
-  "that",
-  "this",
-  "it",
-  "these",
-  "those",
-  "everything",
-  "nothing",
-]);
-
-const sumsUp = (tokens: ParsedToken[]) =>
-  SUMMING_SUBJECTS.has(formOf(wordsOf(tokens)[0]));
-
-const isVerdict = (tokens: ParsedToken[]) =>
-  sumsUp(tokens) &&
-  wordsOf(tokens).length >= SHORTEST_VERDICT &&
-  wordsOf(tokens).length <= LONGEST_VERDICT &&
-  !isSpoken(tokens) &&
-  !isListed(tokens) &&
-  tokens.some(isPresentBe) &&
-  tokens.every(isNoOtherVerb);
-
-const verdictClosers = (sentences: ParsedToken[][]): Tell[] =>
-  paragraphsOf(sentences)
-    .filter((paragraph) => paragraph.length >= SHORTEST_BUILD_UP)
-    .map((paragraph) => paragraph[paragraph.length - 1])
-    .filter(isVerdict)
-    .flatMap((tokens) => wholeSentence("verdict-closer", tokens));
 
 export default (sentences: ParsedToken[][]): Tell[] => [
   ...sentences.flatMap((tokens, at) =>
     DETECTORS.flatMap((detector) => detector(tokens, sentences[at + 1])),
   ),
-  ...staccatoRuns(sentences),
-  ...verdictClosers(sentences),
   ...stagingTells(sentences),
 ];

@@ -7,6 +7,7 @@ import lint, {
   ErrorId,
   preferredDialect,
   presetSeverity,
+  removedRuleIds,
   replacedRuleIds,
   ruleDefaults,
 } from "../src/index.js";
@@ -50,9 +51,16 @@ describe("presets", () => {
 
   it("splits the old sentence-structure rule into one rule per pattern", () => {
     const split = replacedRuleIds["no-bad-sentence-structures"];
-    assert.equal(split.length, 19);
+    assert.equal(split.length, 11);
     split.forEach((id) => {
       assert.ok(Object.values(ErrorId).includes(id), id);
+    });
+  });
+
+  it("maps each rule moved to the style guide to no rule", () => {
+    removedRuleIds.forEach((id) => {
+      assert.deepEqual(replacedRuleIds[id], [], id);
+      assert.ok(!Object.values<string>(ErrorId).includes(id), id);
     });
   });
 

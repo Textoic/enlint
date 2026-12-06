@@ -47,6 +47,7 @@ import {
   presetNames,
   presetSeverities,
   presetSeverity,
+  removedRuleIds,
   replacedRuleIds,
   ruleDefaults,
   type PresetName,
@@ -74,6 +75,7 @@ export {
   presetNames,
   presetSeverities,
   presetSeverity,
+  removedRuleIds,
   replacedRuleIds,
   ruleDefaults,
 };
