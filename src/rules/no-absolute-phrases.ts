@@ -30,6 +30,11 @@ const coordinators = ["and", "but", "or", "nor", "so", "yet"];
 const isCoordinator = ({ lemma, form }: ParsedToken) =>
   coordinators.includes(lemma ?? form.toLowerCase());
 
+const absolutePhraseOpeners = ["with", "without"];
+
+const opensAnAbsolutePhrase = ({ lemma, form }: ParsedToken) =>
+  absolutePhraseOpeners.includes(lemma ?? form.toLowerCase());
+
 const hasLeadingSubordinator = (
   entities: ParsedToken[],
   participle: ParsedToken,
@@ -39,7 +44,8 @@ const hasLeadingSubordinator = (
     return (
       marker.xpos === "MARK" &&
       child < participle.id &&
-      marker.misc.children.length === 0
+      marker.misc.children.length === 0 &&
+      !opensAnAbsolutePhrase(marker)
     );
   });
 

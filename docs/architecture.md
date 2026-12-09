@@ -14,7 +14,62 @@ the log. Date each one. Keep each entry to a single finding.
 "this function converts X to Y", the function is misnamed. Fix the name instead.
 Nor does routine history: git already records what changed and when.
 
+## 2026-12-09, intensified participles: the rule looks the word up by its form
+
+"She was very tired" was never flagged, for two reasons. artisan tagged
+"tired" VERB (fixed there: a word after "very" or "extremely" that can be an
+adjective is one). And the rule looked the head up by lemma, and the lemma of
+"tired" is "tire", while the dictionary keys participles by their own form.
+`dictionaryKeyOf` now tries the lowercased form first, then the lemma, and the
+case key is whichever matched. That brought 12 of the 16 hidden intensifier
+cases back with checked examples. Still hidden: "fine-looking",
+"good-looking", "hurt" and "upset", where the generator found no sentence the
+rule flags; the cause is not yet traced.
+
+The 97 hidden antonym cases are mostly past participles after "not" ("not
+prepared", "not expected"), which can be passives, plus "-ly" adverbs ("not
+carelessly"). Whether the rule should flag those is a design choice, left for
+the owner. `npm run case-examples -- --rule=<id>` now regenerates one rule.
+
 ## Log
+
+### 2026-12-09, every rule example is checked against the real rule
+
+The catalog's examples moved out of `catalog.ts` and `structure-catalog.ts`
+into `src/rule-examples.ts`, as pairs of a flagged text and a fixed text.
+`test/rules/catalog-examples.test.ts` checks every rule has at least three,
+that its own rule flags each text, and that the fixed text has no issues at all
+under the `ai` preset. Writing them showed which shapes the tell rules miss.
+These were swapped for shapes that are caught, and are recorded here so nobody
+mistakes them for covered:
+
+- triads of adjectives: "honest, thoughtful, and kind", "quick, simple, and
+  affordable"
+- "not only faster, but also cheaper" and "not just faster, but cheaper"
+- teasers: "There's a second reason, and it's the one that matters most",
+  "Here's the part nobody talks about"
+- precise figures: "1,284 units at 12.49 each"
+- "A model can draft the email. It can't send it."
+- parallel pairs: "The old plan cost money. The new plan costs time.",
+  "Cats ignore rules. Dogs follow them."
+- answered questions: "The catch? It only works offline."
+- staged examples: "Take the humble paperclip."
+
+The case-level entries (`no-explained-antonyms`, `no-explained-intensifiers`)
+get their examples from `examples/case-examples.json`, written by
+`npm run case-examples` with a local Ollama model and verified the same way.
+An entry with no verified example is hidden on the website rather than shown
+with an example the rule does not flag.
+
+### 2026-12-09, absolute phrases after "with" and "without"
+
+"With her heart pounding against her chest, she could not say how she felt"
+was not flagged. Two causes: the default `human` preset turns
+`no-absolute-phrases` off, and the parser read "pounding" as a relative on
+"heart". The parse is fixed in artisan (its `docs/grammar.md`, "An absolute
+phrase"). The rule's `hasLeadingSubordinator` treated "With" as a
+subordinator that makes the phrase an ordinary adverbial; it now ignores
+"with" and "without".
 
 ### 2026-12-06, a passive whose agent carries a clause or a time phrase gets no rewrite
 

@@ -1,0 +1,3809 @@
+{
+  "no-explained-antonyms": {
+    "able": [],
+    "abridged": [],
+    "absent": [
+      {
+        "text": "He wasn't absent from the meeting.",
+        "fixed": "He was present from the meeting."
+      },
+      {
+        "text": "The dog is not absent now.",
+        "fixed": "The dog is present now."
+      }
+    ],
+    "abundant": [
+      {
+        "text": "The local supply of fresh water is not abundant.",
+        "fixed": "The local supply of fresh water is scarce."
+      },
+      {
+        "text": "Historians note that evidence for the treaty is not abundant.",
+        "fixed": "Historians note that evidence for the treaty is scarce."
+      }
+    ],
+    "accept": [
+      {
+        "text": "She did not accept his apology.",
+        "fixed": "She refused his apology."
+      },
+      {
+        "text": "They did not accept the apology.",
+        "fixed": "They refused the apology."
+      }
+    ],
+    "acceptable": [
+      {
+        "text": "The delay is not acceptable.",
+        "fixed": "The delay is unacceptable."
+      },
+      {
+        "text": "This behavior is not acceptable.",
+        "fixed": "This behavior is unacceptable."
+      }
+    ],
+    "acceptably": [
+      {
+        "text": "The software failed to run not acceptably on older laptops.",
+        "fixed": "The software failed to run unacceptably on older laptops."
+      },
+      {
+        "text": "Our results are not acceptably accurate.",
+        "fixed": "Our results are unacceptably accurate."
+      }
+    ],
+    "accessible": [
+      {
+        "text": "The back entrance is not accessible.",
+        "fixed": "The back entrance is inaccessible."
+      },
+      {
+        "text": "Her notes were not accessible online.",
+        "fixed": "Her notes were inaccessible online."
+      }
+    ],
+    "accidentally": [],
+    "accurate": [
+      {
+        "text": "The weather forecast proved not accurate for the weekend.",
+        "fixed": "The weather forecast proved inaccurate for the weekend."
+      },
+      {
+        "text": "Her memory of the event is not accurate.",
+        "fixed": "Her memory of the event is inaccurate."
+      }
+    ],
+    "accustomed": [],
+    "addicted": [],
+    "addictive": [
+      {
+        "text": "The new puzzle game isn't addictive.",
+        "fixed": "The new puzzle game is nonaddictive."
+      },
+      {
+        "text": "Her tea habit is not addictive.",
+        "fixed": "Her tea habit is nonaddictive."
+      }
+    ],
+    "adequate": [
+      {
+        "text": "The budget isn't adequate for the project.",
+        "fixed": "The budget is inadequate for the project."
+      },
+      {
+        "text": "Storage space is not adequate for the files.",
+        "fixed": "Storage space is inadequate for the files."
+      }
+    ],
+    "adhesive": [
+      {
+        "text": "The tape isn't adhesive after being exposed to water.",
+        "fixed": "The tape is nonadhesive after being exposed to water."
+      },
+      {
+        "text": "This label is not adhesive; you must apply it with a pen.",
+        "fixed": "This label is nonadhesive; you must apply it with a pen."
+      }
+    ],
+    "admissible": [
+      {
+        "text": "The judge ruled the evidence was not admissible in court.",
+        "fixed": "The judge ruled the evidence was inadmissible in court."
+      },
+      {
+        "text": "Our witness's testimony is not admissible due to hearsay.",
+        "fixed": "Our witness's testimony is inadmissible due to hearsay."
+      }
+    ],
+    "advantageous": [
+      {
+        "text": "The merger was not advantageous for shareholders.",
+        "fixed": "The merger was disadvantageous for shareholders."
+      },
+      {
+        "text": "Early adoption isn't advantageous without infrastructure.",
+        "fixed": "Early adoption is disadvantageous without infrastructure."
+      }
+    ],
+    "affected": [],
+    "agree": [
+      {
+        "text": "The committee did not agree on the budget.",
+        "fixed": "The committee disagreed on the budget."
+      },
+      {
+        "text": "They didn't agree to the terms.",
+        "fixed": "They disagreed to the terms."
+      }
+    ],
+    "agreeable": [
+      {
+        "text": "The weather was not agreeable for the picnic.",
+        "fixed": "The weather was disagreeable for the picnic."
+      },
+      {
+        "text": "She found the tone not agreeable.",
+        "fixed": "She found the tone disagreeable."
+      }
+    ],
+    "alterable": [
+      {
+        "text": "The contract terms are not alterable.",
+        "fixed": "The contract terms are unalterable."
+      },
+      {
+        "text": "He realized the data isn't alterable.",
+        "fixed": "He realized the data is unalterable."
+      }
+    ],
+    "amateur": [
+      {
+        "text": "He did not amateur the complex negotiation.",
+        "fixed": "He did professional the complex negotiation."
+      },
+      {
+        "text": "The reviewer noted that the performance was not amateur.",
+        "fixed": "The reviewer noted that the performance was professional."
+      }
+    ],
+    "ambiguous": [
+      {
+        "text": "The contract terms are not ambiguous.",
+        "fixed": "The contract terms are unambiguous."
+      },
+      {
+        "text": "His instructions were not ambiguous.",
+        "fixed": "His instructions were unambiguous."
+      }
+    ],
+    "ambitious": [
+      {
+        "text": "The new strategy feels not ambitious enough.",
+        "fixed": "The new strategy feels unambitious enough."
+      },
+      {
+        "text": "He is not ambitious about his career.",
+        "fixed": "He is unambitious about his career."
+      }
+    ],
+    "appropriate": [
+      {
+        "text": "The manager felt the joke was not appropriate.",
+        "fixed": "The manager felt the joke was inappropriate."
+      },
+      {
+        "text": "Critics argued the tone was simply not appropriate.",
+        "fixed": "Critics argued the tone was simply inappropriate."
+      }
+    ],
+    "approve": [
+      {
+        "text": "The board did not approve the budget.",
+        "fixed": "The board disapproved the budget."
+      },
+      {
+        "text": "Parents often do not approve of late curfews.",
+        "fixed": "Parents often disapprove of late curfews."
+      }
+    ],
+    "artificial": [
+      {
+        "text": "The flavor isn’t artificial.",
+        "fixed": "The flavor is natural."
+      },
+      {
+        "text": "That paint did not artificial the finish.",
+        "fixed": "That paint did natural the finish."
+      }
+    ],
+    "asleep": [
+      {
+        "text": "I am not asleep in this chair.",
+        "fixed": "I am awake in this chair."
+      },
+      {
+        "text": "The cat was not asleep.",
+        "fixed": "The cat was awake."
+      }
+    ],
+    "attractive": [
+      {
+        "text": "The interface is not attractive enough to retain users.",
+        "fixed": "The interface is repulsive enough to retain users."
+      },
+      {
+        "text": "These options are not attractive to investors.",
+        "fixed": "These options are repulsive to investors."
+      }
+    ],
+    "available": [
+      {
+        "text": "The new model isn't available yet.",
+        "fixed": "The new model is unavailable yet."
+      },
+      {
+        "text": "He said the slot was not available.",
+        "fixed": "He said the slot was unavailable."
+      }
+    ],
+    "bad": [
+      {
+        "text": "The weather isn’t bad today.",
+        "fixed": "The weather is good today."
+      },
+      {
+        "text": "She did not bad on the test.",
+        "fixed": "She did good on the test."
+      }
+    ],
+    "balanced": [],
+    "beautiful": [
+      {
+        "text": "The view wasn't beautiful.",
+        "fixed": "The view was ugly."
+      },
+      {
+        "text": "Her dress is not beautiful.",
+        "fixed": "Her dress is ugly."
+      }
+    ],
+    "benign": [
+      {
+        "text": "The tumor proved not benign upon biopsy.",
+        "fixed": "The tumor proved malign upon biopsy."
+      },
+      {
+        "text": "Her silence is not benign but threatening.",
+        "fixed": "Her silence is malign but threatening."
+      }
+    ],
+    "boundless": [
+      {
+        "text": "The budget is not boundless.",
+        "fixed": "The budget is limited."
+      },
+      {
+        "text": "Her patience was not boundless.",
+        "fixed": "Her patience was limited."
+      }
+    ],
+    "brave": [
+      {
+        "text": "The cat was not brave enough to cross the yard.",
+        "fixed": "The cat was cowardly enough to cross the yard."
+      },
+      {
+        "text": "She remains not brave about public speaking.",
+        "fixed": "She remains cowardly about public speaking."
+      }
+    ],
+    "broad": [
+      {
+        "text": "The debate wasn't broad enough to cover rural issues.",
+        "fixed": "The debate was narrow enough to cover rural issues."
+      },
+      {
+        "text": "Her perspective is not broad, but highly specific.",
+        "fixed": "Her perspective is narrow, but highly specific."
+      }
+    ],
+    "busy": [
+      {
+        "text": "The shop is not busy today.",
+        "fixed": "The shop is idle today."
+      },
+      {
+        "text": "He was not busy with the report.",
+        "fixed": "He was idle with the report."
+      }
+    ],
+    "capable": [
+      {
+        "text": "The engine isn't capable of such high speeds.",
+        "fixed": "The engine is incapable of such high speeds."
+      },
+      {
+        "text": "She is not capable of handling the stress.",
+        "fixed": "She is incapable of handling the stress."
+      }
+    ],
+    "careful": [
+      {
+        "text": "The driver was not careful with the brakes.",
+        "fixed": "The driver was careless with the brakes."
+      },
+      {
+        "text": "She isn't careful about sharing passwords.",
+        "fixed": "She is careless about sharing passwords."
+      }
+    ],
+    "carelessly": [],
+    "cease": [
+      {
+        "text": "Please do not cease your efforts.",
+        "fixed": "Please continue your efforts."
+      },
+      {
+        "text": "The rain did not cease until dawn.",
+        "fixed": "The rain continued until dawn."
+      }
+    ],
+    "certain": [
+      {
+        "text": "She isn't certain about the meeting time.",
+        "fixed": "She is uncertain about the meeting time."
+      },
+      {
+        "text": "We did not certain of the outcome.",
+        "fixed": "We did uncertain of the outcome."
+      }
+    ],
+    "chalant": [
+      {
+        "text": "The hotel was not chalant.",
+        "fixed": "The hotel was nonchalant."
+      },
+      {
+        "text": "She did not chalant at the party.",
+        "fixed": "She did nonchalant at the party."
+      }
+    ],
+    "changeable": [
+      {
+        "text": "The terms of the contract are not changeable.",
+        "fixed": "The terms of the contract are unchangeable."
+      },
+      {
+        "text": "Her mood is not changeable once it sets in.",
+        "fixed": "Her mood is unchangeable once it sets in."
+      }
+    ],
+    "changed": [],
+    "civilized": [],
+    "clean": [
+      {
+        "text": "His shirt is not clean.",
+        "fixed": "His shirt is dirty."
+      },
+      {
+        "text": "The towels are not clean.",
+        "fixed": "The towels are dirty."
+      }
+    ],
+    "clear": [
+      {
+        "text": "The instructions for the new software are not clear.",
+        "fixed": "The instructions for the new software are unclear."
+      },
+      {
+        "text": "The forecast isn't clear for tomorrow.",
+        "fixed": "The forecast is unclear for tomorrow."
+      }
+    ],
+    "clement": [
+      {
+        "text": "The weather isn't clement for sailing.",
+        "fixed": "The weather is inclement for sailing."
+      },
+      {
+        "text": "His attitude toward the poor was not clement.",
+        "fixed": "His attitude toward the poor was inclement."
+      }
+    ],
+    "clever": [
+      {
+        "text": "The plan was not clever.",
+        "fixed": "The plan was stupid."
+      },
+      {
+        "text": "She is not clever at math.",
+        "fixed": "She is stupid at math."
+      }
+    ],
+    "closed": [],
+    "clothed": [],
+    "coiled": [],
+    "colored": [],
+    "colorful": [
+      {
+        "text": "The office interior remains not colorful.",
+        "fixed": "The office interior remains colorless."
+      },
+      {
+        "text": "Her jacket is not colorful.",
+        "fixed": "Her jacket is colorless."
+      }
+    ],
+    "colourful": [
+      {
+        "text": "The lobby lacks a not colourful palette.",
+        "fixed": "The lobby lacks a colourless palette."
+      },
+      {
+        "text": "Her outfit was not colourful enough for the party.",
+        "fixed": "Her outfit was colourless enough for the party."
+      }
+    ],
+    "comfortable": [
+      {
+        "text": "I wasn't comfortable with the sudden change in plans.",
+        "fixed": "I was uncomfortable with the sudden change in plans."
+      },
+      {
+        "text": "The chair is not comfortable for long meetings.",
+        "fixed": "The chair is uncomfortable for long meetings."
+      }
+    ],
+    "comfortably": [
+      {
+        "text": "The couch wasn't comfortably wide enough.",
+        "fixed": "The couch was uncomfortably wide enough."
+      },
+      {
+        "text": "The sedan's rear seat felt cramped, not comfortably spacious for adults.",
+        "fixed": "The sedan's rear seat felt cramped, uncomfortably spacious for adults."
+      }
+    ],
+    "commensurate": [
+      {
+        "text": "The pay rise wasn't commensurate with the extra hours.",
+        "fixed": "The pay rise was incommensurate with the extra hours."
+      },
+      {
+        "text": "Her apology did not commensurate with the damage.",
+        "fixed": "Her apology did incommensurate with the damage."
+      }
+    ],
+    "commercial": [
+      {
+        "text": "The local bakery is not commercial.",
+        "fixed": "The local bakery is noncommercial."
+      },
+      {
+        "text": "Her art studio wasn't commercial.",
+        "fixed": "Her art studio was noncommercial."
+      }
+    ],
+    "common": [
+      {
+        "text": "Hearing whales sing is not common in this harbor.",
+        "fixed": "Hearing whales sing is rare in this harbor."
+      },
+      {
+        "text": "Such rapid recovery isn't common among elderly patients.",
+        "fixed": "Such rapid recovery is rare among elderly patients."
+      }
+    ],
+    "commutable": [
+      {
+        "text": "The penalty for that offense is not commutable.",
+        "fixed": "The penalty for that offense is incommutable."
+      },
+      {
+        "text": "We found the debt wasn't commutable in that case.",
+        "fixed": "We found the debt was incommutable in that case."
+      }
+    ],
+    "comparable": [
+      {
+        "text": "The two datasets are not comparable due to different sampling methods.",
+        "fixed": "The two datasets are incomparable due to different sampling methods."
+      },
+      {
+        "text": "Her performance isn't comparable to last season's results.",
+        "fixed": "Her performance is incomparable to last season's results."
+      }
+    ],
+    "comparably": [
+      {
+        "text": "The new model is not comparably durable.",
+        "fixed": "The new model is incomparably durable."
+      },
+      {
+        "text": "Her voice isn't comparably powerful.",
+        "fixed": "Her voice is incomparably powerful."
+      }
+    ],
+    "compatible": [
+      {
+        "text": "The printer isn't compatible with the new software.",
+        "fixed": "The printer is incompatible with the new software."
+      },
+      {
+        "text": "These drivers are not compatible with Linux.",
+        "fixed": "These drivers are incompatible with Linux."
+      }
+    ],
+    "competent": [
+      {
+        "text": "The manager is not competent enough to lead the project.",
+        "fixed": "The manager is incompetent enough to lead the project."
+      },
+      {
+        "text": "The jury found him not competent to stand trial.",
+        "fixed": "The jury found him incompetent to stand trial."
+      }
+    ],
+    "complete": [
+      {
+        "text": "The report is not complete.",
+        "fixed": "The report is incomplete."
+      },
+      {
+        "text": "Her list remains not complete.",
+        "fixed": "Her list remains incomplete."
+      }
+    ],
+    "compliant": [
+      {
+        "text": "The new software update is not compliant with privacy standards.",
+        "fixed": "The new software update is defiant with privacy standards."
+      },
+      {
+        "text": "Our factory failed inspection because it was not compliant.",
+        "fixed": "Our factory failed inspection because it was defiant."
+      }
+    ],
+    "compulsory": [
+      {
+        "text": "Attendance at the workshop is not compulsory.",
+        "fixed": "Attendance at the workshop is voluntary."
+      },
+      {
+        "text": "The uniform policy is not compulsory for interns.",
+        "fixed": "The uniform policy is voluntary for interns."
+      }
+    ],
+    "concise": [
+      {
+        "text": "The email wasn't concise enough for the busy CEO.",
+        "fixed": "The email was prolix enough for the busy CEO."
+      },
+      {
+        "text": "Her summary is not concise, so I asked for edits.",
+        "fixed": "Her summary is prolix, so I asked for edits."
+      }
+    ],
+    "conclusive": [
+      {
+        "text": "The forensic report was not conclusive about the cause of death.",
+        "fixed": "The forensic report was inconclusive about the cause of death."
+      },
+      {
+        "text": "Witnesses confirmed the alibi, but the DNA evidence is not conclusive.",
+        "fixed": "Witnesses confirmed the alibi, but the DNA evidence is inconclusive."
+      }
+    ],
+    "concrete": [
+      {
+        "text": "The deadline is not concrete.",
+        "fixed": "The deadline is abstract."
+      },
+      {
+        "text": "Her plans remain not concrete.",
+        "fixed": "Her plans remain abstract."
+      }
+    ],
+    "confirmed": [],
+    "congruent": [
+      {
+        "text": "The two triangles are not congruent.",
+        "fixed": "The two triangles are incongruent."
+      },
+      {
+        "text": "These angles proved not congruent.",
+        "fixed": "These angles proved incongruent."
+      }
+    ],
+    "connected": [],
+    "conscious": [
+      {
+        "text": "The patient wasn't conscious after the surgery.",
+        "fixed": "The patient was unconscious after the surgery."
+      },
+      {
+        "text": "She remained not conscious until morning.",
+        "fixed": "She remained unconscious until morning."
+      }
+    ],
+    "consciously": [],
+    "considerate": [
+      {
+        "text": "The manager wasn't considerate of the team's workload.",
+        "fixed": "The manager was inconsiderate of the team's workload."
+      },
+      {
+        "text": "His remarks proved not considerate to the staff.",
+        "fixed": "His remarks proved inconsiderate to the staff."
+      }
+    ],
+    "consistent": [
+      {
+        "text": "The data isn't consistent across the two reports.",
+        "fixed": "The data is inconsistent across the two reports."
+      },
+      {
+        "text": "Her alibi was not consistent with the timeline.",
+        "fixed": "Her alibi was inconsistent with the timeline."
+      }
+    ],
+    "conspicuous": [
+      {
+        "text": "The new logo is not conspicuous.",
+        "fixed": "The new logo is inconspicuous."
+      },
+      {
+        "text": "Her outfit wasn't conspicuous at the party.",
+        "fixed": "Her outfit was inconspicuous at the party."
+      }
+    ],
+    "constitutional": [
+      {
+        "text": "The court ruled the law is not constitutional.",
+        "fixed": "The court ruled the law is unconstitutional."
+      },
+      {
+        "text": "That action was not constitutional under the treaty.",
+        "fixed": "That action was unconstitutional under the treaty."
+      }
+    ],
+    "controversial": [
+      {
+        "text": "The new policy isn't controversial.",
+        "fixed": "The new policy is uncontroversial."
+      },
+      {
+        "text": "Critics claim the decision was not controversial.",
+        "fixed": "Critics claim the decision was uncontroversial."
+      }
+    ],
+    "convenient": [
+      {
+        "text": "The meeting time isn't convenient for most attendees.",
+        "fixed": "The meeting time is inconvenient for most attendees."
+      },
+      {
+        "text": "She found the schedule not convenient for her travel plans.",
+        "fixed": "She found the schedule inconvenient for her travel plans."
+      }
+    ],
+    "convergent": [
+      {
+        "text": "The series is not convergent.",
+        "fixed": "The series is divergent."
+      },
+      {
+        "text": "Their goals are not convergent.",
+        "fixed": "Their goals are divergent."
+      }
+    ],
+    "convinced": [],
+    "convincing": [],
+    "convincingly": [
+      {
+        "text": "Her apology isn't convincingly sincere enough to restore trust.",
+        "fixed": "Her apology is unconvincingly sincere enough to restore trust."
+      },
+      {
+        "text": "Her apology wasn't convincingly sincere.",
+        "fixed": "Her apology was unconvincingly sincere."
+      }
+    ],
+    "correct": [
+      {
+        "text": "The map is not correct.",
+        "fixed": "The map is incorrect."
+      },
+      {
+        "text": "That assumption isn't correct.",
+        "fixed": "That assumption is incorrect."
+      }
+    ],
+    "correctly": [],
+    "counterfeit": [
+      {
+        "text": "The bill was not counterfeit.",
+        "fixed": "The bill was genuine."
+      },
+      {
+        "text": "Experts confirmed the watch isn't counterfeit.",
+        "fixed": "Experts confirmed the watch is genuine."
+      }
+    ],
+    "courteous": [
+      {
+        "text": "The waiter was not courteous to the elderly couple.",
+        "fixed": "The waiter was discourteous to the elderly couple."
+      },
+      {
+        "text": "He isn't courteous when speaking to staff.",
+        "fixed": "He is discourteous when speaking to staff."
+      }
+    ],
+    "courteously": [
+      {
+        "text": "She spoke to him not courteously, but firmly.",
+        "fixed": "She spoke to him discourteously, but firmly."
+      }
+    ],
+    "credible": [
+      {
+        "text": "The witness's story is not credible.",
+        "fixed": "The witness's story is incredible."
+      },
+      {
+        "text": "Investors found the earnings report not credible.",
+        "fixed": "Investors found the earnings report incredible."
+      }
+    ],
+    "credulous": [
+      {
+        "text": "The veteran analyst isn't credulous about the sudden stock surge.",
+        "fixed": "The veteran analyst is incredulous about the sudden stock surge."
+      },
+      {
+        "text": "She did not credulous when he promised unlimited vacation days.",
+        "fixed": "She did incredulous when he promised unlimited vacation days."
+      }
+    ],
+    "critical": [
+      {
+        "text": "Her role in the merger proved to be not critical.",
+        "fixed": "Her role in the merger proved to be noncritical."
+      },
+      {
+        "text": "The server error is minor and not critical to operations.",
+        "fixed": "The server error is minor and noncritical to operations."
+      }
+    ],
+    "critically": [
+      {
+        "text": "The storm was severe but not critically damaging.",
+        "fixed": "The storm was severe but uncritically damaging."
+      },
+      {
+        "text": "The patient’s condition is stable and not critically ill.",
+        "fixed": "The patient’s condition is stable and uncritically ill."
+      }
+    ],
+    "curable": [
+      {
+        "text": "The doctor confirmed the infection is not curable with antibiotics.",
+        "fixed": "The doctor confirmed the infection is incurable with antibiotics."
+      },
+      {
+        "text": "Older models lack a patch because the defect is not curable.",
+        "fixed": "Older models lack a patch because the defect is incurable."
+      }
+    ],
+    "dangerous": [
+      {
+        "text": "The new alloy isn't dangerous.",
+        "fixed": "The new alloy is safe."
+      },
+      {
+        "text": "She did not dangerous the experiment.",
+        "fixed": "She did safe the experiment."
+      }
+    ],
+    "decisive": [
+      {
+        "text": "The new policy proved not decisive in stopping the leaks.",
+        "fixed": "The new policy proved indecisive in stopping the leaks."
+      },
+      {
+        "text": "Her early efforts were not decisive enough to save the deal.",
+        "fixed": "Her early efforts were indecisive enough to save the deal."
+      }
+    ],
+    "decrease": [],
+    "defined": [],
+    "definite": [
+      {
+        "text": "The weather forecast isn't definite yet.",
+        "fixed": "The weather forecast is indefinite yet."
+      },
+      {
+        "text": "She did not definite the meeting time.",
+        "fixed": "She did indefinite the meeting time."
+      }
+    ],
+    "democratic": [
+      {
+        "text": "The voting process isn't democratic.",
+        "fixed": "The voting process is undemocratic."
+      },
+      {
+        "text": "That decision was not democratic.",
+        "fixed": "That decision was undemocratic."
+      }
+    ],
+    "deniable": [
+      {
+        "text": "The evidence is not deniable.",
+        "fixed": "The evidence is undeniable."
+      },
+      {
+        "text": "Her guilt proved not deniable.",
+        "fixed": "Her guilt proved undeniable."
+      }
+    ],
+    "dependable": [
+      {
+        "text": "The backup generator proved not dependable during the storm.",
+        "fixed": "The backup generator proved undependable during the storm."
+      },
+      {
+        "text": "Her alibi isn't dependable given the conflicting timestamps.",
+        "fixed": "Her alibi is undependable given the conflicting timestamps."
+      }
+    ],
+    "dependent": [
+      {
+        "text": "The new engine isn't dependent on external power sources.",
+        "fixed": "The new engine is independent on external power sources."
+      },
+      {
+        "text": "Our revenue stream is not dependent on a single client.",
+        "fixed": "Our revenue stream is independent on a single client."
+      }
+    ],
+    "desirable": [
+      {
+        "text": "The damp carpet is not desirable in this climate.",
+        "fixed": "The damp carpet is undesirable in this climate."
+      },
+      {
+        "text": "Such behavior simply isn't desirable.",
+        "fixed": "Such behavior simply is undesirable."
+      }
+    ],
+    "destructible": [
+      {
+        "text": "The fortress walls were not destructible by conventional artillery.",
+        "fixed": "The fortress walls were indestructible by conventional artillery."
+      },
+      {
+        "text": "Our test dummy is not destructible during the crash simulation.",
+        "fixed": "Our test dummy is indestructible during the crash simulation."
+      }
+    ],
+    "detached": [],
+    "developed": [],
+    "directly": [
+      {
+        "text": "She isn't directly responsible for the error.",
+        "fixed": "She is indirectly responsible for the error."
+      },
+      {
+        "text": "Her comments are not directly offensive.",
+        "fixed": "Her comments are indirectly offensive."
+      }
+    ],
+    "documented": [],
+    "drinkable": [
+      {
+        "text": "The water tasted metallic and was not drinkable.",
+        "fixed": "The water tasted metallic and was undrinkable."
+      },
+      {
+        "text": "She confirmed the fluid wasn't drinkable.",
+        "fixed": "She confirmed the fluid was undrinkable."
+      }
+    ],
+    "easy": [
+      {
+        "text": "It is not easy to find parking downtown.",
+        "fixed": "It is hard to find parking downtown."
+      },
+      {
+        "text": "The hike was not easy for beginners.",
+        "fixed": "The hike was hard for beginners."
+      }
+    ],
+    "edible": [
+      {
+        "text": "The moldy bread was not edible.",
+        "fixed": "The moldy bread was inedible."
+      },
+      {
+        "text": "She kept the plastic bag, noting it was not edible.",
+        "fixed": "She kept the plastic bag, noting it was inedible."
+      }
+    ],
+    "educated": [],
+    "effective": [
+      {
+        "text": "The new patch isn't effective against zero-day exploits.",
+        "fixed": "The new patch is ineffective against zero-day exploits."
+      },
+      {
+        "text": "That medication proved not effective for chronic pain.",
+        "fixed": "That medication proved ineffective for chronic pain."
+      }
+    ],
+    "efficacious": [
+      {
+        "text": "The new patch proved not efficacious against the latest virus strain.",
+        "fixed": "The new patch proved inefficacious against the latest virus strain."
+      },
+      {
+        "text": "Her home remedy isn't efficacious for treating chronic pain.",
+        "fixed": "Her home remedy is inefficacious for treating chronic pain."
+      }
+    ],
+    "efficient": [
+      {
+        "text": "The new printer is not efficient.",
+        "fixed": "The new printer is inefficient."
+      },
+      {
+        "text": "Our old workflow wasn't efficient.",
+        "fixed": "Our old workflow was inefficient."
+      }
+    ],
+    "elastic": [
+      {
+        "text": "The rope wasn't elastic, so it snapped under tension.",
+        "fixed": "The rope was inelastic, so it snapped under tension."
+      },
+      {
+        "text": "Her dress isn't elastic, making it tight around the waist.",
+        "fixed": "Her dress is inelastic, making it tight around the waist."
+      }
+    ],
+    "elegant": [
+      {
+        "text": "The interface isn't elegant.",
+        "fixed": "The interface is inelegant."
+      },
+      {
+        "text": "That design is not elegant.",
+        "fixed": "That design is inelegant."
+      }
+    ],
+    "eligible": [
+      {
+        "text": "You are not eligible for the discount.",
+        "fixed": "You are ineligible for the discount."
+      },
+      {
+        "text": "He wasn't eligible to vote.",
+        "fixed": "He was ineligible to vote."
+      }
+    ],
+    "employable": [
+      {
+        "text": "The injured worker is not employable.",
+        "fixed": "The injured worker is unemployable."
+      },
+      {
+        "text": "Her skills aren't employable in this market.",
+        "fixed": "Her skills are unemployable in this market."
+      }
+    ],
+    "employed": [],
+    "enfranchised": [],
+    "equal": [
+      {
+        "text": "The final score was not equal to the predicted total.",
+        "fixed": "The final score was unequal to the predicted total."
+      },
+      {
+        "text": "Her output isn't equal to that of her colleagues.",
+        "fixed": "Her output is unequal to that of her colleagues."
+      }
+    ],
+    "equally": [
+      {
+        "text": "Her performance isn't equally impressive across all genres.",
+        "fixed": "Her performance is unequally impressive across all genres."
+      }
+    ],
+    "equivocal": [
+      {
+        "text": "Her refusal of the promotion was not equivocal.",
+        "fixed": "Her refusal of the promotion was unequivocal."
+      },
+      {
+        "text": "The audit results proved the accounting practices were not equivocal.",
+        "fixed": "The audit results proved the accounting practices were unequivocal."
+      }
+    ],
+    "esoteric": [
+      {
+        "text": "The guide isn't esoteric for beginners.",
+        "fixed": "The guide is exoteric for beginners."
+      },
+      {
+        "text": "We found the topic not esoteric.",
+        "fixed": "We found the topic exoteric."
+      }
+    ],
+    "essential": [
+      {
+        "text": "That feature is not essential.",
+        "fixed": "That feature is inessential."
+      },
+      {
+        "text": "He isn't essential to the plan.",
+        "fixed": "He is inessential to the plan."
+      }
+    ],
+    "ethical": [
+      {
+        "text": "The CEO admitted the scheme wasn't ethical.",
+        "fixed": "The CEO admitted the scheme was unethical."
+      },
+      {
+        "text": "Investors argue the data breach is not ethical.",
+        "fixed": "Investors argue the data breach is unethical."
+      }
+    ],
+    "euphonious": [
+      {
+        "text": "Her voice was not euphonious to his ears.",
+        "fixed": "Her voice was cacophonous to his ears."
+      },
+      {
+        "text": "This acronym is simply not euphonious.",
+        "fixed": "This acronym is simply cacophonous."
+      }
+    ],
+    "evenly": [],
+    "exact": [
+      {
+        "text": "The map isn't exact, so expect some walking.",
+        "fixed": "The map is inexact, so expect some walking."
+      },
+      {
+        "text": "Her measurements were not exact, but close enough.",
+        "fixed": "Her measurements were inexact, but close enough."
+      }
+    ],
+    "excitable": [
+      {
+        "text": "The new puppy is not excitable.",
+        "fixed": "The new puppy is unexcitable."
+      },
+      {
+        "text": "She remained calm and not excitable.",
+        "fixed": "She remained calm and unexcitable."
+      }
+    ],
+    "excusable": [
+      {
+        "text": "Her rudeness was not excusable.",
+        "fixed": "Her rudeness was inexcusable."
+      },
+      {
+        "text": "Stealing from customers isn't excusable.",
+        "fixed": "Stealing from customers is inexcusable."
+      }
+    ],
+    "excusably": [
+      {
+        "text": "The error is not excusably common in professional editing.",
+        "fixed": "The error is inexcusably common in professional editing."
+      },
+      {
+        "text": "He was not excusably late to the final meeting.",
+        "fixed": "He was inexcusably late to the final meeting."
+      }
+    ],
+    "expected": [],
+    "expedient": [
+      {
+        "text": "The shortcut was not expedient for long-term goals.",
+        "fixed": "The shortcut was inexpedient for long-term goals."
+      },
+      {
+        "text": "That approach did not expedient the process.",
+        "fixed": "That approach did inexpedient the process."
+      }
+    ],
+    "expendable": [],
+    "experienced": [],
+    "explicit": [
+      {
+        "text": "The film isn't explicit about its political stance.",
+        "fixed": "The film is implicit about its political stance."
+      },
+      {
+        "text": "The film's violence is not explicit.",
+        "fixed": "The film's violence is implicit."
+      }
+    ],
+    "extant": [
+      {
+        "text": "The original manuscript is not extant.",
+        "fixed": "The original manuscript is extinct."
+      },
+      {
+        "text": "The ancient bridge was not extant by 1900.",
+        "fixed": "The ancient bridge was extinct by 1900."
+      }
+    ],
+    "external": [
+      {
+        "text": "The error wasn't external.",
+        "fixed": "The error was internal."
+      },
+      {
+        "text": "Her pressure isn't external.",
+        "fixed": "Her pressure is internal."
+      }
+    ],
+    "extinguishable": [
+      {
+        "text": "The blaze proved not extinguishable by water.",
+        "fixed": "The blaze proved inextinguishable by water."
+      },
+      {
+        "text": "Her pride felt not extinguishable despite the loss.",
+        "fixed": "Her pride felt inextinguishable despite the loss."
+      }
+    ],
+    "extricable": [
+      {
+        "text": "The knot is not extricable without cutting the rope.",
+        "fixed": "The knot is inextricable without cutting the rope."
+      },
+      {
+        "text": "Her guilt proved not extricable from the evidence.",
+        "fixed": "Her guilt proved inextricable from the evidence."
+      }
+    ],
+    "extrinsic": [
+      {
+        "text": "The bonus is not extrinsic to core duties.",
+        "fixed": "The bonus is intrinsic to core duties."
+      },
+      {
+        "text": "He claimed the pressure wasn't extrinsic.",
+        "fixed": "He claimed the pressure was intrinsic."
+      }
+    ],
+    "extrospective": [
+      {
+        "text": "The review isn't extrospective.",
+        "fixed": "The review is introspective."
+      },
+      {
+        "text": "She did not extrospective the data.",
+        "fixed": "She did introspective the data."
+      }
+    ],
+    "extrovert": [
+      {
+        "text": "The shy analyst isn't extrovert, preferring quiet corners.",
+        "fixed": "The shy analyst is introvert, preferring quiet corners."
+      },
+      {
+        "text": "My brother did not extrovert at the party.",
+        "fixed": "My brother did introvert at the party."
+      }
+    ],
+    "fair": [
+      {
+        "text": "The manager said the split wasn't fair.",
+        "fixed": "The manager said the split was unfair."
+      },
+      {
+        "text": "Critics argued the verdict was not fair.",
+        "fixed": "Critics argued the verdict was unfair."
+      }
+    ],
+    "fallible": [
+      {
+        "text": "The algorithm is not fallible.",
+        "fixed": "The algorithm is infallible."
+      },
+      {
+        "text": "She was not fallible in her calculations.",
+        "fixed": "She was infallible in her calculations."
+      }
+    ],
+    "false": [
+      {
+        "text": "The data isn't false, just incomplete.",
+        "fixed": "The data is true, just incomplete."
+      },
+      {
+        "text": "We did not false the report.",
+        "fixed": "We did true the report."
+      }
+    ],
+    "fathomable": [
+      {
+        "text": "The maze’s layout remains not fathomable to new visitors.",
+        "fixed": "The maze’s layout remains unfathomable to new visitors."
+      },
+      {
+        "text": "Her motives were not fathomable to the jury.",
+        "fixed": "Her motives were unfathomable to the jury."
+      }
+    ],
+    "favorable": [
+      {
+        "text": "The weather forecast is not favorable for the outdoor wedding.",
+        "fixed": "The weather forecast is unfavorable for the outdoor wedding."
+      },
+      {
+        "text": "Critics found the new policy's impact not favorable to small businesses.",
+        "fixed": "Critics found the new policy's impact unfavorable to small businesses."
+      }
+    ],
+    "favorably": [],
+    "favored": [],
+    "fearfully": [
+      {
+        "text": "He reacted not fearfully but with calm curiosity.",
+        "fixed": "He reacted fearlessly but with calm curiosity."
+      },
+      {
+        "text": "The crowd watched the storm, not fearfully.",
+        "fixed": "The crowd watched the storm, fearlessly."
+      }
+    ],
+    "feeble": [
+      {
+        "text": "The old bridge looked not feeble despite the rust.",
+        "fixed": "The old bridge looked strong despite the rust."
+      },
+      {
+        "text": "She isn't feeble after her long recovery.",
+        "fixed": "She is strong after her long recovery."
+      }
+    ],
+    "figurative": [
+      {
+        "text": "Her warning wasn't figurative; she meant it.",
+        "fixed": "Her warning was literal; she meant it."
+      },
+      {
+        "text": "The damage proved not figurative.",
+        "fixed": "The damage proved literal."
+      }
+    ],
+    "figuratively": [
+      {
+        "text": "The damage was real, not figuratively described in the report.",
+        "fixed": "The damage was real, literally described in the report."
+      },
+      {
+        "text": "He didn't just smile; he wasn't figuratively happy, but genuinely relieved.",
+        "fixed": "He didn't just smile; he was literally happy, but genuinely relieved."
+      }
+    ],
+    "finitely": [
+      {
+        "text": "This risk isn't finitely quantifiable in current models.",
+        "fixed": "This risk is infinitely quantifiable in current models."
+      },
+      {
+        "text": "Her apology wasn’t finitely sincere.",
+        "fixed": "Her apology was infinitely sincere."
+      }
+    ],
+    "fit": [],
+    "fixed": [],
+    "flexible": [
+      {
+        "text": "The policy isn't flexible enough for remote workers.",
+        "fixed": "The policy is inflexible enough for remote workers."
+      },
+      {
+        "text": "Her schedule was not flexible during the audit.",
+        "fixed": "Her schedule was inflexible during the audit."
+      }
+    ],
+    "flexibly": [
+      {
+        "text": "The software failed to adapt not flexibly to the new user inputs.",
+        "fixed": "The software failed to adapt inflexibly to the new user inputs."
+      }
+    ],
+    "foolish": [
+      {
+        "text": "The decision was not foolish.",
+        "fixed": "The decision was wise."
+      },
+      {
+        "text": "He isn't foolish enough to run.",
+        "fixed": "He is wise enough to run."
+      }
+    ],
+    "foolishly": [
+      {
+        "text": "The plan isn't foolishly ambitious, just ambitious.",
+        "fixed": "The plan is wisely ambitious, just ambitious."
+      }
+    ],
+    "forget": [
+      {
+        "text": "Please do not forget the keys.",
+        "fixed": "Please remember the keys."
+      },
+      {
+        "text": "She did not forget her promise.",
+        "fixed": "She remembered her promise."
+      }
+    ],
+    "forgettable": [
+      {
+        "text": "The film is not forgettable.",
+        "fixed": "The film is unforgettable."
+      },
+      {
+        "text": "Her voice isn't forgettable.",
+        "fixed": "Her voice is unforgettable."
+      }
+    ],
+    "forgivably": [
+      {
+        "text": "The error was not forgivably obvious.",
+        "fixed": "The error was unforgivably obvious."
+      },
+      {
+        "text": "She wasn't forgivably late to the meeting.",
+        "fixed": "She was unforgivably late to the meeting."
+      }
+    ],
+    "forgiving": [],
+    "forgivingly": [
+      {
+        "text": "The coach wasn't forgivingly silent about the error.",
+        "fixed": "The coach was unforgivingly silent about the error."
+      },
+      {
+        "text": "Her tone wasn't forgivingly soft during the argument.",
+        "fixed": "Her tone was unforgivingly soft during the argument."
+      }
+    ],
+    "formal": [
+      {
+        "text": "The office dress code is not formal.",
+        "fixed": "The office dress code is informal."
+      },
+      {
+        "text": "His tone was not formal.",
+        "fixed": "His tone was informal."
+      }
+    ],
+    "fortunate": [
+      {
+        "text": "The team wasn't fortunate enough to win the match.",
+        "fixed": "The team was unfortunate enough to win the match."
+      },
+      {
+        "text": "I wasn't fortunate in finding a parking spot.",
+        "fixed": "I was unfortunate in finding a parking spot."
+      }
+    ],
+    "frail": [
+      {
+        "text": "The patient is not frail despite her advanced age.",
+        "fixed": "The patient is robust despite her advanced age."
+      },
+      {
+        "text": "Her grip proved she is not frail.",
+        "fixed": "Her grip proved she is robust."
+      }
+    ],
+    "frequent": [
+      {
+        "text": "Visits to the local library are not frequent for him.",
+        "fixed": "Visits to the local library are infrequent for him."
+      },
+      {
+        "text": "Errors in the code are not frequent after the update.",
+        "fixed": "Errors in the code are infrequent after the update."
+      }
+    ],
+    "frequently": [
+      {
+        "text": "The manager is not frequently available for impromptu meetings.",
+        "fixed": "The manager is infrequently available for impromptu meetings."
+      },
+      {
+        "text": "Rain isn't frequently heavy here.",
+        "fixed": "Rain is infrequently heavy here."
+      }
+    ],
+    "fresh": [
+      {
+        "text": "The vegetables in the crate were not fresh.",
+        "fixed": "The vegetables in the crate were stale."
+      },
+      {
+        "text": "She noted that the flowers were not fresh.",
+        "fixed": "She noted that the flowers were stale."
+      }
+    ],
+    "friendly": [
+      {
+        "text": "The landlord was not friendly during the inspection.",
+        "fixed": "The landlord was hostile during the inspection."
+      },
+      {
+        "text": "She isn't friendly to new staff members.",
+        "fixed": "She is hostile to new staff members."
+      }
+    ],
+    "fruitful": [
+      {
+        "text": "The talks weren't fruitful.",
+        "fixed": "The talks were unfruitful."
+      },
+      {
+        "text": "Their debate proved not fruitful.",
+        "fixed": "Their debate proved unfruitful."
+      }
+    ],
+    "fruitfully": [],
+    "furnished": [],
+    "generous": [
+      {
+        "text": "The tip was not generous.",
+        "fixed": "The tip was stingy."
+      },
+      {
+        "text": "She isn't generous with her time.",
+        "fixed": "She is stingy with her time."
+      }
+    ],
+    "gloomy": [
+      {
+        "text": "The cafe wasn't gloomy despite the rain.",
+        "fixed": "The cafe was cheerful despite the rain."
+      },
+      {
+        "text": "Her mood is not gloomy today.",
+        "fixed": "Her mood is cheerful today."
+      }
+    ],
+    "gracious": [
+      {
+        "text": "The host wasn't gracious toward the late guests.",
+        "fixed": "The host was ungracious toward the late guests."
+      },
+      {
+        "text": "He did not gracious in his victory speech.",
+        "fixed": "He did ungracious in his victory speech."
+      }
+    ],
+    "graciously": [
+      {
+        "text": "The host didn't graciously welcome the guests.",
+        "fixed": "The host did ungraciously welcome the guests."
+      }
+    ],
+    "grateful": [
+      {
+        "text": "The tenant is not grateful for the new rules.",
+        "fixed": "The tenant is ungrateful for the new rules."
+      },
+      {
+        "text": "She was not grateful after the gift broke.",
+        "fixed": "She was ungrateful after the gift broke."
+      }
+    ],
+    "gratefully": [],
+    "harmful": [
+      {
+        "text": "The doctor confirmed the medication is not harmful to infants.",
+        "fixed": "The doctor confirmed the medication is harmless to infants."
+      },
+      {
+        "text": "Regular exercise is not harmful to your joints.",
+        "fixed": "Regular exercise is harmless to your joints."
+      }
+    ],
+    "harsh": [
+      {
+        "text": "The review was not harsh.",
+        "fixed": "The review was mild."
+      },
+      {
+        "text": "Her tone wasn't harsh.",
+        "fixed": "Her tone was mild."
+      }
+    ],
+    "healthy": [
+      {
+        "text": "Fast food is not healthy.",
+        "fixed": "Fast food is sick."
+      },
+      {
+        "text": "The air isn't healthy today.",
+        "fixed": "The air is sick today."
+      }
+    ],
+    "helpful": [
+      {
+        "text": "The manual wasn't helpful for beginners.",
+        "fixed": "The manual was unhelpful for beginners."
+      },
+      {
+        "text": "He found the advice not helpful.",
+        "fixed": "He found the advice unhelpful."
+      }
+    ],
+    "helpfully": [
+      {
+        "text": "He spoke not helpfully but with a confusing smile.",
+        "fixed": "He spoke unhelpfully but with a confusing smile."
+      },
+      {
+        "text": "His comments were not helpfully specific during the brainstorming session.",
+        "fixed": "His comments were unhelpfully specific during the brainstorming session."
+      }
+    ],
+    "holy": [],
+    "honest": [
+      {
+        "text": "The vendor wasn't honest about the shipping fees.",
+        "fixed": "The vendor was dishonest about the shipping fees."
+      },
+      {
+        "text": "He is not honest with his colleagues.",
+        "fixed": "He is dishonest with his colleagues."
+      }
+    ],
+    "honorable": [
+      {
+        "text": "That tactic isn't honorable.",
+        "fixed": "That tactic is dishonorable."
+      },
+      {
+        "text": "He did not honorable things.",
+        "fixed": "He did dishonorable things."
+      }
+    ],
+    "hopeful": [
+      {
+        "text": "The team is not hopeful about winning the championship this year.",
+        "fixed": "The team is hopeless about winning the championship this year."
+      },
+      {
+        "text": "She was not hopeful after reading the initial medical report.",
+        "fixed": "She was hopeless after reading the initial medical report."
+      }
+    ],
+    "hopefully": [
+      {
+        "text": "The plan is not hopefully reliant on luck.",
+        "fixed": "The plan is hopelessly reliant on luck."
+      },
+      {
+        "text": "The plan is not hopefully realistic.",
+        "fixed": "The plan is hopelessly realistic."
+      }
+    ],
+    "hospitable": [
+      {
+        "text": "The remote cabin felt decidedly not hospitable to guests.",
+        "fixed": "The remote cabin felt decidedly inhospitable to guests."
+      },
+      {
+        "text": "She was not hospitable toward the unexpected visitors.",
+        "fixed": "She was inhospitable toward the unexpected visitors."
+      }
+    ],
+    "hospitably": [
+      {
+        "text": "The landlord did not hospitably welcome the new tenants.",
+        "fixed": "The landlord did inhospitably welcome the new tenants."
+      },
+      {
+        "text": "The landlord did not hospitably welcome the new tenants.",
+        "fixed": "The landlord did inhospitably welcome the new tenants."
+      }
+    ],
+    "humane": [
+      {
+        "text": "Killing animals for sport is not humane.",
+        "fixed": "Killing animals for sport is inhumane."
+      },
+      {
+        "text": "The shelter's new policy was not humane.",
+        "fixed": "The shelter's new policy was inhumane."
+      }
+    ],
+    "humanely": [
+      {
+        "text": "The shelter did not humanely euthanize the stray.",
+        "fixed": "The shelter did inhumanely euthanize the stray."
+      }
+    ],
+    "humble": [
+      {
+        "text": "The CEO is not humble about his wins.",
+        "fixed": "The CEO is arrogant about his wins."
+      },
+      {
+        "text": "Critics say the actor isn't humble.",
+        "fixed": "Critics say the actor is arrogant."
+      }
+    ],
+    "humorous": [
+      {
+        "text": "The opening sketch is not humorous.",
+        "fixed": "The opening sketch is humorless."
+      },
+      {
+        "text": "He found the lecture not humorous.",
+        "fixed": "He found the lecture humorless."
+      }
+    ],
+    "humorously": [
+      {
+        "text": "The review was not humorously critical of the plot.",
+        "fixed": "The review was humorlessly critical of the plot."
+      }
+    ],
+    "hurried": [],
+    "hurriedly": [],
+    "immanent": [
+      {
+        "text": "The danger is not immanent right now.",
+        "fixed": "The danger is transeunt right now."
+      },
+      {
+        "text": "Critics say the threat isn't immanent.",
+        "fixed": "Critics say the threat is transeunt."
+      }
+    ],
+    "important": [
+      {
+        "text": "The missing comma is not important in this context.",
+        "fixed": "The missing comma is trivial in this context."
+      },
+      {
+        "text": "His comments aren't important to the final decision.",
+        "fixed": "His comments are trivial to the final decision."
+      }
+    ],
+    "include": [
+      {
+        "text": "The menu does not include vegetarian options.",
+        "fixed": "The menu excludes vegetarian options."
+      },
+      {
+        "text": "Do not include personal details in the form.",
+        "fixed": "exclude personal details in the form."
+      }
+    ],
+    "ingenuous": [
+      {
+        "text": "She appeared shy at first, but she wasn't ingenuous.",
+        "fixed": "She appeared shy at first, but she was disingenuous."
+      },
+      {
+        "text": "The politician wasn't ingenuous about the budget cuts.",
+        "fixed": "The politician was disingenuous about the budget cuts."
+      }
+    ],
+    "intelligent": [
+      {
+        "text": "The new algorithm is not intelligent enough for this task.",
+        "fixed": "The new algorithm is stupid enough for this task."
+      },
+      {
+        "text": "She said the robot was not intelligent.",
+        "fixed": "She said the robot was stupid."
+      }
+    ],
+    "intentional": [
+      {
+        "text": "The system error was not intentional.",
+        "fixed": "The system error was accidental."
+      },
+      {
+        "text": "She said the mistake wasn't intentional.",
+        "fixed": "She said the mistake was accidental."
+      }
+    ],
+    "interesting": [],
+    "interior": [
+      {
+        "text": "The hallway isn't interior to the suite.",
+        "fixed": "The hallway is exterior to the suite."
+      },
+      {
+        "text": "He did not interior the room.",
+        "fixed": "He did exterior the room."
+      }
+    ],
+    "justly": [],
+    "known": [],
+    "lawful": [
+      {
+        "text": "The contract clause is simply not lawful.",
+        "fixed": "The contract clause is simply unlawful."
+      },
+      {
+        "text": "They argued that the seizure wasn't lawful.",
+        "fixed": "They argued that the seizure was unlawful."
+      }
+    ],
+    "lawfully": [
+      {
+        "text": "Did they not lawfully sign the contract?",
+        "fixed": "Did they unlawfully sign the contract?"
+      }
+    ],
+    "legal": [
+      {
+        "text": "The import of those parts is not legal.",
+        "fixed": "The import of those parts is illegal."
+      },
+      {
+        "text": "She was told the deal wasn't legal.",
+        "fixed": "She was told the deal was illegal."
+      }
+    ],
+    "legible": [
+      {
+        "text": "The handwritten note wasn't legible after the rain.",
+        "fixed": "The handwritten note was illegible after the rain."
+      },
+      {
+        "text": "Her signature remained not legible on the scanned document.",
+        "fixed": "Her signature remained illegible on the scanned document."
+      }
+    ],
+    "legibly": [
+      {
+        "text": "Her signature isn't legibly visible on the faded receipt.",
+        "fixed": "Her signature is illegibly visible on the faded receipt."
+      }
+    ],
+    "legitimate": [
+      {
+        "text": "The receipt was not legitimate.",
+        "fixed": "The receipt was illegitimate."
+      },
+      {
+        "text": "His claim isn't legitimate.",
+        "fixed": "His claim is illegitimate."
+      }
+    ],
+    "legitimately": [
+      {
+        "text": "The tenant is not legitimately liable for pre-move damages.",
+        "fixed": "The tenant is illegitimately liable for pre-move damages."
+      },
+      {
+        "text": "The vendor’s discount isn't legitimately applicable to bulk orders.",
+        "fixed": "The vendor’s discount is illegitimately applicable to bulk orders."
+      }
+    ],
+    "licit": [
+      {
+        "text": "The funding source is not licit.",
+        "fixed": "The funding source is illicit."
+      },
+      {
+        "text": "That action was not licit.",
+        "fixed": "That action was illicit."
+      }
+    ],
+    "licitly": [
+      {
+        "text": "The funds were transferred not licitly.",
+        "fixed": "The funds were transferred illicitly."
+      }
+    ],
+    "like": [],
+    "likely": [
+      {
+        "text": "The suspect is not likely to appear in court today.",
+        "fixed": "The suspect is unlikely to appear in court today."
+      },
+      {
+        "text": "The repair job isn't likely to finish before Friday.",
+        "fixed": "The repair job is unlikely to finish before Friday."
+      }
+    ],
+    "literate": [
+      {
+        "text": "Many villagers still are not literate.",
+        "fixed": "Many villagers still are illiterate."
+      },
+      {
+        "text": "He was not literate, so he could not read the sign.",
+        "fixed": "He was illiterate, so he could not read the sign."
+      }
+    ],
+    "logical": [
+      {
+        "text": "It’s not logical to buy fuel before the trip.",
+        "fixed": "It’s illogical to buy fuel before the trip."
+      },
+      {
+        "text": "That argument is simply not logical.",
+        "fixed": "That argument is simply illogical."
+      }
+    ],
+    "logically": [
+      {
+        "text": "That outcome was not logically inevitable.",
+        "fixed": "That outcome was illogically inevitable."
+      },
+      {
+        "text": "This argument isn't logically consistent.",
+        "fixed": "This argument is illogically consistent."
+      }
+    ],
+    "loyal": [
+      {
+        "text": "The dog isn't loyal to strangers.",
+        "fixed": "The dog is disloyal to strangers."
+      },
+      {
+        "text": "Fans remained not loyal after the merger.",
+        "fixed": "Fans remained disloyal after the merger."
+      }
+    ],
+    "loyally": [],
+    "lucky": [],
+    "manageable": [
+      {
+        "text": "The mountain trail proved not manageable for our group.",
+        "fixed": "The mountain trail proved unmanageable for our group."
+      },
+      {
+        "text": "He found the workload was not manageable by one person.",
+        "fixed": "He found the workload was unmanageable by one person."
+      }
+    ],
+    "manly": [
+      {
+        "text": "That behavior is not manly at all.",
+        "fixed": "That behavior is unmanly at all."
+      }
+    ],
+    "mature": [
+      {
+        "text": "The wine is not mature enough for sale.",
+        "fixed": "The wine is immature enough for sale."
+      },
+      {
+        "text": "His argument is not mature.",
+        "fixed": "His argument is immature."
+      }
+    ],
+    "meaningful": [
+      {
+        "text": "The report lacked data, making its conclusions not meaningful to investors.",
+        "fixed": "The report lacked data, making its conclusions meaningless to investors."
+      },
+      {
+        "text": "Critics argued the festival's lineup was not meaningful to local artists.",
+        "fixed": "Critics argued the festival's lineup was meaningless to local artists."
+      }
+    ],
+    "merciful": [
+      {
+        "text": "The judge wasn't merciful in his ruling.",
+        "fixed": "The judge was merciless in his ruling."
+      },
+      {
+        "text": "Her criticism proved not merciful.",
+        "fixed": "Her criticism proved merciless."
+      }
+    ],
+    "mitigated": [],
+    "modifiable": [
+      {
+        "text": "The core settings are not modifiable by users.",
+        "fixed": "The core settings are unmodifiable by users."
+      },
+      {
+        "text": "Older firmware versions aren't modifiable without hardware tools.",
+        "fixed": "Older firmware versions are unmodifiable without hardware tools."
+      }
+    ],
+    "moral": [
+      {
+        "text": "The board argued the plan was not moral.",
+        "fixed": "The board argued the plan was amoral."
+      },
+      {
+        "text": "She felt the action was not moral.",
+        "fixed": "She felt the action was amoral."
+      }
+    ],
+    "multilateral": [
+      {
+        "text": "The treaty isn't multilateral.",
+        "fixed": "The treaty is unilateral."
+      },
+      {
+        "text": "They did not multilateral the talks.",
+        "fixed": "They did unilateral the talks."
+      }
+    ],
+    "nasty": [
+      {
+        "text": "The soup isn't nasty, just bland.",
+        "fixed": "The soup is nice, just bland."
+      },
+      {
+        "text": "She was not nasty to the waiter.",
+        "fixed": "She was nice to the waiter."
+      }
+    ],
+    "natural": [
+      {
+        "text": "The silence in the room felt not natural.",
+        "fixed": "The silence in the room felt unnatural."
+      },
+      {
+        "text": "Her smile wasn't natural during the interview.",
+        "fixed": "Her smile was unnatural during the interview."
+      }
+    ],
+    "necessary": [
+      {
+        "text": "The extra paperwork isn't necessary for this application.",
+        "fixed": "The extra paperwork is unnecessary for this application."
+      },
+      {
+        "text": "A witness statement is not necessary for the plea deal.",
+        "fixed": "A witness statement is unnecessary for the plea deal."
+      }
+    ],
+    "normal": [
+      {
+        "text": "Her silence is not normal in this office.",
+        "fixed": "Her silence is abnormal in this office."
+      },
+      {
+        "text": "Sleeping in shifts isn't normal for most adults.",
+        "fixed": "Sleeping in shifts is abnormal for most adults."
+      }
+    ],
+    "obedient": [
+      {
+        "text": "The dog isn’t obedient around strangers.",
+        "fixed": "The dog is disobedient around strangers."
+      },
+      {
+        "text": "He isn’t obedient when tired.",
+        "fixed": "He is disobedient when tired."
+      }
+    ],
+    "objective": [
+      {
+        "text": "The jury verdict was not objective.",
+        "fixed": "The jury verdict was subjective."
+      },
+      {
+        "text": "She claims her review is not objective.",
+        "fixed": "She claims her review is subjective."
+      }
+    ],
+    "objectively": [
+      {
+        "text": "The product isn't objectively superior to its competitors.",
+        "fixed": "The product is subjectively superior to its competitors."
+      },
+      {
+        "text": "Her performance isn't objectively superior to the others.",
+        "fixed": "Her performance is subjectively superior to the others."
+      }
+    ],
+    "obligatory": [
+      {
+        "text": "Attendance at the seminar is not obligatory for interns.",
+        "fixed": "Attendance at the seminar is optional for interns."
+      },
+      {
+        "text": "The manager confirmed that overtime work isn't obligatory this quarter.",
+        "fixed": "The manager confirmed that overtime work is optional this quarter."
+      }
+    ],
+    "obtrusive": [
+      {
+        "text": "The ad wasn't obtrusive.",
+        "fixed": "The ad was unobtrusive."
+      },
+      {
+        "text": "Her presence is not obtrusive.",
+        "fixed": "Her presence is unobtrusive."
+      }
+    ],
+    "obtrusively": [
+      {
+        "text": "The new logo is not obtrusively bright.",
+        "fixed": "The new logo is unobtrusively bright."
+      },
+      {
+        "text": "His presence is not obtrusively dominant.",
+        "fixed": "His presence is unobtrusively dominant."
+      }
+    ],
+    "occupied": [],
+    "official": [
+      {
+        "text": "The announcement is not official yet.",
+        "fixed": "The announcement is unofficial yet."
+      },
+      {
+        "text": "She did not official the marriage.",
+        "fixed": "She did unofficial the marriage."
+      }
+    ],
+    "officially": [
+      {
+        "text": "This street is not officially on the map.",
+        "fixed": "This street is unofficially on the map."
+      }
+    ],
+    "original": [
+      {
+        "text": "The design isn't original; it copies the 1998 model.",
+        "fixed": "The design is unoriginal; it copies the 1998 model."
+      },
+      {
+        "text": "Her lyrics are not original, relying on clichés.",
+        "fixed": "Her lyrics are unoriginal, relying on clichés."
+      }
+    ],
+    "painful": [
+      {
+        "text": "Recovery is not painful for most patients.",
+        "fixed": "Recovery is painless for most patients."
+      },
+      {
+        "text": "She found the surgery not painful.",
+        "fixed": "She found the surgery painless."
+      }
+    ],
+    "painfully": [
+      {
+        "text": "The storm was loud, but not painfully so.",
+        "fixed": "The storm was loud, but painlessly so."
+      },
+      {
+        "text": "The room isn't painfully cold.",
+        "fixed": "The room is painlessly cold."
+      }
+    ],
+    "palatable": [
+      {
+        "text": "The bitter root proved not palatable to the children.",
+        "fixed": "The bitter root proved unpalatable to the children."
+      },
+      {
+        "text": "Her harsh tone made the feedback not palatable.",
+        "fixed": "Her harsh tone made the feedback unpalatable."
+      }
+    ],
+    "palatably": [
+      {
+        "text": "We ate the cake, though it wasn't palatably sweet.",
+        "fixed": "We ate the cake, though it was unpalatably sweet."
+      }
+    ],
+    "pardonable": [
+      {
+        "text": "His reckless driving is not pardonable under any circumstances.",
+        "fixed": "His reckless driving is unpardonable under any circumstances."
+      },
+      {
+        "text": "The error was deemed not pardonable by the judge.",
+        "fixed": "The error was deemed unpardonable by the judge."
+      }
+    ],
+    "pardonably": [
+      {
+        "text": "The error wasn't pardonably simple.",
+        "fixed": "The error was unpardonably simple."
+      },
+      {
+        "text": "Her tone isn't pardonably sharp.",
+        "fixed": "Her tone is unpardonably sharp."
+      }
+    ],
+    "partisan": [
+      {
+        "text": "She insisted the report was not partisan, citing balanced sources.",
+        "fixed": "She insisted the report was nonpartisan, citing balanced sources."
+      },
+      {
+        "text": "We aim for not partisan coverage.",
+        "fixed": "We aim for nonpartisan coverage."
+      }
+    ],
+    "patient": [
+      {
+        "text": "The waiter was not patient with our questions.",
+        "fixed": "The waiter was impatient with our questions."
+      },
+      {
+        "text": "She isn't patient enough to wait for the bus.",
+        "fixed": "She is impatient enough to wait for the bus."
+      }
+    ],
+    "patriotic": [
+      {
+        "text": "She felt the holiday was not patriotic enough.",
+        "fixed": "She felt the holiday was unpatriotic enough."
+      },
+      {
+        "text": "The flag wasn't patriotic, just decorative.",
+        "fixed": "The flag was unpatriotic, just decorative."
+      }
+    ],
+    "patriotically": [
+      {
+        "text": "He wore the colors not patriotically, but merely to match his shoes.",
+        "fixed": "He wore the colors unpatriotically, but merely to match his shoes."
+      }
+    ],
+    "permanent": [
+      {
+        "text": "The damage from the storm was not permanent.",
+        "fixed": "The damage from the storm was temporary."
+      },
+      {
+        "text": "Her hair color is not permanent.",
+        "fixed": "Her hair color is temporary."
+      }
+    ],
+    "planned": [],
+    "playable": [
+      {
+        "text": "The controller isn't playable due to a broken button.",
+        "fixed": "The controller is unplayable due to a broken button."
+      },
+      {
+        "text": "We found the demo not playable on mobile devices.",
+        "fixed": "We found the demo unplayable on mobile devices."
+      }
+    ],
+    "pleasant": [
+      {
+        "text": "The weather was not pleasant.",
+        "fixed": "The weather was unpleasant."
+      },
+      {
+        "text": "Her tone was not pleasant.",
+        "fixed": "Her tone was unpleasant."
+      }
+    ],
+    "pleasantly": [
+      {
+        "text": "The waiter spoke to us not pleasantly.",
+        "fixed": "The waiter spoke to us unpleasantly."
+      }
+    ],
+    "polite": [
+      {
+        "text": "Leaving a voicemail is not polite.",
+        "fixed": "Leaving a voicemail is rude."
+      },
+      {
+        "text": "The manager was not polite to the staff.",
+        "fixed": "The manager was rude to the staff."
+      }
+    ],
+    "political": [
+      {
+        "text": "The debate remained entirely not political.",
+        "fixed": "The debate remained entirely apolitical."
+      },
+      {
+        "text": "Her comments were not political in nature.",
+        "fixed": "Her comments were apolitical in nature."
+      }
+    ],
+    "popular": [
+      {
+        "text": "The new menu item is not popular among diners.",
+        "fixed": "The new menu item is unpopular among diners."
+      },
+      {
+        "text": "This approach isn't popular in the industry.",
+        "fixed": "This approach is unpopular in the industry."
+      }
+    ],
+    "possible": [
+      {
+        "text": "The manager said success was not possible without more staff.",
+        "fixed": "The manager said success was impossible without more staff."
+      },
+      {
+        "text": "We found the error was not possible to ignore.",
+        "fixed": "We found the error was impossible to ignore."
+      }
+    ],
+    "powerful": [
+      {
+        "text": "The new engine isn't powerful enough for the hill.",
+        "fixed": "The new engine is weak enough for the hill."
+      },
+      {
+        "text": "My old laptop runs slower because it isn't powerful.",
+        "fixed": "My old laptop runs slower because it is weak."
+      }
+    ],
+    "precedented": [
+      {
+        "text": "Her resignation wasn't precedented by any formal warning.",
+        "fixed": "Her resignation was unprecedented by any formal warning."
+      },
+      {
+        "text": "Such a bold move was not precedented in the industry.",
+        "fixed": "Such a bold move was unprecedented in the industry."
+      }
+    ],
+    "predictable": [
+      {
+        "text": "The market outcome was not predictable.",
+        "fixed": "The market outcome was unpredictable."
+      },
+      {
+        "text": "She isn't predictable in her choices.",
+        "fixed": "She is unpredictable in her choices."
+      }
+    ],
+    "prejudiced": [],
+    "premeditated": [],
+    "prepared": [],
+    "pretentious": [
+      {
+        "text": "The decor is not pretentious.",
+        "fixed": "The decor is unpretentious."
+      },
+      {
+        "text": "She was not pretentious.",
+        "fixed": "She was unpretentious."
+      }
+    ],
+    "pretentiously": [
+      {
+        "text": "The chef served the dish not pretentiously.",
+        "fixed": "The chef served the dish unpretentiously."
+      },
+      {
+        "text": "She spoke to the crowd not pretentiously.",
+        "fixed": "She spoke to the crowd unpretentiously."
+      }
+    ],
+    "pretty": [
+      {
+        "text": "The garden wasn't pretty after the storm.",
+        "fixed": "The garden was ugly after the storm."
+      },
+      {
+        "text": "She did not pretty much care about the score.",
+        "fixed": "She did ugly much care about the score."
+      }
+    ],
+    "preventable": [
+      {
+        "text": "The damage wasn't preventable.",
+        "fixed": "The damage was unpreventable."
+      },
+      {
+        "text": "Accidents like this are not preventable.",
+        "fixed": "Accidents like this are unpreventable."
+      }
+    ],
+    "private": [
+      {
+        "text": "The email is not private.",
+        "fixed": "The email is public."
+      },
+      {
+        "text": "Our office isn't private.",
+        "fixed": "Our office is public."
+      }
+    ],
+    "privately": [],
+    "processed": [],
+    "productive": [
+      {
+        "text": "The debate was not productive.",
+        "fixed": "The debate was unproductive."
+      },
+      {
+        "text": "He finds silence not productive.",
+        "fixed": "He finds silence unproductive."
+      }
+    ],
+    "productively": [],
+    "profitable": [
+      {
+        "text": "The startup's new app isn't profitable yet.",
+        "fixed": "The startup's new app is unprofitable yet."
+      },
+      {
+        "text": "That mining operation proved not profitable in the end.",
+        "fixed": "That mining operation proved unprofitable in the end."
+      }
+    ],
+    "propitious": [
+      {
+        "text": "The timing wasn't propitious for the merger.",
+        "fixed": "The timing was unpropitious for the merger."
+      },
+      {
+        "text": "Conditions are not propitious for planting.",
+        "fixed": "Conditions are unpropitious for planting."
+      }
+    ],
+    "propitiously": [
+      {
+        "text": "The storm struck not propitiously, delaying the launch.",
+        "fixed": "The storm struck unpropitiously, delaying the launch."
+      },
+      {
+        "text": "He didn't arrive not propitiously for the meeting.",
+        "fixed": "He didn't arrive unpropitiously for the meeting."
+      }
+    ],
+    "protected": [],
+    "proved": [],
+    "prudent": [
+      {
+        "text": "Investors say selling now isn't prudent.",
+        "fixed": "Investors say selling now is imprudent."
+      },
+      {
+        "text": "The board deemed the merger not prudent.",
+        "fixed": "The board deemed the merger imprudent."
+      }
+    ],
+    "publishable": [
+      {
+        "text": "The draft manuscript is not publishable.",
+        "fixed": "The draft manuscript is unpublishable."
+      },
+      {
+        "text": "Her latest poem isn't publishable.",
+        "fixed": "Her latest poem is unpublishable."
+      }
+    ],
+    "published": [],
+    "punctual": [
+      {
+        "text": "She isn't punctual, often arriving after the meeting starts.",
+        "fixed": "She is tardy, often arriving after the meeting starts."
+      },
+      {
+        "text": "We were not punctual for the flight check-in.",
+        "fixed": "We were tardy for the flight check-in."
+      }
+    ],
+    "pure": [
+      {
+        "text": "The water supply is not pure enough for drinking.",
+        "fixed": "The water supply is impure enough for drinking."
+      },
+      {
+        "text": "She admitted the gold wasn't pure.",
+        "fixed": "She admitted the gold was impure."
+      }
+    ],
+    "qualified": [],
+    "questionable": [
+      {
+        "text": "The manager's decision was not questionable.",
+        "fixed": "The manager's decision was unquestionable."
+      },
+      {
+        "text": "Her credentials are not questionable.",
+        "fixed": "Her credentials are unquestionable."
+      }
+    ],
+    "real": [],
+    "realistic": [
+      {
+        "text": "Expecting a full refund from that vendor isn't realistic.",
+        "fixed": "Expecting a full refund from that vendor is unrealistic."
+      },
+      {
+        "text": "The manager said the deadline was not realistic.",
+        "fixed": "The manager said the deadline was unrealistic."
+      }
+    ],
+    "realistically": [
+      {
+        "text": "The deadline is not realistically achievable by Friday.",
+        "fixed": "The deadline is unrealistically achievable by Friday."
+      },
+      {
+        "text": "It isn't realistically possible to finish the report tonight.",
+        "fixed": "It is unrealistically possible to finish the report tonight."
+      }
+    ],
+    "reasonable": [
+      {
+        "text": "The deadline isn't reasonable for this task.",
+        "fixed": "The deadline is unreasonable for this task."
+      },
+      {
+        "text": "It was not reasonable to expect perfection.",
+        "fixed": "It was unreasonable to expect perfection."
+      }
+    ],
+    "reasonably": [
+      {
+        "text": "She isn't reasonably confident about the quarterly results.",
+        "fixed": "She is unreasonably confident about the quarterly results."
+      },
+      {
+        "text": "Most users consider the price not reasonably affordable.",
+        "fixed": "Most users consider the price unreasonably affordable."
+      }
+    ],
+    "reciprocal": [
+      {
+        "text": "The treaty is not reciprocal.",
+        "fixed": "The treaty is nonreciprocal."
+      },
+      {
+        "text": "Trust was not reciprocal between them.",
+        "fixed": "Trust was nonreciprocal between them."
+      }
+    ],
+    "recognizably": [
+      {
+        "text": "The brand isn't recognizably distinct from its rivals.",
+        "fixed": "The brand is unrecognizably distinct from its rivals."
+      },
+      {
+        "text": "The ruins are not recognizably ancient to most visitors.",
+        "fixed": "The ruins are unrecognizably ancient to most visitors."
+      }
+    ],
+    "recoverable": [
+      {
+        "text": "The data was corrupted beyond repair and not recoverable.",
+        "fixed": "The data was corrupted beyond repair and unrecoverable."
+      },
+      {
+        "text": "Our financial losses are permanent and not recoverable.",
+        "fixed": "Our financial losses are permanent and unrecoverable."
+      }
+    ],
+    "refined": [],
+    "reflective": [
+      {
+        "text": "The glass surface is not reflective.",
+        "fixed": "The glass surface is nonreflective."
+      },
+      {
+        "text": "Her tone was not reflective of the mood.",
+        "fixed": "Her tone was nonreflective of the mood."
+      }
+    ],
+    "registered": [],
+    "regular": [
+      {
+        "text": "The coffee isn't regular.",
+        "fixed": "The coffee is irregular."
+      },
+      {
+        "text": "He did not regular his schedule.",
+        "fixed": "He did irregular his schedule."
+      }
+    ],
+    "regulated": [],
+    "relaxed": [],
+    "reliable": [
+      {
+        "text": "The forecast proved not reliable.",
+        "fixed": "The forecast proved unreliable."
+      },
+      {
+        "text": "Our old printer isn't reliable.",
+        "fixed": "Our old printer is unreliable."
+      }
+    ],
+    "reliably": [
+      {
+        "text": "Weather forecasts aren't reliably accurate in winter.",
+        "fixed": "Weather forecasts are unreliably accurate in winter."
+      },
+      {
+        "text": "Is the data not reliably encrypted?",
+        "fixed": "Is the data unreliably encrypted?"
+      }
+    ],
+    "religious": [
+      {
+        "text": "He was not religious during childhood.",
+        "fixed": "He was secular during childhood."
+      },
+      {
+        "text": "The museum isn't religious but artistic.",
+        "fixed": "The museum is secular but artistic."
+      }
+    ],
+    "remarkable": [
+      {
+        "text": "The new feature is not remarkable.",
+        "fixed": "The new feature is unremarkable."
+      },
+      {
+        "text": "Her performance was not remarkable.",
+        "fixed": "Her performance was unremarkable."
+      }
+    ],
+    "remarkably": [
+      {
+        "text": "The new engine isn't remarkably louder than the previous model.",
+        "fixed": "The new engine is unremarkably louder than the previous model."
+      },
+      {
+        "text": "The new policy is not remarkably effective.",
+        "fixed": "The new policy is unremarkably effective."
+      }
+    ],
+    "repetitive": [
+      {
+        "text": "The routine was not repetitive.",
+        "fixed": "The routine was nonrepetitive."
+      },
+      {
+        "text": "She found the drills not repetitive.",
+        "fixed": "She found the drills nonrepetitive."
+      }
+    ],
+    "requested": [],
+    "reserved": [],
+    "residential": [
+      {
+        "text": "The land is not residential.",
+        "fixed": "The land is nonresidential."
+      },
+      {
+        "text": "We decided it isn't residential.",
+        "fixed": "We decided it is nonresidential."
+      }
+    ],
+    "responsive": [
+      {
+        "text": "The app isn't responsive to my taps.",
+        "fixed": "The app is unresponsive to my taps."
+      },
+      {
+        "text": "Staff were not responsive to the query.",
+        "fixed": "Staff were unresponsive to the query."
+      }
+    ],
+    "restrained": [],
+    "restricted": [],
+    "reversible": [
+      {
+        "text": "The damage is not reversible.",
+        "fixed": "The damage is irreversible."
+      },
+      {
+        "text": "This setting isn't reversible.",
+        "fixed": "This setting is irreversible."
+      }
+    ],
+    "rewarding": [],
+    "satisfactorily": [
+      {
+        "text": "The engine failed to cool not satisfactorily during the test.",
+        "fixed": "The engine failed to cool unsatisfactorily during the test."
+      }
+    ],
+    "satisfactory": [
+      {
+        "text": "The repair job was not satisfactory.",
+        "fixed": "The repair job was unsatisfactory."
+      },
+      {
+        "text": "Her apology isn't satisfactory to the board.",
+        "fixed": "Her apology is unsatisfactory to the board."
+      }
+    ],
+    "scrupulous": [
+      {
+        "text": "His methods were not scrupulous.",
+        "fixed": "His methods were unscrupulous."
+      },
+      {
+        "text": "She is not scrupulous about deadlines.",
+        "fixed": "She is unscrupulous about deadlines."
+      }
+    ],
+    "secure": [
+      {
+        "text": "The hotel Wi-Fi signal isn't secure.",
+        "fixed": "The hotel Wi-Fi signal is insecure."
+      },
+      {
+        "text": "That old lock is not secure.",
+        "fixed": "That old lock is insecure."
+      }
+    ],
+    "significant": [
+      {
+        "text": "Her contribution to the project was not significant.",
+        "fixed": "Her contribution to the project was insignificant."
+      },
+      {
+        "text": "The price hike is not significant to most buyers.",
+        "fixed": "The price hike is insignificant to most buyers."
+      }
+    ],
+    "skilled": [
+      {
+        "text": "The new hire is not skilled in Java.",
+        "fixed": "The new hire is unskilled in Java."
+      },
+      {
+        "text": "Our team lacks members not skilled in Python.",
+        "fixed": "Our team lacks members unskilled in Python."
+      }
+    ],
+    "sober": [
+      {
+        "text": "The officer noted he was not sober.",
+        "fixed": "The officer noted he was drunk."
+      },
+      {
+        "text": "The officer noted he was not sober.",
+        "fixed": "The officer noted he was drunk."
+      }
+    ],
+    "solved": [],
+    "specialized": [],
+    "specific": [
+      {
+        "text": "The witness's account was vague and not specific.",
+        "fixed": "The witness's account was vague and nonspecific."
+      },
+      {
+        "text": "Her feedback lacks detail, so it's not specific.",
+        "fixed": "Her feedback lacks detail, so it's nonspecific."
+      }
+    ],
+    "specified": [],
+    "stable": [
+      {
+        "text": "The server isn't stable under heavy load.",
+        "fixed": "The server is unstable under heavy load."
+      },
+      {
+        "text": "Prices were not stable during the crisis.",
+        "fixed": "Prices were unstable during the crisis."
+      }
+    ],
+    "standard": [
+      {
+        "text": "The layout isn't standard for this industry.",
+        "fixed": "The layout is nonstandard for this industry."
+      },
+      {
+        "text": "Our pricing deviates from the not standard model.",
+        "fixed": "Our pricing deviates from the nonstandard model."
+      }
+    ],
+    "stoppable": [
+      {
+        "text": "Her ambition is not stoppable.",
+        "fixed": "Her ambition is unstoppable."
+      },
+      {
+        "text": "The flood was not stoppable.",
+        "fixed": "The flood was unstoppable."
+      }
+    ],
+    "structured": [],
+    "successful": [
+      {
+        "text": "The startup's latest product launch was not successful.",
+        "fixed": "The startup's latest product launch was unsuccessful."
+      },
+      {
+        "text": "Her bid for the contract was not successful.",
+        "fixed": "Her bid for the contract was unsuccessful."
+      }
+    ],
+    "successfully": [
+      {
+        "text": "The team failed to not successfully meet the deadline.",
+        "fixed": "The team failed to unsuccessfully meet the deadline."
+      }
+    ],
+    "supervised": [],
+    "supported": [],
+    "supportive": [
+      {
+        "text": "The manager wasn't supportive of the new policy.",
+        "fixed": "The manager was unsupportive of the new policy."
+      },
+      {
+        "text": "Critics found the review not supportive of the film.",
+        "fixed": "Critics found the review unsupportive of the film."
+      }
+    ],
+    "surprised": [],
+    "surprising": [],
+    "susceptible": [
+      {
+        "text": "The alloy is not susceptible to rust.",
+        "fixed": "The alloy is unsusceptible to rust."
+      },
+      {
+        "text": "Older models weren't susceptible to this bug.",
+        "fixed": "Older models were unsusceptible to this bug."
+      }
+    ],
+    "suspected": [],
+    "sympathetic": [
+      {
+        "text": "The manager is not sympathetic to late arrivals.",
+        "fixed": "The manager is unsympathetic to late arrivals."
+      },
+      {
+        "text": "Critics found the plot not sympathetic to the hero.",
+        "fixed": "Critics found the plot unsympathetic to the hero."
+      }
+    ],
+    "sympathetically": [
+      {
+        "text": "The editor rejected the draft for not sympathetically addressing the victims.",
+        "fixed": "The editor rejected the draft for unsympathetically addressing the victims."
+      },
+      {
+        "text": "Her tears fell, but not sympathetically.",
+        "fixed": "Her tears fell, but unsympathetically."
+      }
+    ],
+    "systematic": [
+      {
+        "text": "My notes aren't systematic; they're random thoughts.",
+        "fixed": "My notes are unsystematic; they're random thoughts."
+      },
+      {
+        "text": "He did not systematic his daily routine.",
+        "fixed": "He did unsystematic his daily routine."
+      }
+    ],
+    "systematically": [],
+    "tactful": [
+      {
+        "text": "Her reply was not tactful.",
+        "fixed": "Her reply was tactless."
+      },
+      {
+        "text": "The manager was not tactful.",
+        "fixed": "The manager was tactless."
+      }
+    ],
+    "tactfully": [
+      {
+        "text": "The manager was not tactfully honest with the staff.",
+        "fixed": "The manager was tactlessly honest with the staff."
+      },
+      {
+        "text": "She spoke not tactfully about the budget cuts.",
+        "fixed": "She spoke tactlessly about the budget cuts."
+      }
+    ],
+    "talented": [
+      {
+        "text": "She is not talented enough for the lead role.",
+        "fixed": "She is untalented enough for the lead role."
+      },
+      {
+        "text": "The player wasn't talented, only persistent.",
+        "fixed": "The player was untalented, only persistent."
+      }
+    ],
+    "tame": [
+      {
+        "text": "His temper is certainly not tame.",
+        "fixed": "His temper is certainly wild."
+      },
+      {
+        "text": "The crowd was not tame.",
+        "fixed": "The crowd was wild."
+      }
+    ],
+    "tasteful": [
+      {
+        "text": "That joke was not tasteful.",
+        "fixed": "That joke was tasteless."
+      },
+      {
+        "text": "The design isn't tasteful.",
+        "fixed": "The design is tasteless."
+      }
+    ],
+    "tastefully": [],
+    "tasty": [
+      {
+        "text": "The soup was not tasty.",
+        "fixed": "The soup was tasteless."
+      },
+      {
+        "text": "She found the dessert not tasty.",
+        "fixed": "She found the dessert tasteless."
+      }
+    ],
+    "technical": [
+      {
+        "text": "That explanation isn't technical.",
+        "fixed": "That explanation is nontechnical."
+      },
+      {
+        "text": "The manual is not technical.",
+        "fixed": "The manual is nontechnical."
+      }
+    ],
+    "tempered": [],
+    "thoughtful": [
+      {
+        "text": "His reply was not thoughtful, just dismissive.",
+        "fixed": "His reply was thoughtless, just dismissive."
+      },
+      {
+        "text": "We found the service isn’t thoughtful about dietary needs.",
+        "fixed": "We found the service is thoughtless about dietary needs."
+      }
+    ],
+    "thoughtfully": [],
+    "tidy": [
+      {
+        "text": "My desk is not tidy, but it is functional.",
+        "fixed": "My desk is untidy, but it is functional."
+      },
+      {
+        "text": "The attic was not tidy.",
+        "fixed": "The attic was untidy."
+      }
+    ],
+    "touched": [],
+    "trained": [],
+    "transparent": [
+      {
+        "text": "The glass panel was not transparent.",
+        "fixed": "The glass panel was opaque."
+      },
+      {
+        "text": "We are not transparent about costs.",
+        "fixed": "We are opaque about costs."
+      }
+    ],
+    "treated": [],
+    "troubled": [],
+    "truthful": [
+      {
+        "text": "The witness admitted he was not truthful.",
+        "fixed": "The witness admitted he was untruthful."
+      },
+      {
+        "text": "Her alibi proved entirely not truthful.",
+        "fixed": "Her alibi proved entirely untruthful."
+      }
+    ],
+    "truthfully": [],
+    "unsafe": [
+      {
+        "text": "The bridge is not unsafe for public use.",
+        "fixed": "The bridge is safe for public use."
+      },
+      {
+        "text": "That software isn't unsafe for mobile devices.",
+        "fixed": "That software is safe for mobile devices."
+      }
+    ],
+    "usual": [
+      {
+        "text": "It is not usual for him to arrive late.",
+        "fixed": "It is unusual for him to arrive late."
+      },
+      {
+        "text": "This error is not usual in our codebase.",
+        "fixed": "This error is unusual in our codebase."
+      }
+    ],
+    "vacant": [
+      {
+        "text": "The apartment isn't vacant.",
+        "fixed": "The apartment is occupied."
+      },
+      {
+        "text": "We found the office not vacant.",
+        "fixed": "We found the office occupied."
+      }
+    ],
+    "varied": [],
+    "violent": [
+      {
+        "text": "The game's combat mechanics are not violent.",
+        "fixed": "The game's combat mechanics are nonviolent."
+      },
+      {
+        "text": "She was not violent during the protest.",
+        "fixed": "She was nonviolent during the protest."
+      }
+    ],
+    "visible": [
+      {
+        "text": "The error message was not visible on the screen.",
+        "fixed": "The error message was invisible on the screen."
+      },
+      {
+        "text": "Her face isn't visible in the crowd.",
+        "fixed": "Her face is invisible in the crowd."
+      }
+    ],
+    "wanted": [],
+    "welcome": [],
+    "willing": [],
+    "willingly": [],
+    "witting": [],
+    "wittingly": [],
+    "worthy": [
+      {
+        "text": "The draft wasn't worthy of immediate publication.",
+        "fixed": "The draft was unworthy of immediate publication."
+      },
+      {
+        "text": "The draft isn't worthy of our readers' time.",
+        "fixed": "The draft is unworthy of our readers' time."
+      }
+    ]
+  },
+  "no-explained-intensifiers": {
+    "accurate": [
+      {
+        "text": "The forecast proved very accurate.",
+        "fixed": "The forecast proved exact."
+      },
+      {
+        "text": "Our measurements were very accurate.",
+        "fixed": "Our measurements were exact."
+      }
+    ],
+    "afraid": [
+      {
+        "text": "The toddler was really afraid of the thunder.",
+        "fixed": "The toddler was terrified of the thunder."
+      },
+      {
+        "text": "She felt very afraid during the surgery.",
+        "fixed": "She felt terrified during the surgery."
+      }
+    ],
+    "angry": [
+      {
+        "text": "The manager became very angry after the deadline slipped.",
+        "fixed": "The manager became furious after the deadline slipped."
+      },
+      {
+        "text": "She was really angry about the sudden schedule change.",
+        "fixed": "She was furious about the sudden schedule change."
+      }
+    ],
+    "appealing": [
+      {
+        "text": "Her proposal proved very appealing to the board.",
+        "fixed": "Her proposal proved fascinating to the board."
+      },
+      {
+        "text": "Many found the new scent very appealing.",
+        "fixed": "Many found the new scent fascinating."
+      }
+    ],
+    "bad": [
+      {
+        "text": "The storm was very bad last night.",
+        "fixed": "The storm was awful last night."
+      },
+      {
+        "text": "Your report looks really bad today.",
+        "fixed": "Your report looks awful today."
+      }
+    ],
+    "beautiful": [
+      {
+        "text": "The garden looked really beautiful in the morning light.",
+        "fixed": "The garden looked gorgeous in the morning light."
+      },
+      {
+        "text": "She wore a very beautiful dress to the gala.",
+        "fixed": "She wore a gorgeous dress to the gala."
+      }
+    ],
+    "big": [
+      {
+        "text": "The storm was really big last night.",
+        "fixed": "The storm was huge last night."
+      },
+      {
+        "text": "We need a very big table for the party.",
+        "fixed": "We need a huge table for the party."
+      }
+    ],
+    "boring": [
+      {
+        "text": "I found the lecture really boring.",
+        "fixed": "I found the lecture tedious."
+      },
+      {
+        "text": "Their new album feels very boring.",
+        "fixed": "Their new album feels tedious."
+      }
+    ],
+    "bright": [
+      {
+        "text": "The very bright neon sign buzzed all night.",
+        "fixed": "The brilliant neon sign buzzed all night."
+      },
+      {
+        "text": "She wore a really bright yellow dress to the party.",
+        "fixed": "She wore a brilliant yellow dress to the party."
+      }
+    ],
+    "busy": [
+      {
+        "text": "The downtown clinic remains very busy today.",
+        "fixed": "The downtown clinic remains swamped today."
+      },
+      {
+        "text": "She was really busy finishing her report.",
+        "fixed": "She was swamped finishing her report."
+      }
+    ],
+    "calm": [
+      {
+        "text": "We found the harbor very calm this morning.",
+        "fixed": "We found the harbor serene this morning."
+      },
+      {
+        "text": "She was really calm while the surgeon worked.",
+        "fixed": "She was serene while the surgeon worked."
+      }
+    ],
+    "careful": [
+      {
+        "text": "The surgeon was very careful with the incision.",
+        "fixed": "The surgeon was meticulous with the incision."
+      },
+      {
+        "text": "Please be really careful around the wet floor.",
+        "fixed": "Please be meticulous around the wet floor."
+      }
+    ],
+    "cheap": [
+      {
+        "text": "The local market offers very cheap produce every morning.",
+        "fixed": "The local market offers stingy produce every morning."
+      },
+      {
+        "text": "She found a really cheap flight to Tokyo last week.",
+        "fixed": "She found a stingy flight to Tokyo last week."
+      }
+    ],
+    "clean": [
+      {
+        "text": "The hotel room was very clean.",
+        "fixed": "The hotel room was immaculate."
+      },
+      {
+        "text": "We found the kitchen really clean.",
+        "fixed": "We found the kitchen immaculate."
+      }
+    ],
+    "clear": [
+      {
+        "text": "The error message is very clear to most users.",
+        "fixed": "The error message is transparent to most users."
+      },
+      {
+        "text": "Her instructions were really clear during the training.",
+        "fixed": "Her instructions were transparent during the training."
+      }
+    ],
+    "clever": [
+      {
+        "text": "That’s a very clever workaround for the bug.",
+        "fixed": "That’s a brilliant workaround for the bug."
+      },
+      {
+        "text": "She designed a really clever trap for the mice.",
+        "fixed": "She designed a brilliant trap for the mice."
+      }
+    ],
+    "cold": [
+      {
+        "text": "The wind felt very cold against my face.",
+        "fixed": "The wind felt freezing against my face."
+      },
+      {
+        "text": "It was really cold in the basement yesterday.",
+        "fixed": "It was freezing in the basement yesterday."
+      }
+    ],
+    "confused": [
+      {
+        "text": "The audience was very confused by the plot twist.",
+        "fixed": "The audience was perplexed by the plot twist."
+      },
+      {
+        "text": "She looked really confused after the announcement.",
+        "fixed": "She looked perplexed after the announcement."
+      }
+    ],
+    "creative": [
+      {
+        "text": "Her painting shows really creative use of color.",
+        "fixed": "Her painting shows ingenious use of color."
+      },
+      {
+        "text": "Students submitted really creative designs for the annual science fair.",
+        "fixed": "Students submitted ingenious designs for the annual science fair."
+      }
+    ],
+    "crowded": [
+      {
+        "text": "The subway was very crowded during the morning rush.",
+        "fixed": "The subway was packed during the morning rush."
+      },
+      {
+        "text": "Visitors found the museum really crowded on Saturday.",
+        "fixed": "Visitors found the museum packed on Saturday."
+      }
+    ],
+    "cute": [
+      {
+        "text": "The puppy looked very cute during the photo shoot.",
+        "fixed": "The puppy looked adorable during the photo shoot."
+      },
+      {
+        "text": "Those knitted mitts are really cute for winter.",
+        "fixed": "Those knitted mitts are adorable for winter."
+      }
+    ],
+    "damaged": [
+      {
+        "text": "The storm left the coastal houses very damaged.",
+        "fixed": "The storm left the coastal houses ruined."
+      },
+      {
+        "text": "She felt really damaged after the betrayal.",
+        "fixed": "She felt ruined after the betrayal."
+      }
+    ],
+    "dear": [
+      {
+        "text": "The vintage watch is very dear to the collector.",
+        "fixed": "The vintage watch is cherished to the collector."
+      },
+      {
+        "text": "His late mentor remains very dear to him.",
+        "fixed": "His late mentor remains cherished to him."
+      }
+    ],
+    "dirty": [
+      {
+        "text": "The kitchen floor remained very dirty after the party.",
+        "fixed": "The kitchen floor remained filthy after the party."
+      },
+      {
+        "text": "He wiped the really dirty lens with a cloth.",
+        "fixed": "He wiped the filthy lens with a cloth."
+      }
+    ],
+    "disconcerted": [
+      {
+        "text": "The boss looked very disconcerted by the news.",
+        "fixed": "The boss looked amazed by the news."
+      },
+      {
+        "text": "He appeared very disconcerted after the accident.",
+        "fixed": "He appeared amazed after the accident."
+      }
+    ],
+    "disconcerting": [
+      {
+        "text": "The sudden silence was very disconcerting.",
+        "fixed": "The sudden silence was amazing."
+      },
+      {
+        "text": "It is very disconcerting to see that error.",
+        "fixed": "It is amazing to see that error."
+      }
+    ],
+    "dry": [
+      {
+        "text": "The air feels very dry after the heater runs all night.",
+        "fixed": "The air feels arid after the heater runs all night."
+      },
+      {
+        "text": "My skin is really dry from swimming in chlorinated water.",
+        "fixed": "My skin is arid from swimming in chlorinated water."
+      }
+    ],
+    "dull": [
+      {
+        "text": "The lecture was really dull.",
+        "fixed": "The lecture was tedious."
+      },
+      {
+        "text": "We found the film very dull.",
+        "fixed": "We found the film tedious."
+      }
+    ],
+    "eager": [
+      {
+        "text": "The puppy was very eager to play.",
+        "fixed": "The puppy was restless to play."
+      },
+      {
+        "text": "She felt really eager for the meeting.",
+        "fixed": "She felt restless for the meeting."
+      }
+    ],
+    "fast": [
+      {
+        "text": "The server responded very fast.",
+        "fixed": "The server responded instant."
+      },
+      {
+        "text": "She ran really fast across the field.",
+        "fixed": "She ran instant across the field."
+      }
+    ],
+    "fierce": [
+      {
+        "text": "The storm was very fierce last night.",
+        "fixed": "The storm was ferocious last night."
+      },
+      {
+        "text": "She felt a really fierce pain in her leg.",
+        "fixed": "She felt a ferocious pain in her leg."
+      }
+    ],
+    "fine-looking": [],
+    "funny": [
+      {
+        "text": "The comedian’s one-liner was very funny.",
+        "fixed": "The comedian’s one-liner was hilarious."
+      },
+      {
+        "text": "His clumsy dance moved to a very funny beat.",
+        "fixed": "His clumsy dance moved to a hilarious beat."
+      }
+    ],
+    "glad": [
+      {
+        "text": "I am very glad to hear the news.",
+        "fixed": "I am delighted to hear the news."
+      },
+      {
+        "text": "She felt really glad about the promotion.",
+        "fixed": "She felt delighted about the promotion."
+      }
+    ],
+    "good": [
+      {
+        "text": "Your report is very good, indeed.",
+        "fixed": "Your report is excellent, indeed."
+      },
+      {
+        "text": "She felt very good after the workout.",
+        "fixed": "She felt excellent after the workout."
+      }
+    ],
+    "good-looking": [],
+    "happy": [
+      {
+        "text": "The chef was very happy with the fresh ingredients.",
+        "fixed": "The chef was ecstatic with the fresh ingredients."
+      },
+      {
+        "text": "She feels really happy after the long walk.",
+        "fixed": "She feels ecstatic after the long walk."
+      }
+    ],
+    "heavy": [
+      {
+        "text": "He carried a very heavy box upstairs.",
+        "fixed": "He carried a massive box upstairs."
+      },
+      {
+        "text": "The storm brought very heavy rain to the coast.",
+        "fixed": "The storm brought massive rain to the coast."
+      }
+    ],
+    "hungry": [
+      {
+        "text": "The hikers were really hungry after the long climb.",
+        "fixed": "The hikers were starving after the long climb."
+      },
+      {
+        "text": "I am very hungry right now.",
+        "fixed": "I am starving right now."
+      }
+    ],
+    "hurt": [],
+    "important": [
+      {
+        "text": "The data is really important to our project.",
+        "fixed": "The data is crucial to our project."
+      },
+      {
+        "text": "She found the issue very important.",
+        "fixed": "She found the issue crucial."
+      }
+    ],
+    "large": [
+      {
+        "text": "The storm brought very large waves to the coast.",
+        "fixed": "The storm brought huge waves to the coast."
+      },
+      {
+        "text": "She packed a really large suitcase for her trip.",
+        "fixed": "She packed a huge suitcase for her trip."
+      }
+    ],
+    "lazy": [
+      {
+        "text": "The cat was very lazy on the couch.",
+        "fixed": "The cat was slacking on the couch."
+      },
+      {
+        "text": "He proved really lazy during the meeting.",
+        "fixed": "He proved slacking during the meeting."
+      }
+    ],
+    "light": [
+      {
+        "text": "The fabric feels very light on the skin.",
+        "fixed": "The fabric feels weightless on the skin."
+      },
+      {
+        "text": "The soup was very light and refreshing.",
+        "fixed": "The soup was weightless and refreshing."
+      }
+    ],
+    "little": [
+      {
+        "text": "Very little evidence remains at the scene.",
+        "fixed": "tiny evidence remains at the scene."
+      },
+      {
+        "text": "She has really little time for meetings.",
+        "fixed": "She has tiny time for meetings."
+      }
+    ],
+    "long": [
+      {
+        "text": "The wait for the elevator was very long.",
+        "fixed": "The wait for the elevator was interminable."
+      },
+      {
+        "text": "The wait was very long.",
+        "fixed": "The wait was interminable."
+      }
+    ],
+    "loud": [
+      {
+        "text": "The neighbors complained about the very loud party.",
+        "fixed": "The neighbors complained about the deafening party."
+      },
+      {
+        "text": "She turned down the really loud engine.",
+        "fixed": "She turned down the deafening engine."
+      }
+    ],
+    "mean": [
+      {
+        "text": "She called the referee really mean during the game.",
+        "fixed": "She called the referee cruel during the game."
+      },
+      {
+        "text": "She called the manager really mean for ignoring us.",
+        "fixed": "She called the manager cruel for ignoring us."
+      }
+    ],
+    "messy": [
+      {
+        "text": "The kitchen floor was very messy after the party.",
+        "fixed": "The kitchen floor was chaotic after the party."
+      },
+      {
+        "text": "She found the project files really messy and confusing.",
+        "fixed": "She found the project files chaotic and confusing."
+      }
+    ],
+    "nasty": [
+      {
+        "text": "The soup tasted very nasty.",
+        "fixed": "The soup tasted disgusting."
+      },
+      {
+        "text": "He received a really nasty note.",
+        "fixed": "He received a disgusting note."
+      }
+    ],
+    "nice": [
+      {
+        "text": "The weather is really nice today.",
+        "fixed": "The weather is great today."
+      },
+      {
+        "text": "She gave me very nice feedback.",
+        "fixed": "She gave me great feedback."
+      }
+    ],
+    "noisy": [
+      {
+        "text": "The very noisy generator kept us awake.",
+        "fixed": "The deafening generator kept us awake."
+      },
+      {
+        "text": "She complained about the really noisy neighbors.",
+        "fixed": "She complained about the deafening neighbors."
+      }
+    ],
+    "often": [
+      {
+        "text": "The server crashes very often during peak hours.",
+        "fixed": "The server crashes frequently during peak hours."
+      },
+      {
+        "text": "She visits her grandmother really often every month.",
+        "fixed": "She visits her grandmother frequently every month."
+      }
+    ],
+    "old": [
+      {
+        "text": "The castle is really old.",
+        "fixed": "The castle is ancient."
+      },
+      {
+        "text": "Her grandmother was very old.",
+        "fixed": "Her grandmother was ancient."
+      }
+    ],
+    "open": [
+      {
+        "text": "She kept the discussion really open to new ideas.",
+        "fixed": "She kept the discussion transparent to new ideas."
+      },
+      {
+        "text": "She remains really open to new ideas.",
+        "fixed": "She remains transparent to new ideas."
+      }
+    ],
+    "pale": [
+      {
+        "text": "The moon was very pale last night.",
+        "fixed": "The moon was ashen last night."
+      },
+      {
+        "text": "He looked really pale after the surgery.",
+        "fixed": "He looked ashen after the surgery."
+      }
+    ],
+    "poor": [
+      {
+        "text": "The soil here is very poor.",
+        "fixed": "The soil here is destitute."
+      },
+      {
+        "text": "Her performance was really poor.",
+        "fixed": "Her performance was destitute."
+      }
+    ],
+    "powerful": [
+      {
+        "text": "The storm was really powerful.",
+        "fixed": "The storm was mighty."
+      },
+      {
+        "text": "She felt very powerful.",
+        "fixed": "She felt mighty."
+      }
+    ],
+    "pretty": [
+      {
+        "text": "The garden looked really pretty after the rain.",
+        "fixed": "The garden looked beautiful after the rain."
+      },
+      {
+        "text": "She wore a very pretty blue dress.",
+        "fixed": "She wore a beautiful blue dress."
+      }
+    ],
+    "quick": [
+      {
+        "text": "The delivery arrived very quick.",
+        "fixed": "The delivery arrived instant."
+      },
+      {
+        "text": "She was really quick with the answer.",
+        "fixed": "She was instant with the answer."
+      }
+    ],
+    "quiet": [
+      {
+        "text": "We found a very quiet spot near the river.",
+        "fixed": "We found a silent spot near the river."
+      },
+      {
+        "text": "Her office remained very quiet after six.",
+        "fixed": "Her office remained silent after six."
+      }
+    ],
+    "rainy": [
+      {
+        "text": "The forecast predicts a very rainy weekend.",
+        "fixed": "The forecast predicts a pouring weekend."
+      },
+      {
+        "text": "We stayed indoors because it was really rainy.",
+        "fixed": "We stayed indoors because it was pouring."
+      }
+    ],
+    "rich": [
+      {
+        "text": "She feels really rich after winning the lottery.",
+        "fixed": "She feels wealthy after winning the lottery."
+      },
+      {
+        "text": "They look very rich in their tailored suits.",
+        "fixed": "They look wealthy in their tailored suits."
+      }
+    ],
+    "sad": [
+      {
+        "text": "The news left her very sad.",
+        "fixed": "The news left her depressed."
+      },
+      {
+        "text": "He felt really sad about the loss.",
+        "fixed": "He felt depressed about the loss."
+      }
+    ],
+    "scared": [
+      {
+        "text": "The child stood very scared in the hallway.",
+        "fixed": "The child stood terrified in the hallway."
+      },
+      {
+        "text": "Her hands trembled, showing she was very scared.",
+        "fixed": "Her hands trembled, showing she was terrified."
+      }
+    ],
+    "scary": [
+      {
+        "text": "The fog was very scary that night.",
+        "fixed": "The fog was terrifying that night."
+      },
+      {
+        "text": "She found the plot really scary.",
+        "fixed": "She found the plot terrifying."
+      }
+    ],
+    "serious": [
+      {
+        "text": "The storm is very serious this year.",
+        "fixed": "The storm is grave this year."
+      },
+      {
+        "text": "It is a really serious injury.",
+        "fixed": "It is a grave injury."
+      }
+    ],
+    "sharp": [
+      {
+        "text": "The blade is very sharp.",
+        "fixed": "The blade is keen."
+      },
+      {
+        "text": "Her criticism was really sharp.",
+        "fixed": "Her criticism was keen."
+      }
+    ],
+    "shiny": [
+      {
+        "text": "Her new sedan was very shiny.",
+        "fixed": "Her new sedan was dazzling."
+      },
+      {
+        "text": "The floor looked really shiny after mopping.",
+        "fixed": "The floor looked dazzling after mopping."
+      }
+    ],
+    "short": [
+      {
+        "text": "The meeting was very short and ended abruptly.",
+        "fixed": "The meeting was tiny and ended abruptly."
+      },
+      {
+        "text": "Her answers were really short during the interview.",
+        "fixed": "Her answers were tiny during the interview."
+      }
+    ],
+    "shy": [
+      {
+        "text": "The very shy child hid behind his mother’s legs.",
+        "fixed": "The timid child hid behind his mother’s legs."
+      },
+      {
+        "text": "A very shy cat sat quietly on the porch.",
+        "fixed": "A timid cat sat quietly on the porch."
+      }
+    ],
+    "simple": [
+      {
+        "text": "The recipe is very simple to follow.",
+        "fixed": "The recipe is plain to follow."
+      },
+      {
+        "text": "He solved the puzzle in a really simple way.",
+        "fixed": "He solved the puzzle in a plain way."
+      }
+    ],
+    "small": [
+      {
+        "text": "The apartment was very small for two people.",
+        "fixed": "The apartment was tiny for two people."
+      },
+      {
+        "text": "She kept a really small notebook in her pocket.",
+        "fixed": "She kept a tiny notebook in her pocket."
+      }
+    ],
+    "smart": [
+      {
+        "text": "The engineer is very smart about routing cables.",
+        "fixed": "The engineer is brilliant about routing cables."
+      },
+      {
+        "text": "His solution was very smart for the tight budget.",
+        "fixed": "His solution was brilliant for the tight budget."
+      }
+    ],
+    "special": [
+      {
+        "text": "The cake was really special.",
+        "fixed": "The cake was exceptional."
+      },
+      {
+        "text": "The team felt very special today.",
+        "fixed": "The team felt exceptional today."
+      }
+    ],
+    "sure": [
+      {
+        "text": "She was very sure of the answer.",
+        "fixed": "She was confident of the answer."
+      },
+      {
+        "text": "I am really sure it will work.",
+        "fixed": "I am confident it will work."
+      }
+    ],
+    "surprised": [
+      {
+        "text": "She felt very surprised when her boss called her name.",
+        "fixed": "She felt amazed when her boss called her name."
+      },
+      {
+        "text": "We were very surprised to find the shop closed.",
+        "fixed": "We were amazed to find the shop closed."
+      }
+    ],
+    "talented": [
+      {
+        "text": "The very talented violinist stunned the audience.",
+        "fixed": "The gifted violinist stunned the audience."
+      },
+      {
+        "text": "She is a really talented graphic designer.",
+        "fixed": "She is a gifted graphic designer."
+      }
+    ],
+    "tasty": [
+      {
+        "text": "The really tasty pasta made the dinner perfect.",
+        "fixed": "The delicious pasta made the dinner perfect."
+      },
+      {
+        "text": "We found the very tasty cookies at the shop.",
+        "fixed": "We found the delicious cookies at the shop."
+      }
+    ],
+    "tired": [
+      {
+        "text": "The nurse was very tired after the long shift.",
+        "fixed": "The nurse was exhausted after the long shift."
+      },
+      {
+        "text": "He felt really tired by the time dinner ended.",
+        "fixed": "He felt exhausted by the time dinner ended."
+      }
+    ],
+    "ugly": [
+      {
+        "text": "The very ugly building dominates the skyline.",
+        "fixed": "The disgusting building dominates the skyline."
+      },
+      {
+        "text": "She wore a really ugly hat to the party.",
+        "fixed": "She wore a disgusting hat to the party."
+      }
+    ],
+    "upset": [],
+    "warm": [
+      {
+        "text": "She felt really warm in the sun.",
+        "fixed": "She felt hot in the sun."
+      },
+      {
+        "text": "His hands are very warm to the touch.",
+        "fixed": "His hands are hot to the touch."
+      }
+    ],
+    "wet": [
+      {
+        "text": "The floor was really wet after the leak.",
+        "fixed": "The floor was soaked after the leak."
+      },
+      {
+        "text": "The path was very wet after the storm.",
+        "fixed": "The path was soaked after the storm."
+      }
+    ],
+    "willing": [
+      {
+        "text": "She was very willing to help.",
+        "fixed": "She was eager to help."
+      },
+      {
+        "text": "The team was very willing to negotiate.",
+        "fixed": "The team was eager to negotiate."
+      }
+    ],
+    "worried": [
+      {
+        "text": "She felt very worried about the missing dog.",
+        "fixed": "She felt distressed about the missing dog."
+      },
+      {
+        "text": "I am very worried about the storm.",
+        "fixed": "I am distressed about the storm."
+      }
+    ]
+  }
+}

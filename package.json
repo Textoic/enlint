@@ -29,6 +29,7 @@
     "build-docs": "node --import tsx/esm ./scripts/build-docs.ts",
     "clean": "tsc --build --clean",
     "examples": "node --import tsx/esm ./scripts/examples.ts",
+    "case-examples": "node --import tsx/esm ./scripts/case-examples.ts",
     "format": "prettier --check .",
     "format:write": "prettier --write .",
     "lint": "eslint .",
@@ -73,6 +74,7 @@
       "default": "./dist/tells.js"
     },
     "./examples.json": "./examples/word-examples.json",
+    "./case-examples.json": "./examples/case-examples.json",
     "./testing": {
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"

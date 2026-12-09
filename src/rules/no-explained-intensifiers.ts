@@ -111,6 +111,11 @@ const isNegated = (entities: ParsedToken[], modified: number) =>
     (token) => hasNegatorChild(entities, token),
   );
 
+const dictionaryKeyOf = ({ lemma, form }: ParsedToken) => {
+  const ownForm = form.toLowerCase();
+  return ownForm in intensifierDictionary ? ownForm : lemma;
+};
+
 const applyRule = (entities: ParsedToken[]) =>
   entities
     .filter(
@@ -126,10 +131,10 @@ const applyRule = (entities: ParsedToken[]) =>
     )
     .reduce((errors: LintError[], { head }) => {
       const {
-        lemma: headLemma,
         misc: { at },
         form: headWord,
       } = entities[head];
+      const headLemma = dictionaryKeyOf(entities[head]);
       const suggestions = headLemma ? intensifierDictionary[headLemma] : null;
       if (suggestions == null) {
         return errors;

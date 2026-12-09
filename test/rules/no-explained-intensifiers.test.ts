@@ -7,6 +7,18 @@ import type { LintError } from "../../src/types/index.js";
 
 const tests = [
   ["", [], "an empty string"],
+  [
+    "She was very tired.",
+    [
+      {
+        id: "no-explained-intensifiers",
+        start: 8,
+        end: 18,
+        suggestions: [{ range: [8, 18], text: "exhausted" }],
+      },
+    ],
+    "a participle adjective after very",
+  ],
   ["HUGE mistake", [], "an already intense adjective"],
   [
     "a very big mistake",

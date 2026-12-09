@@ -163,6 +163,51 @@ const tests = [
     [],
     "a totive-pronoun subject ('each') is not an absolute phrase",
   ],
+  [
+    "Her heart pounding against her chest, she opened the door.",
+    [{ id: "no-absolute-phrases", start: 0, end: 36 }],
+    "an absolute phrase whose participle takes a prepositional phrase",
+  ],
+  [
+    "With his hands shaking, he opened the envelope.",
+    [{ id: "no-absolute-phrases", start: 0, end: 22 }],
+    "an absolute phrase opened by 'with'",
+  ],
+  [
+    "With her heart pounding against her chest, she could not say how she felt.",
+    [{ id: "no-absolute-phrases", start: 0, end: 41 }],
+    "an absolute phrase opened by 'with' before a modal main clause",
+  ],
+  [
+    "Without the engine running, we could not leave.",
+    [{ id: "no-absolute-phrases", start: 0, end: 26 }],
+    "an absolute phrase opened by 'without'",
+  ],
+  [
+    "Its engine roaring, the truck climbed the hill.",
+    [{ id: "no-absolute-phrases", start: 0, end: 18 }],
+    "an absolute phrase before a main clause with a noun subject",
+  ],
+  [
+    "Its lights flashing, the ambulance pulled up outside.",
+    [{ id: "no-absolute-phrases", start: 0, end: 19 }],
+    "an absolute phrase before a determined noun subject",
+  ],
+  [
+    "The engine sputtering, the plane dropped toward the field.",
+    [{ id: "no-absolute-phrases", start: 0, end: 21 }],
+    "an absolute phrase opened by 'the'",
+  ],
+  [
+    "With the new tools, he opened the envelope.",
+    [],
+    "a plain prepositional phrase opened by 'with' is not an absolute phrase",
+  ],
+  [
+    "The data processing, he said, takes time.",
+    [],
+    "a compound noun before a reporting clause is not an absolute phrase",
+  ],
 ] as [text: string, errors: LintError[], name: string][];
 
 const config = {
