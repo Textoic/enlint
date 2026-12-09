@@ -89,7 +89,10 @@ const tests = [
   ],
   [
     "It appears that you might be wrong",
-    [{ start: 0, end: 15, id: "no-bad-words" }],
+    [
+      { start: 0, end: 15, id: "no-bad-words" },
+      { start: 3, end: 28, id: "no-stacked-hedges" },
+    ],
     "an error that requires a rewrite",
   ],
   [

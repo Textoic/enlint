@@ -59,6 +59,7 @@ export const ErrorId = {
   NO_STAGED_EXAMPLES: "no-staged-examples",
   NO_REPEATED_OPENERS: "no-repeated-openers",
   NO_TRIADS: "no-triads",
+  NO_STACKED_HEDGES: "no-stacked-hedges",
 } as const;
 
 export type ErrorId = (typeof ErrorId)[keyof typeof ErrorId];

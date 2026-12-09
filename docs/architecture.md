@@ -14,6 +14,24 @@ the log. Date each one. Keep each entry to a single finding.
 "this function converts X to Y", the function is misnamed. Fix the name instead.
 Nor does routine history: git already records what changed and when.
 
+## 2026-12-09, `no-stacked-hedges`: two hedges on one claim
+
+The owner moved stacked hedges out of the LLM style guide into a rule. A
+claim is a verb group: a modal and the main verb it heads (artisan hangs the
+main verb on the modal, and hedge adverbs on the main verb). A hedging verb
+("suggest", "indicate", "seem", "appear", "tend") also takes in the verb group
+of its "that" clause, so "may possibly suggest that the town could perhaps
+face" is one claim with four hedges. The rule fires at two hedges or more.
+The hedge lists (`hedgingModals`, `hedgingAdverbs`, `hedgingVerbs`) are
+exported, for the owner to extend.
+
+Clauses stay apart: "Prices might fall, which would help" and "The rent may
+rise, and it could hurt families" are two claims with one hedge each. "Could"
+counts as a hedge, so "She could swim" is one hedge and never fires alone.
+On the owner's writing (3,991 paragraphs) it fires 5 times, all real stacks
+("could possibly bring", "could potentially invade"). On by default in both
+presets.
+
 ## 2026-12-09, intensified participles: the rule looks the word up by its form
 
 "She was very tired" was never flagged, for two reasons. artisan tagged

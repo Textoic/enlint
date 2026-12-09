@@ -213,6 +213,24 @@ export const ruleExamples: Record<ErrorId, RuleExample[]> = {
       fixed: "She is a manager and a mentor.",
     },
   ],
+  [ErrorId.NO_STACKED_HEDGES]: [
+    {
+      text: "Prices might possibly fall next year.",
+      fixed: "Prices might fall next year.",
+    },
+    {
+      text: "The rent may perhaps rise again.",
+      fixed: "The rent may rise again.",
+    },
+    {
+      text: "The data could potentially show a trend.",
+      fixed: "The data could show a trend.",
+    },
+    {
+      text: "The cuts suggest that the town could face a deficit.",
+      fixed: "The cuts point to a deficit for the town.",
+    },
+  ],
   [ErrorId.NO_TEASERS]: [
     {
       text: "There's one more effect, and it's the one I like best.",

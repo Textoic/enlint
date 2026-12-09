@@ -100,6 +100,12 @@ const ownTexts: Partial<Record<ErrorId, RuleText>> = {
     description:
       "A passive with its agent present hides who acted until the end. Put the actor first.",
   },
+  [ErrorId.NO_STACKED_HEDGES]: {
+    name: "Stacked hedges",
+    summary: "Two or more hedges on one claim.",
+    description:
+      "“Might possibly”, “may perhaps suggest that it could”: each hedge after the first adds doubt the claim does not need. Keep one hedge, the one that says how sure you are.",
+  },
   [ErrorId.NO_SIMILES]: {
     name: "Similes",
     summary: "Comparisons with “like” or “as”.",

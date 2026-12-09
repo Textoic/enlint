@@ -51,6 +51,7 @@ export const ruleDefaults: Record<ErrorId, Defaults> = {
   [ErrorId.NO_STAGED_EXAMPLES]: forAiOnly("structure", "warn"),
   [ErrorId.NO_REPEATED_OPENERS]: forAiOnly("structure", "warn"),
   [ErrorId.NO_TRIADS]: forAiOnly("structure", "warn"),
+  [ErrorId.NO_STACKED_HEDGES]: always("words", "warn"),
 };
 
 export const removedRuleIds = [

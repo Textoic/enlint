@@ -24,6 +24,7 @@ import {
   type VerbPerson,
 } from "./types/index.js";
 import noAbsolutePhrases from "./rules/no-absolute-phrases.js";
+import noStackedHedges from "./rules/no-stacked-hedges.js";
 import noBadWords, {
   type BadWordCategory,
   type BadWordEntry,
@@ -125,6 +126,7 @@ const {
   NO_SPECIAL_PUNCTUATION,
   NO_UNMARKED_RELATIVES,
   NO_NOT_JUST_BUT,
+  NO_STACKED_HEDGES,
 } = ErrorId;
 
 const rules: [ErrorId, Rule][] = [
@@ -141,6 +143,7 @@ const rules: [ErrorId, Rule][] = [
   [NO_SIMILES, noSimiles],
   [NO_SPECIAL_PUNCTUATION, noSpecialPunctuation],
   [NO_NOT_JUST_BUT, noNotJustBut],
+  [NO_STACKED_HEDGES, noStackedHedges],
   ...tellRules,
   [NO_NEGATED_CONTRASTS, noNegatedContrasts],
   [NO_ABSOLUTE_PHRASES, noAbsolutePhrases],
