@@ -2079,7 +2079,7 @@ export const entries: BadWordEntry[] = [
     phrase: "put into words",
     category: "variation",
     selector: "[lemma=put] > [form=into i] > [form=words i]",
-    suggestions: [":inflect(say)"],
+    suggestions: [":inflect(say)", ":inflect(express)"],
   },
   {
     phrase: "the question hanging between them",
